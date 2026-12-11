@@ -25,9 +25,31 @@ _STOPWORDS = {
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 
+# Words that shape a question but are not facts a clause would state. Fixed from
+# general English question phrasing, not from the evaluation questions.
+_QUESTION_SCAFFOLD = {
+    "how", "many", "much", "long", "often", "who", "whom", "where", "when", "why",
+    "need", "needs", "needed", "require", "required", "requires", "may", "might",
+    "would", "could", "get", "there", "any", "their", "they", "them", "its", "our",
+    "we", "you", "your", "i", "my", "s",
+}
+
+
+def stem(token: str) -> str:
+    """Tiny suffix stripper so 'batteries'/'battery' and 'tested'/'test' match."""
+    if len(token) > 4 and token.endswith("ies"):
+        return token[:-3] + "y"
+    if len(token) > 5 and token.endswith("ing"):
+        return token[:-3]
+    if len(token) > 4 and token.endswith("ed"):
+        return token[:-2]
+    if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
+        return token[:-1]
+    return token
+
 
 def tokenize(text: str) -> list:
-    return [t for t in _TOKEN_RE.findall(text.lower()) if t not in _STOPWORDS]
+    return [stem(t) for t in _TOKEN_RE.findall(text.lower()) if t not in _STOPWORDS]
 
 
 @dataclass
@@ -45,15 +67,26 @@ class Answer:
     excerpt: str | None
     score: float
     reason: str
+    # ANSWER: cited, and every content word of the question is grounded in the clause.
+    # PARTIAL: cited, but the question asks about something the clause never mentions
+    #          (listed in `unsupported`); a reviewer must not read it as the answer.
+    # SILENCE: nothing cited.
+    verdict: str = "SILENCE"
+    unsupported: tuple = ()
 
 
 class TfidfIndex:
     """A minimal TF-IDF index with cosine-similarity retrieval."""
 
-    def __init__(self, documents: list, silence_threshold: float = 0.12):
+    def __init__(self, documents: list, silence_threshold: float = 0.12,
+                 grounding_threshold: float | None = 0.30):
         self.documents = {d.doc_id: d for d in documents}
         self.silence_threshold = silence_threshold
+        # Share of the question's information (IDF-weighted) that may be missing from
+        # the cited clause before the citation is downgraded to PARTIAL. None = off.
+        self.grounding_threshold = grounding_threshold
         self._doc_tokens = {d.doc_id: tokenize(d.text) for d in documents}
+        self._doc_terms = {d.doc_id: set(tokenize(d.title + " " + d.text)) for d in documents}
         self._df = self._document_frequencies()
         self._n_docs = len(documents)
         self._doc_vectors = {
@@ -74,6 +107,20 @@ class TfidfIndex:
             return 0.0
         # smoothed idf, always >= 0
         return math.log((1 + self._n_docs) / (1 + df)) + 1.0
+
+    def _weight(self, term: str) -> float:
+        # A word the corpus never uses gets the highest possible weight: TF-IDF
+        # drops it from retrieval, but it is often exactly what the question asks.
+        return self._idf(term) or (math.log(1 + self._n_docs) + 1.0)
+
+    def unsupported_terms(self, question: str, doc_id: str) -> tuple:
+        """(content words of the question absent from the clause, their share of the question's weight)."""
+        terms = [t for t in dict.fromkeys(tokenize(question)) if t not in _QUESTION_SCAFFOLD]
+        if not terms:
+            return (), 0.0
+        missing = [t for t in terms if t not in self._doc_terms[doc_id]]
+        total = sum(self._weight(t) for t in terms)
+        return tuple(missing), sum(self._weight(t) for t in missing) / total
 
     def _tfidf_vector(self, tokens: list) -> dict:
         if not tokens:
@@ -125,6 +172,17 @@ class TfidfIndex:
             )
 
         doc = self.documents[best_doc_id]
+        missing, share = self.unsupported_terms(question, best_doc_id)
+        if self.grounding_threshold is not None and missing and share >= self.grounding_threshold:
+            return Answer(
+                answered=True, doc_id=doc.doc_id, title=doc.title, excerpt=doc.text.strip(),
+                score=best_score, verdict="PARTIAL", unsupported=missing,
+                reason=(
+                    f"Closest clause is '{doc.title}' (cosine {best_score:.3f}), but it never "
+                    f"mentions: {', '.join(missing)} ({share:.0%} of the question). "
+                    "It may not answer what was asked -- check before relying on it."
+                ),
+            )
         return Answer(
             answered=True,
             doc_id=doc.doc_id,
@@ -132,22 +190,28 @@ class TfidfIndex:
             excerpt=doc.text.strip(),
             score=best_score,
             reason=f"Matched '{doc.title}' with cosine similarity {best_score:.3f}.",
+            verdict="ANSWER",
+            unsupported=missing,
         )
 
 
 if __name__ == "__main__":
+    import sys
+
     from data.spec_documents import SPEC_DOCUMENTS
 
     index = TfidfIndex(SPEC_DOCUMENTS)
-    for q in [
+    questions = sys.argv[1:] or [
         "What is the minimum UPS runtime required?",
-        "What GGBS percentage range does the spec require?",
+        "What percentage of fly ash may replace cement?",  # on-topic, unanswerable -> PARTIAL
         "What color should the server racks be painted?",  # out of scope -> silence
-    ]:
+    ]
+    for q in questions:
         ans = index.query(q)
         print(f"Q: {q}")
-        if ans.answered:
-            print(f"  -> [{ans.title}] {ans.excerpt}  (score={ans.score:.3f})")
-        else:
+        if ans.verdict == "SILENCE":
             print(f"  -> SILENCE: {ans.reason}")
+        else:
+            print(f"  -> {ans.verdict} [{ans.title}] {ans.excerpt}")
+            print(f"     {ans.reason}")
         print()
