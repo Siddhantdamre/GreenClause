@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python test_deviation_checker.py
+      - run: python test_qa_engine.py
+      - run: python test_grounding.py
+      - name: Stress evaluation reproduces the committed numbers
+        run: python eval/qa_stress.py --json eval/results.json && git diff --exit-code eval/results.json
+      - run: python qa_engine.py

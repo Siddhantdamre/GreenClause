@@ -7,6 +7,39 @@ Project Delivery).
 real engineering requirement types, and answers spec questions by citing the
 exact clause or admitting it doesn't know — never a silent guess either way.
 
+## Headline: "citation or silence" failed on the questions that matter, so there is now a third verdict
+
+The original tests only asked off-topic questions ("Who won the cricket match?"), and those are easy to stay silent on. The dangerous question is the **near-miss**: on-topic, in the spec's own vocabulary, but not answered by any clause. One example is *"What percentage of fly ash may replace cement?"* when the spec only covers GGBS. On 20 such questions (`eval/stress_set.py`, written before any engine change), TF-IDF cited a clause with full confidence 19 times. No silence threshold fixes this. The top score separates right answers from near-misses with ROC AUC 0.86 only. On the dev half, the threshold that silences 9 of 10 near-misses (0.40) also silences 4 of the 9 correctly answered paraphrases.
+
+The non-obvious part: the evidence that a question cannot be answered sits in the words TF-IDF throws away. "Fly", "ash", "CCTV", "eco mode" never occur in the corpus, so they get IDF 0 and drop out of the score entirely. The engine now checks the cited clause against every content word of the question. Words the corpus never uses get the highest weight, not zero. If more than 30% of the question's weight is missing from the clause, the verdict is **PARTIAL**: the clause is still cited, together with the exact words it fails to cover.
+
+| held-out half (threshold chosen on the dev half only) | before | after |
+|---|---|---|
+| near-miss questions cited with full confidence | 10 / 10 | **1 / 10** (9 flagged PARTIAL) |
+| off-topic questions cited with full confidence | 1 / 5 | **0 / 5** (1 flagged) |
+| paraphrases: right clause, unflagged | 9 / 10 | 5 / 10 (+4 right clause but flagged) |
+| paraphrases: wrong clause cited with full confidence | 1 / 10 | **0 / 10** (1 flagged) |
+
+Confident wrong answers on the held-out questions fell from 12/25 to 1/25. The cost: 4 of the 10 paraphrases that were answered correctly now come with a warning a reviewer has to read. All numbers are from `python eval/qa_stress.py` (`eval/baseline.json` before the change, `eval/results.json` after; CI checks they reproduce).
+
+```
+$ python qa_engine.py "What percentage of fly ash may replace cement?"
+  -> PARTIAL [Section 03 30 00 - GGBS Cement Replacement in Structural Concrete] ...
+     ... it never mentions: percentage, fly, ash, replace (83% of the question).
+```
+
+**Limits.** All questions and the corpus come from the same author, and 40 questions is small. The suffix stripper is crude: "fence"/"fencing" and "percent"/"percentage" do not match, which caused some of the flagged paraphrases. The one near-miss still answered with full confidence ("hold time for the *battery room*") misses only one word. A word-level check cannot catch a question that uses the clause's own words to ask something else. Next step: synonyms from a construction glossary, and a real spec with hundreds of clauses.
+
+## Quickstart
+
+Python 3.10+, standard library only.
+
+```bash
+python test_deviation_checker.py && python test_qa_engine.py && python test_grounding.py
+python qa_engine.py "your question here"
+python eval/qa_stress.py
+```
+
 ## Status — first working build (2026-07-26)
 
 Nothing existed on disk before today despite planning documents describing
