@@ -1,0 +1,965 @@
+{
+ "experiment": "EXP-2026-12-11-VALUE-SUITE (offline part: V1, V2, V4, V5)",
+ "prereg_sha256": "6d2544d0bf5e8a0081758cc1ba245ef864bf960d74aa1957f34b195bdbdb6e0f",
+ "V1_masking": {
+  "checker_masked": {
+   "correct": 21,
+   "n": 26,
+   "acc_pct": 80.8,
+   "wilson": [
+    62.1,
+    91.5
+   ],
+   "decidable": 21,
+   "wrong_decided": 0,
+   "breach_recall": "6/6",
+   "false_breach": 0,
+   "wrong_ids": [],
+   "undeterminable_ids": [
+    "HO05",
+    "HO06",
+    "HO08",
+    "NF01",
+    "NF05"
+   ]
+  },
+  "headline_masked": {
+   "correct": 22,
+   "n": 26,
+   "acc_pct": 84.6,
+   "wilson": [
+    66.5,
+    93.8
+   ],
+   "decidable": 24,
+   "wrong_decided": 2,
+   "breach_recall": "6/6",
+   "false_breach": 2,
+   "wrong_ids": [
+    "HO15",
+    "NF05"
+   ],
+   "undeterminable_ids": [
+    "HO06",
+    "HO08"
+   ],
+   "mcnemar_vs_checker": {
+    "checker_only_right": 1,
+    "baseline_only_right": 2,
+    "p": 1.0
+   }
+  },
+  "prediction": "21 correct, 5 UNDETERMINABLE (HO05, HO06, HO08, NF01, NF05), 0 wrong",
+  "issuer_claim_audit": [
+   {
+    "id": "HO01",
+    "issuer": "Legrand",
+    "issuer_claim": "BREACH",
+    "checker_on_figures_only": "BREACH",
+    "agree": true,
+    "gold": "BREACH"
+   },
+   {
+    "id": "HO04",
+    "issuer": "CSCEC Third Bureau (Jian San YK01)",
+    "issuer_claim": "COMPLIANT",
+    "checker_on_figures_only": "COMPLIANT",
+    "agree": true,
+    "gold": "COMPLIANT"
+   },
+   {
+    "id": "HO07",
+    "issuer": "HBIS Group",
+    "issuer_claim": "COMPLIANT",
+    "checker_on_figures_only": "COMPLIANT",
+    "agree": true,
+    "gold": "COMPLIANT"
+   },
+   {
+    "id": "HO11",
+    "issuer": "L'Oreal",
+    "issuer_claim": "BREACH",
+    "checker_on_figures_only": "BREACH",
+    "agree": true,
+    "gold": "BREACH"
+   },
+   {
+    "id": "HO12",
+    "issuer": "Tesco",
+    "issuer_claim": "COMPLIANT",
+    "checker_on_figures_only": "COMPLIANT",
+    "agree": true,
+    "gold": "COMPLIANT"
+   },
+   {
+    "id": "HO14",
+    "issuer": "GLP J-REIT",
+    "issuer_claim": "COMPLIANT",
+    "checker_on_figures_only": "COMPLIANT",
+    "agree": true,
+    "gold": "COMPLIANT"
+   },
+   {
+    "id": "HO16",
+    "issuer": "Graanul Invest",
+    "issuer_claim": "COMPLIANT",
+    "checker_on_figures_only": "COMPLIANT",
+    "agree": true,
+    "gold": "COMPLIANT"
+   },
+   {
+    "id": "HO17",
+    "issuer": "ASTM S.p.A.",
+    "issuer_claim": "COMPLIANT",
+    "checker_on_figures_only": "COMPLIANT",
+    "agree": true,
+    "gold": "COMPLIANT"
+   },
+   {
+    "id": "NF01",
+    "issuer": "Hulic",
+    "issuer_claim": "COMPLIANT",
+    "checker_on_figures_only": "UNDETERMINABLE",
+    "agree": null,
+    "gold": "COMPLIANT"
+   },
+   {
+    "id": "NF04",
+    "issuer": "Takamatsu Construction Group",
+    "issuer_claim": "COMPLIANT",
+    "checker_on_figures_only": "COMPLIANT",
+    "agree": true,
+    "gold": "COMPLIANT"
+   },
+   {
+    "id": "NF14",
+    "issuer": "Obayashi",
+    "issuer_claim": "COMPLIANT",
+    "checker_on_figures_only": "COMPLIANT",
+    "agree": true,
+    "gold": "COMPLIANT"
+   },
+   {
+    "id": "NF18",
+    "issuer": "Okamura",
+    "issuer_claim": "COMPLIANT",
+    "checker_on_figures_only": "COMPLIANT",
+    "agree": true,
+    "gold": "COMPLIANT"
+   },
+   {
+    "id": "NF33",
+    "issuer": "Orient Corporation (Orico)",
+    "issuer_claim": "BREACH",
+    "checker_on_figures_only": "BREACH",
+    "agree": true,
+    "gold": "BREACH"
+   },
+   {
+    "id": "NF40",
+    "issuer": "Orient Corporation (Orico)",
+    "issuer_claim": "BREACH",
+    "checker_on_figures_only": "BREACH",
+    "agree": true,
+    "gold": "BREACH"
+   }
+  ]
+ },
+ "V2_baselines_S26": {
+  "n": 26,
+  "breaches": 6,
+  "rows": [
+   {
+    "id": "HO01",
+    "gold": "BREACH",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "BREACH",
+    "B2_headline_rule": "BREACH",
+    "B3_kpi_any_miss": "BREACH",
+    "B4_checker_masked": "BREACH",
+    "B5_checker": "BREACH",
+    "LLM_plain_A_recorded": "BREACH",
+    "LLM_fivefield_B_recorded": "BREACH"
+   },
+   {
+    "id": "HO02",
+    "gold": "BREACH",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "BREACH",
+    "B3_kpi_any_miss": "BREACH",
+    "B4_checker_masked": "BREACH",
+    "B5_checker": "BREACH",
+    "LLM_plain_A_recorded": "BREACH",
+    "LLM_fivefield_B_recorded": "BREACH"
+   },
+   {
+    "id": "HO03",
+    "gold": "BREACH",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "BREACH",
+    "B3_kpi_any_miss": "BREACH",
+    "B4_checker_masked": "BREACH",
+    "B5_checker": "BREACH",
+    "LLM_plain_A_recorded": "BREACH",
+    "LLM_fivefield_B_recorded": "BREACH"
+   },
+   {
+    "id": "HO04",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "COMPLIANT",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "HO05",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "UNDETERMINABLE",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "HO06",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "UNDETERMINABLE",
+    "B3_kpi_any_miss": "UNDETERMINABLE",
+    "B4_checker_masked": "UNDETERMINABLE",
+    "B5_checker": "UNDETERMINABLE",
+    "LLM_plain_A_recorded": "UNDETERMINABLE",
+    "LLM_fivefield_B_recorded": "UNDETERMINABLE"
+   },
+   {
+    "id": "HO07",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "COMPLIANT",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "HO08",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "UNDETERMINABLE",
+    "B3_kpi_any_miss": "UNDETERMINABLE",
+    "B4_checker_masked": "UNDETERMINABLE",
+    "B5_checker": "UNDETERMINABLE",
+    "LLM_plain_A_recorded": "UNDETERMINABLE",
+    "LLM_fivefield_B_recorded": "UNDETERMINABLE"
+   },
+   {
+    "id": "HO10",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "HO11",
+    "gold": "BREACH",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "BREACH",
+    "B2_headline_rule": "BREACH",
+    "B3_kpi_any_miss": "BREACH",
+    "B4_checker_masked": "BREACH",
+    "B5_checker": "BREACH",
+    "LLM_plain_A_recorded": "BREACH",
+    "LLM_fivefield_B_recorded": "BREACH"
+   },
+   {
+    "id": "HO12",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "COMPLIANT",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "HO13",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "HO14",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "COMPLIANT",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "HO15",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "BREACH",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "HO16",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "COMPLIANT",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "HO17",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "COMPLIANT",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "NF01",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "COMPLIANT",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "UNDETERMINABLE",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "NF04",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "COMPLIANT",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "NF05",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "BREACH",
+    "B3_kpi_any_miss": "BREACH",
+    "B4_checker_masked": "UNDETERMINABLE",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "NF10",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "NF11",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "NF14",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "COMPLIANT",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "NF16",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "UNDETERMINABLE",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "NF18",
+    "gold": "COMPLIANT",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "COMPLIANT",
+    "B2_headline_rule": "COMPLIANT",
+    "B3_kpi_any_miss": "COMPLIANT",
+    "B4_checker_masked": "COMPLIANT",
+    "B5_checker": "COMPLIANT",
+    "LLM_plain_A_recorded": "COMPLIANT",
+    "LLM_fivefield_B_recorded": "COMPLIANT"
+   },
+   {
+    "id": "NF33",
+    "gold": "BREACH",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "BREACH",
+    "B2_headline_rule": "BREACH",
+    "B3_kpi_any_miss": "BREACH",
+    "B4_checker_masked": "BREACH",
+    "B5_checker": "BREACH",
+    "LLM_plain_A_recorded": "BREACH",
+    "LLM_fivefield_B_recorded": "BREACH"
+   },
+   {
+    "id": "NF40",
+    "gold": "BREACH",
+    "B0_majority": "COMPLIANT",
+    "B1_issuer_claim": "BREACH",
+    "B2_headline_rule": "BREACH",
+    "B3_kpi_any_miss": "BREACH",
+    "B4_checker_masked": "BREACH",
+    "B5_checker": "BREACH",
+    "LLM_plain_A_recorded": "BREACH",
+    "LLM_fivefield_B_recorded": "BREACH"
+   }
+  ],
+  "summary": {
+   "B0_majority": {
+    "correct": 20,
+    "n": 26,
+    "acc_pct": 76.9,
+    "wilson": [
+     57.9,
+     89.0
+    ],
+    "decidable": 26,
+    "wrong_decided": 6,
+    "breach_recall": "0/6",
+    "false_breach": 0,
+    "wrong_ids": [
+     "HO01",
+     "HO02",
+     "HO03",
+     "HO11",
+     "NF33",
+     "NF40"
+    ],
+    "undeterminable_ids": [],
+    "mcnemar_vs_checker": {
+     "checker_only_right": 6,
+     "baseline_only_right": 2,
+     "p": 0.2891
+    }
+   },
+   "B1_issuer_claim": {
+    "correct": 14,
+    "n": 26,
+    "acc_pct": 53.8,
+    "wilson": [
+     35.5,
+     71.2
+    ],
+    "decidable": 14,
+    "wrong_decided": 0,
+    "breach_recall": "4/6",
+    "false_breach": 0,
+    "wrong_ids": [],
+    "undeterminable_ids": [
+     "HO02",
+     "HO03",
+     "HO05",
+     "HO06",
+     "HO08",
+     "HO10",
+     "HO13",
+     "HO15",
+     "NF05",
+     "NF10",
+     "NF11",
+     "NF16"
+    ],
+    "mcnemar_vs_checker": {
+     "checker_only_right": 10,
+     "baseline_only_right": 0,
+     "p": 0.002
+    }
+   },
+   "B2_headline_rule": {
+    "correct": 22,
+    "n": 26,
+    "acc_pct": 84.6,
+    "wilson": [
+     66.5,
+     93.8
+    ],
+    "decidable": 24,
+    "wrong_decided": 2,
+    "breach_recall": "6/6",
+    "false_breach": 2,
+    "wrong_ids": [
+     "HO15",
+     "NF05"
+    ],
+    "undeterminable_ids": [
+     "HO06",
+     "HO08"
+    ],
+    "mcnemar_vs_checker": {
+     "checker_only_right": 2,
+     "baseline_only_right": 0,
+     "p": 0.5
+    }
+   },
+   "B3_kpi_any_miss": {
+    "correct": 23,
+    "n": 26,
+    "acc_pct": 88.5,
+    "wilson": [
+     71.0,
+     96.0
+    ],
+    "decidable": 24,
+    "wrong_decided": 1,
+    "breach_recall": "6/6",
+    "false_breach": 1,
+    "wrong_ids": [
+     "NF05"
+    ],
+    "undeterminable_ids": [
+     "HO06",
+     "HO08"
+    ],
+    "mcnemar_vs_checker": {
+     "checker_only_right": 1,
+     "baseline_only_right": 0,
+     "p": 1.0
+    }
+   },
+   "B4_checker_masked": {
+    "correct": 21,
+    "n": 26,
+    "acc_pct": 80.8,
+    "wilson": [
+     62.1,
+     91.5
+    ],
+    "decidable": 21,
+    "wrong_decided": 0,
+    "breach_recall": "6/6",
+    "false_breach": 0,
+    "wrong_ids": [],
+    "undeterminable_ids": [
+     "HO05",
+     "HO06",
+     "HO08",
+     "NF01",
+     "NF05"
+    ],
+    "mcnemar_vs_checker": {
+     "checker_only_right": 3,
+     "baseline_only_right": 0,
+     "p": 0.25
+    }
+   },
+   "B5_checker": {
+    "correct": 24,
+    "n": 26,
+    "acc_pct": 92.3,
+    "wilson": [
+     75.9,
+     97.9
+    ],
+    "decidable": 24,
+    "wrong_decided": 0,
+    "breach_recall": "6/6",
+    "false_breach": 0,
+    "wrong_ids": [],
+    "undeterminable_ids": [
+     "HO06",
+     "HO08"
+    ]
+   },
+   "LLM_plain_A_recorded": {
+    "correct": 24,
+    "n": 26,
+    "acc_pct": 92.3,
+    "wilson": [
+     75.9,
+     97.9
+    ],
+    "decidable": 24,
+    "wrong_decided": 0,
+    "breach_recall": "6/6",
+    "false_breach": 0,
+    "wrong_ids": [],
+    "undeterminable_ids": [
+     "HO06",
+     "HO08"
+    ],
+    "mcnemar_vs_checker": {
+     "checker_only_right": 0,
+     "baseline_only_right": 0,
+     "p": 1.0
+    }
+   },
+   "LLM_fivefield_B_recorded": {
+    "correct": 24,
+    "n": 26,
+    "acc_pct": 92.3,
+    "wilson": [
+     75.9,
+     97.9
+    ],
+    "decidable": 24,
+    "wrong_decided": 0,
+    "breach_recall": "6/6",
+    "false_breach": 0,
+    "wrong_ids": [],
+    "undeterminable_ids": [
+     "HO06",
+     "HO08"
+    ],
+    "mcnemar_vs_checker": {
+     "checker_only_right": 0,
+     "baseline_only_right": 0,
+     "p": 1.0
+    }
+   }
+  }
+ },
+ "V5_metamorphic": {
+  "variants_scored": 48000,
+  "metamorphic_violations": {
+   "P2": 0,
+   "P3": 0,
+   "P4": 0
+  },
+  "P1_monotonicity": {
+   "grid_points": 1586,
+   "violations": 0
+  },
+  "P5_baseline_whatif_CS07": [
+   {
+    "id": "CS07",
+    "baseline_version": "original",
+    "verdict": "CONSEQUENCE_TRIGGERED"
+   },
+   {
+    "id": "CS07",
+    "baseline_version": "recalculated",
+    "verdict": "MET"
+   }
+  ],
+  "by_mechanism": {
+   "plain": {
+    "instruments": 15,
+    "variants": 30000,
+    "B2_headline_wrong_pct": 0.7,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "non_binding_spt": {
+    "instruments": 1,
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 49.5
+   },
+   "internal_target": {
+    "instruments": 4,
+    "variants": 8000,
+    "B2_headline_wrong_pct": 36.2,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "different_figure": {
+    "instruments": 2,
+    "variants": 4000,
+    "B2_headline_wrong_pct": 49.1,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "k_of_n_trigger": {
+    "instruments": 2,
+    "variants": 4000,
+    "B2_headline_wrong_pct": 42.2,
+    "B3_any_miss_wrong_pct": 42.2
+   }
+  },
+  "near_threshold_split": {
+   "near": {
+    "variants": 8081,
+    "B2_wrong_pct": 14.5,
+    "B3_wrong_pct": 4.8
+   },
+   "far": {
+    "variants": 39919,
+    "B2_wrong_pct": 14.0,
+    "B3_wrong_pct": 5.7
+   }
+  },
+  "by_instrument": {
+   "HO01": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO02": {
+    "mechanisms": [
+     "non_binding_spt"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 49.5
+   },
+   "HO03": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO04": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO05": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO07": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO10": {
+    "mechanisms": [
+     "internal_target"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 2.6,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO11": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO12": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO13": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO14": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO15": {
+    "mechanisms": [
+     "internal_target"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 49.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO16": {
+    "mechanisms": [
+     "internal_target"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 58.1,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "HO17": {
+    "mechanisms": [
+     "different_figure"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 49.7,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "NF01": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 10.1,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "NF04": {
+    "mechanisms": [
+     "different_figure"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 48.5,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "NF05": {
+    "mechanisms": [
+     "k_of_n_trigger"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 46.8,
+    "B3_any_miss_wrong_pct": 46.8
+   },
+   "NF10": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "NF11": {
+    "mechanisms": [
+     "k_of_n_trigger"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 37.6,
+    "B3_any_miss_wrong_pct": 37.6
+   },
+   "NF14": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "NF16": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "NF18": {
+    "mechanisms": [
+     "internal_target"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 35.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "NF33": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   },
+   "NF40": {
+    "mechanisms": [
+     "plain"
+    ],
+    "variants": 2000,
+    "B2_headline_wrong_pct": 0.0,
+    "B3_any_miss_wrong_pct": 0.0
+   }
+  }
+ },
+ "V4_throughput": {
+  "instruments": 100000,
+  "runs_seconds": [
+   0.887,
+   0.919,
+   0.92,
+   0.923,
+   0.907
+  ],
+  "median_seconds": 0.919,
+  "microseconds_per_instrument": 9.2,
+  "instruments_per_second": 108820,
+  "cpu": "one core of the cloud container used for this run"
+ }
+}
