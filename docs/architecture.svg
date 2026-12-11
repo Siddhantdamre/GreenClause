@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#00463c"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#10201b">GreenClause architecture</text>
+  <text x="40" y="80" font-size="16" fill="#4d5f58">Deterministic core, no model calls. The optional extraction hook only drafts specs; a human checks them against the quotes.</text>
+
+  <!-- sources -->
+  <g>
+    <rect x="40" y="120" width="230" height="170" rx="12" fill="#f5f8f6" stroke="#d9e2de"/>
+    <text x="60" y="152" font-size="18" font-weight="700" fill="#10201b">Public documents</text>
+    <text x="60" y="182" font-size="15" fill="#10201b">Bond terms / prospectus</text>
+    <text x="60" y="206" font-size="15" fill="#10201b">SLB framework, SPO</text>
+    <text x="60" y="230" font-size="15" fill="#10201b">Issuer report, assurance</text>
+    <text x="60" y="254" font-size="15" fill="#10201b">Issuer / verifier outcome</text>
+    <text x="60" y="276" font-size="13" fill="#4d5f58">(gold label, hashed first)</text>
+  </g>
+
+  <g>
+    <rect x="40" y="340" width="230" height="150" rx="12" fill="#ffffff" stroke="#d9e2de" stroke-dasharray="6 5"/>
+    <text x="60" y="372" font-size="18" font-weight="700" fill="#10201b">Optional LLM hook</text>
+    <text x="60" y="400" font-size="15" fill="#10201b">extract.py: any</text>
+    <text x="60" y="422" font-size="15" fill="#10201b">complete(prompt) function</text>
+    <text x="60" y="446" font-size="15" fill="#10201b">drafts a spec (validated)</text>
+    <text x="60" y="472" font-size="13" fill="#4d5f58">no key needed for the core</text>
+  </g>
+
+  <!-- spec -->
+  <g>
+    <rect x="330" y="120" width="270" height="370" rx="12" fill="#00463c"/>
+    <text x="352" y="154" font-size="18" font-weight="700" fill="#ffffff">Instrument spec (JSON)</text>
+    <text x="352" y="180" font-size="13" fill="#cfe0d8">instrument.schema.json</text>
+    <g font-size="15" fill="#e6f5c8">
+      <text x="352" y="218">F1 defined term of each KPI</text>
+      <text x="352" y="250">F2 observation window</text>
+      <text x="352" y="282">F3 binding threshold</text>
+      <text x="352" y="314">F4 baseline + version</text>
+      <text x="352" y="346">F5 consequence + trigger rule</text>
+      <text x="352" y="378">observed figure</text>
+    </g>
+    <text x="352" y="418" font-size="13" fill="#cfe0d8">every field carries its verbatim</text>
+    <text x="352" y="438" font-size="13" fill="#cfe0d8">quote and source URL</text>
+    <text x="352" y="470" font-size="13" fill="#cfe0d8">27 bundled bonds</text>
+  </g>
+
+  <!-- checker -->
+  <g>
+    <rect x="660" y="120" width="250" height="230" rx="12" fill="#f5f8f6" stroke="#00463c" stroke-width="2"/>
+    <text x="682" y="154" font-size="18" font-weight="700" fill="#10201b">checker.py</text>
+    <g font-size="15" fill="#10201b">
+      <text x="682" y="188">1 evaluate each SPT</text>
+      <text x="682" y="212">   threshold, reduction,</text>
+      <text x="682" y="236">   boolean, rating</text>
+      <text x="682" y="268">2 resolve baseline version</text>
+      <text x="682" y="300">3 apply trigger rule</text>
+      <text x="682" y="324">   any / k-of-n / all, 3-valued</text>
+    </g>
+  </g>
+  <g>
+    <rect x="660" y="380" width="250" height="110" rx="12" fill="#ffffff" stroke="#d9e2de"/>
+    <text x="682" y="412" font-size="18" font-weight="700" fill="#10201b">headline.py</text>
+    <text x="682" y="440" font-size="15" fill="#10201b">frozen rule R1-R6: issuer figure</text>
+    <text x="682" y="464" font-size="15" fill="#10201b">vs nearby target, any miss</text>
+  </g>
+
+  <!-- outputs -->
+  <g>
+    <rect x="970" y="120" width="190" height="230" rx="12" fill="#e6f5c8" stroke="#1e7a4f"/>
+    <text x="990" y="154" font-size="18" font-weight="700" fill="#10201b">Verdict</text>
+    <g font-size="14" fill="#10201b">
+      <text x="990" y="186">MET</text>
+      <text x="990" y="210">MISSED_NO_</text>
+      <text x="990" y="228">CONSEQUENCE</text>
+      <text x="990" y="252" fill="#c8432f" font-weight="700">CONSEQUENCE_</text>
+      <text x="990" y="270" fill="#c8432f" font-weight="700">TRIGGERED</text>
+      <text x="990" y="294">UNDETERMINABLE</text>
+    </g>
+    <text x="990" y="328" font-size="13" fill="#4d5f58">+ 4-step evidence chain</text>
+  </g>
+  <g>
+    <rect x="970" y="380" width="190" height="110" rx="12" fill="#ffe4de" stroke="#c8432f"/>
+    <text x="990" y="412" font-size="18" font-weight="700" fill="#10201b">Surfaces</text>
+    <text x="990" y="440" font-size="14" fill="#10201b">CLI · Python API</text>
+    <text x="990" y="462" font-size="14" fill="#10201b">demo page (JS port,</text>
+    <text x="990" y="480" font-size="14" fill="#10201b">parity-tested)</text>
+  </g>
+
+  <g stroke="#00463c" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M270,205 L326,205"/>
+    <path d="M270,415 L326,415"/>
+    <path d="M600,235 L656,235"/>
+    <path d="M600,435 L656,435"/>
+    <path d="M910,235 L966,235"/>
+    <path d="M910,435 L966,435"/>
+  </g>
+  <text x="40" y="532" font-size="14" fill="#4d5f58">Tests: reproduce the paper's 24/26 and 2/24 row by row against the frozen gold and results files (SHA-256 checked), plus ANA, Shui On and Nokian cases.</text>
+</svg>
