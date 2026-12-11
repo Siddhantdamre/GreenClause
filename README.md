@@ -32,7 +32,7 @@ The two headline errors are the two mechanisms the method was built for:
 Python 3.9+, standard library only.
 
 ```bash
-git clone <this repo> && cd greenclause
+git clone https://github.com/Siddhantdamre/greenclause && cd greenclause
 python -m greenclause reproduce          # the 26-bond table above
 python -m greenclause check NF05         # ANA: verdict with clause-cited evidence chain
 python -m greenclause check CS07 --baseline original   # Nokian what-if: baseline version flips SPT2
@@ -77,7 +77,12 @@ data/frozen/        byte-identical gold, results and analysis files from the pap
 demo/               template.html + checker.js -> index.html (built by scripts/build_demo.py)
 tests/              paper reproduction, worked cases, engine units, JS parity
 docs/               architecture diagram, case study, walkthrough
+prototype_datacentre_2026_07/  the earlier data-centre EPC build this project grew from
 ```
+
+## Where it came from
+
+GreenClause started in July 2026 as a data-centre EPC submittal checker (kept in `prototype_datacentre_2026_07/`). The core question stayed the same: do reported figures match the binding text's own definitions? It moved to sustainability-linked bonds because there both the binding covenant and the reported outcome are public, and the consequence is priced.
 
 ## Limits
 

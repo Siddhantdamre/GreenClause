@@ -21,3 +21,6 @@ packages = ["greenclause"]
 
 [tool.setuptools.package-data]
 greenclause = ["instrument.schema.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
