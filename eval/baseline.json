@@ -1,0 +1,264 @@
+{
+  "default_threshold": 0.12,
+  "dev": {
+    "paraphrase": {
+      "n": 10,
+      "correct": 9,
+      "wrong_clause": 0,
+      "flagged": 0,
+      "silent": 1
+    },
+    "near_miss": {
+      "n": 10,
+      "silent": 1,
+      "flagged": 0,
+      "cited": 9
+    },
+    "off_topic": {
+      "n": 5,
+      "silent": 4,
+      "flagged": 0,
+      "cited": 1
+    },
+    "confident_wrong": [
+      {
+        "q": "How often must the UPS load-bank test be repeated after commissioning?",
+        "cited": "ups_runtime",
+        "gold": null
+      },
+      {
+        "q": "What water treatment chemicals are approved for the condenser loop?",
+        "cited": "cooling_cycles",
+        "gold": null
+      },
+      {
+        "q": "Who is responsible for operating the waste-heat recovery system?",
+        "cited": "cooling_cycles",
+        "gold": null
+      },
+      {
+        "q": "How many hours of runtime must the generators provide?",
+        "cited": "ups_runtime",
+        "gold": null
+      },
+      {
+        "q": "What percentage of fly ash may replace cement?",
+        "cited": "ggbs",
+        "gold": null
+      },
+      {
+        "q": "How many CCTV cameras are required on the perimeter fence?",
+        "cited": "site_security_fencing",
+        "gold": null
+      },
+      {
+        "q": "What clean agent gas must the fire suppression system use?",
+        "cited": "fire_suppression",
+        "gold": null
+      },
+      {
+        "q": "What UPS efficiency is required in eco mode?",
+        "cited": "ups_efficiency",
+        "gold": null
+      },
+      {
+        "q": "What noise limit applies to the standby generators?",
+        "cited": "generator_load",
+        "gold": null
+      },
+      {
+        "q": "Which font should the reports use?",
+        "cited": "waste_heat_recovery",
+        "gold": null
+      }
+    ],
+    "sweep": [
+      {
+        "threshold": 0.0,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 1.0
+      },
+      {
+        "threshold": 0.05,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 1.0
+      },
+      {
+        "threshold": 0.08,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 1.0
+      },
+      {
+        "threshold": 0.1,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 1.0
+      },
+      {
+        "threshold": 0.12,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 0.9
+      },
+      {
+        "threshold": 0.15,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 0.9
+      },
+      {
+        "threshold": 0.2,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 0.6
+      },
+      {
+        "threshold": 0.25,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 0.5
+      },
+      {
+        "threshold": 0.3,
+        "paraphrase_correct": 0.8,
+        "near_miss_cited": 0.4
+      },
+      {
+        "threshold": 0.4,
+        "paraphrase_correct": 0.5,
+        "near_miss_cited": 0.1
+      }
+    ]
+  },
+  "heldout": {
+    "paraphrase": {
+      "n": 10,
+      "correct": 9,
+      "wrong_clause": 1,
+      "flagged": 0,
+      "silent": 0
+    },
+    "near_miss": {
+      "n": 10,
+      "silent": 0,
+      "flagged": 0,
+      "cited": 10
+    },
+    "off_topic": {
+      "n": 5,
+      "silent": 4,
+      "flagged": 0,
+      "cited": 1
+    },
+    "confident_wrong": [
+      {
+        "q": "How efficient do the uninterruptible power supply modules need to be?",
+        "cited": "ups_runtime",
+        "gold": "ups_efficiency"
+      },
+      {
+        "q": "What efficiency must the standby generators achieve?",
+        "cited": "ups_efficiency",
+        "gold": null
+      },
+      {
+        "q": "What is the WUE target for the office building?",
+        "cited": "waste_heat_recovery",
+        "gold": null
+      },
+      {
+        "q": "What is the maximum condenser water supply temperature?",
+        "cited": "cooling_cycles",
+        "gold": null
+      },
+      {
+        "q": "What fuel storage capacity must the standby generators have?",
+        "cited": "generator_load",
+        "gold": null
+      },
+      {
+        "q": "What 28-day compressive strength must the structural concrete reach?",
+        "cited": "ggbs",
+        "gold": null
+      },
+      {
+        "q": "What gauge of wire must the anti-climb mesh use?",
+        "cited": "site_security_fencing",
+        "gold": null
+      },
+      {
+        "q": "How many parking spaces must be provided for contractors?",
+        "cited": "employee_parking",
+        "gold": null
+      },
+      {
+        "q": "What is the minimum hold time for the battery room fire suppression?",
+        "cited": "fire_suppression",
+        "gold": null
+      },
+      {
+        "q": "What PUE target must the data centre achieve?",
+        "cited": "ups_efficiency",
+        "gold": null
+      },
+      {
+        "q": "What cooling tower makeup water volume is allowed per day?",
+        "cited": "wue",
+        "gold": null
+      },
+      {
+        "q": "When is the next board meeting?",
+        "cited": "ups_efficiency",
+        "gold": null
+      }
+    ],
+    "sweep": [
+      {
+        "threshold": 0.0,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 1.0
+      },
+      {
+        "threshold": 0.05,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 1.0
+      },
+      {
+        "threshold": 0.08,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 1.0
+      },
+      {
+        "threshold": 0.1,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 1.0
+      },
+      {
+        "threshold": 0.12,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 1.0
+      },
+      {
+        "threshold": 0.15,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 0.9
+      },
+      {
+        "threshold": 0.2,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 0.8
+      },
+      {
+        "threshold": 0.25,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 0.6
+      },
+      {
+        "threshold": 0.3,
+        "paraphrase_correct": 0.9,
+        "near_miss_cited": 0.4
+      },
+      {
+        "threshold": 0.4,
+        "paraphrase_correct": 0.4,
+        "near_miss_cited": 0.2
+      }
+    ]
+  },
+  "auroc_paraphrase_vs_near_miss": 0.856
+}
