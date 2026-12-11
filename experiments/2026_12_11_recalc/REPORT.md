@@ -1,5 +1,14 @@
 # EXP-2026-12-11-RECALC (H11): near the target, the yardstick moves
 
+> **Update after two checks.** (1) Exploratory counterfactual margins:
+> the changed SPT was rarely the near one, and SPT count confounds the
+> result (counterfactual/README.md). (2) A preregistered blind AI recode
+> (blind/REPORT.md): kappa 0.73, but on the blind codes the primary
+> test is p = 0.083 and p = 0.34 after SPT-count stratification. By the
+> preregistered rule, **H11 is coder-dependent and does not replicate.**
+> The original result below stands as run, but it should not be cited
+> as a finding.
+
 The PREREG (sha 2a9aa80a…, OTS) was committed before any coding (b622cd6).
 The recalculation codes were frozen and pushed before any closeness value
 existed (R_CODES.sha256 7d5cf7b7…, OTS). The scorer was committed before
