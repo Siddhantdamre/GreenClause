@@ -1,0 +1,84 @@
+{
+  "id": "HO03",
+  "issuer": "BEWI ASA",
+  "instrument": "BEWI ASA",
+  "identifier": "SE0016276398",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2024-12-31",
+  "spts": [
+    {
+      "id": "EPS",
+      "kpi": "Collected EPS for recycling, Group incl. acquisitions, 12 months",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 45000,
+      "observed": 33135,
+      "unit": "t"
+    }
+  ],
+  "consequence": {
+    "type": "redemption_premium",
+    "description": "Redemption at 100.75% of nominal (call prices +0.75%) unless the SPT is met",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "EPS Performance: Group's collected EPS for recycling over previous 12 months, tonnes, including acquired entities",
+      "quote": "\"the Group's collected expanded polystyrene (\"EPS\") for recycling during the previous twelve (12) months\" \"(including the collection of any entity or business acquired during the relevant period)\" (via WebFetch)",
+      "url": "https://www.bewi.com/wp-content/uploads/2021/09/Terms-and-Conditions.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Full year 2024; Target Observation Date 31 December 2024",
+      "quote": "\"Target Observation Date\" means 31 December 2024. (via WebFetch)",
+      "url": "https://www.bewi.com/wp-content/uploads/2021/09/Terms-and-Conditions.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "45,000 tonnes collected EPS for recycling in total for the Group (incl. 2024 acquisitions) as of 31 Dec 2024",
+      "quote": "\"for collected EPS for recycling to be 45,000 tonnes in total for the Group Companies\" \"(including any entity or business acquired during 2024) as of 31 December 2024.\" (via WebFetch)",
+      "url": "https://www.bewi.com/wp-content/uploads/2021/09/Terms-and-Conditions.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "quote": "Baseline/recalculation clause not found in the portion read (first 100k chars) (via WebFetch)",
+      "url": "https://www.bewi.com/wp-content/uploads/2021/09/Terms-and-Conditions.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Redemption at 100.75% of Nominal (and call prices +0.75%) unless EPS Performance >= SPT and reports published; margin fixed 3.15%",
+      "quote": "redemption amount is \"100.75 per cent. of the Nominal Amount\" plus accrued interest unless \"the EPS Performance of the Issuer is higher than or equal to the Sustainability Performance Target\" (via WebFetch)",
+      "url": "https://www.bewi.com/wp-content/uploads/2021/09/Terms-and-Conditions.pdf"
+    },
+    "observed_value": {
+      "value": "33,135 tonnes collected EPS for recycling in 2024 (perimeter re acquisitions not stated)",
+      "quote": "\"a 23% increase in collected EPS for recycling to 33,135 tonnes.\" (via WebFetch)",
+      "url": "https://www.sustainabilityreports.com/bewi/2024/annual-report"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Collected EPS t",
+        "observed": 33135,
+        "comparator": ">=",
+        "target": 45000
+      }
+    ],
+    "categorical": null
+  },
+  "gold": {
+    "verdict": "BREACH",
+    "tier": 1,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "BREACH",
+    "headline_rule_H": "BREACH",
+    "source_files": [
+      "heldout_stage2_work/score_B_g1.json",
+      "heldout_stage2_work/score_H_g1.json"
+    ]
+  },
+  "notes": []
+}

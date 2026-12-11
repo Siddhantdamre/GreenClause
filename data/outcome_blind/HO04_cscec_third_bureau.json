@@ -1,0 +1,85 @@
+{
+  "id": "HO04",
+  "issuer": "CSCEC Third Bureau (Jian San YK01)",
+  "instrument": "Jian San YK01 (name as recorded in Notebook 12-06)",
+  "identifier": "240425.SH",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2024-12-31",
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "Projects rated Green Construction one-star or above, cumulative FY2023-2024",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 25,
+      "observed": 59,
+      "unit": "projects"
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "+10bp on the last interest year (2025-2026) if the SPT is missed",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Number of CSCEC Third Bureau (中建三局) construction projects rated 'Green Construction Level one-star or above' (绿色建造施工水平一星及以上)",
+      "quote": "\"中建三局获评“绿色建造施工水平一星及以上”的工程建设项目数量\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202504301665094899_1.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Cumulative over fiscal years 2023-2024",
+      "quote": "\"即 2023-2024 年度，中建三局获评“绿色建造施工水平一星及以上”的工程建设项目数量未达到不低于 25 个的目标\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202504301665094899_1.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "Not fewer than 25 projects",
+      "quote": "\"调升触发条件为中建三局未满足可持续发展绩效目标（SPT），即 2023-2024 年度，...工程建设项目数量未达到不低于 25 个的目标\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202504301665094899_1.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "7 projects rated in 2023 as of pre-issuance assessment report date; no recalculation clause mentioned",
+      "quote": "\"截至本期债券发行前评估报告出具之日，中建三局在 2023 年度已获评“绿色建造施工水平一星及以上”的工程建设项目数量为 7 个\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202504301665094899_1.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Coupon of last interest year (2025-2026) +10bp if SPT missed; unchanged if met",
+      "quote": "\"则本期债券最后一个计息年度（2025-2026 年）的票面利率将上调 10BPs。\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202504301665094899_1.pdf"
+    },
+    "observed_value": {
+      "value": "59 projects in 2023-2024",
+      "quote": "\"2023~2024 年度，中建三局获评“绿色建造施工水平一星及以上”的工程建设项目数量为 59 个\"; \"本期债券最后一个计息年度（2025~2026 年）的票面利率无需上调 10BPs\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202504301665094899_1.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Rated projects",
+        "observed": 59,
+        "comparator": ">=",
+        "target": 25
+      }
+    ],
+    "categorical": "achieved"
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 1,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "heldout_stage2_work/score_B_g1.json",
+      "heldout_stage2_work/score_H_g1.json"
+    ]
+  },
+  "notes": []
+}

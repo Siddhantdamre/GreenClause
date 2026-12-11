@@ -1,0 +1,117 @@
+{
+  "id": "HO01",
+  "issuer": "Legrand",
+  "instrument": "Legrand",
+  "identifier": "FR001400I5S6",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2024-12-31",
+  "spts": [
+    {
+      "id": "KPI3a",
+      "kpi": "Key suppliers engaged to reduce CO2eq",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 250,
+      "observed": 327,
+      "unit": "suppliers"
+    },
+    {
+      "id": "KPI3b",
+      "kpi": "CO2eq reduction committed by engaged suppliers by 2030 vs 2019",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 400,
+      "observed": 341,
+      "unit": "ktCO2eq"
+    },
+    {
+      "id": "KPI4",
+      "kpi": "Share of management positions filled by women",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 30.0,
+      "observed": 30.5,
+      "unit": "%"
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "+0.125% (3.500% to 3.625%) from the interest period after 31 Dec 2024 if any SPT is missed",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "KPI 3: key suppliers engaged by 2024 to reduce CO2eq and committed to reduce by 2030 (count of suppliers + ktCO2eq committed vs 2019); KPI 4: proportion of management positions (Hay grade 14+) filled by women, Legrand Group",
+      "quote": "\"KPI 3\" means the Legrand Group to have its key suppliers to be (x) engaged by 2024 to reduce their CO2eq emissions and (y) committed to reduce such CO2eq emissions by 2030 ... KPI 4: the proportion of management positions filled by women across the Legrand Group (via WebFetch, paraphrase-level)",
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2023/autres/Prospectus_Sustainability-Linked-Bond_2029_1685440891.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Target Observation Date 31 December 2024; notice within 180 days",
+      "quote": "Target Observation Date: 31 December 2024 (via WebFetch)",
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2023/autres/Prospectus_Sustainability-Linked-Bond_2029_1685440891.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "SPT KPI3: at least 250 key suppliers engaged with commitments of -400 ktCO2eq by 2030 vs 2019; SPT KPI4: 30% of managerial positions filled by women",
+      "quote": "\"at least 250 key suppliers engaged to reduce their CO2eq emissions\" ... \"30 per cent. of managerial positions across the Legrand Group\" (via WebFetch)",
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2023/autres/Prospectus_Sustainability-Linked-Bond_2029_1685440891.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "Baselines at 31 Dec 2021: KPI3 zero suppliers; KPI4 26.7%. Recalculation Event (perimeter/law/methodology) allows good-faith SPT recalculation if independently confirmed consistent with initial ambition",
+      "quote": "\"zero supplier engaged therefore no ktCO2eq commitment\"; \"26.7 per cent.\"; revision allowed provided \"independently confirmed that the proposed revision is consistent with the initial level of ambition\" (via WebFetch)",
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2023/autres/Prospectus_Sustainability-Linked-Bond_2029_1685440891.pdf"
+    },
+    "consequence (F5)": {
+      "value": "+0.125% step-up (3.500% to 3.625%) if any or both SPTs missed or reporting not published; applies from interest period after 31 Dec 2024",
+      "quote": "Sustainability Trigger Event if the Issuer fails to meet \"any or both of the SPTs\" ... rate rises from 3.500% to 3.625% (via WebFetch)",
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2023/autres/Prospectus_Sustainability-Linked-Bond_2029_1685440891.pdf"
+    },
+    "observed_value": {
+      "value": "KPI3: 327 suppliers engaged but -341 ktCO2eq committed (target -400); KPI4: 30.5%",
+      "quote": "\"the Legrand Group had 327 suppliers engaged to reduce their CO2eq emissions\" (-341 ktCO2eq vs 2019); \"30.5 per cent. of managerial positions across the Legrand Group are filled by women\"; \"the SPT for KPI 3 has not been achieved\" (via WebFetch)",
+      "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2025/autre/LEGRAND%20SA%20-%20SLB%20-%20Notice%20-%20Rapport%20assurance%20mode%CC%81re%CC%81e%20-%20ISAE%203000%20-%20conformite%CC%81%20SLB%20-%2005_1749144708.06.2025.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "KPI3 suppliers",
+        "observed": 327,
+        "comparator": ">=",
+        "target": 250
+      },
+      {
+        "label": "KPI3 ktCO2eq",
+        "observed": 341,
+        "comparator": ">=",
+        "target": 400
+      },
+      {
+        "label": "KPI4 women %",
+        "observed": 30.5,
+        "comparator": ">=",
+        "target": 30
+      }
+    ],
+    "categorical": "not_achieved"
+  },
+  "gold": {
+    "verdict": "BREACH",
+    "tier": 1,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "BREACH",
+    "headline_rule_H": "BREACH",
+    "source_files": [
+      "heldout_stage2_work/score_B_g1.json",
+      "heldout_stage2_work/score_H_g1.json"
+    ]
+  },
+  "notes": [
+    "KPI3 is one SPT with two limbs (suppliers AND ktCO2eq); either limb missing misses the SPT."
+  ]
+}

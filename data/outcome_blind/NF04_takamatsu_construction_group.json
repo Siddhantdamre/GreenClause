@@ -1,0 +1,86 @@
+{
+  "id": "NF04",
+  "issuer": "Takamatsu Construction Group",
+  "instrument": "Takamatsu Construction Group 2nd unsecured bond (SL green bond) 2021-03, JPY10bn",
+  "identifier": "",
+  "frame": "Japan MoE Green Finance Portal SLB list (new frame)",
+  "observation_date": "2025-03-31",
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "Cumulative SDGs-contribution sales FY3/2022-FY3/2025",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 3911,
+      "observed": 4167,
+      "unit": "JPY 100m",
+      "note": "4-year cumulative window; the single-year figure (1,247) is not the binding measure."
+    }
+  ],
+  "consequence": {
+    "type": "redemption_premium",
+    "description": "Premium of JPY 0.5 per JPY 100 face if the SPT is not achieved",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "SDGs contribution sales (SDGs貢献売上高): simple sum of 11 group revenue/output items (renewable plant construction, green buildings CASBEE/ZEB, seismic, senior housing etc.), group-wide, JPY 100m",
+      "quote": "「SDGs 貢献売上高」は、当社グループの以下の数値を単純合算したものとする。 (via WebFetch)",
+      "url": "https://www.jcr.co.jp/download/cda791738d429c73fbec2861cfc77ecf1a1ebe7edb9b1184c1/20d1310.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "4-year cumulative window FY3/2022 to FY3/2025; explicit test date not stated",
+      "quote": "2022 年 3 月期から 2025 年 3 月期までの SDGs 貢献売上高について、累計 3,911 億円以上を達成",
+      "url": "https://www.jcr.co.jp/download/cda791738d429c73fbec2861cfc77ecf1a1ebe7edb9b1184c1/20d1310.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "Cumulative SDGs contribution sales >= JPY 391.1bn over FY3/2022-FY3/2025",
+      "quote": "グループ会社全体の SDGs 貢献売上高が将来(2022/3 期以降)4 か年度累計で 3,911 億円以上",
+      "url": "https://www2.jpx.co.jp/disc/17620/140120210312477895.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "Reference: FY3/2018-FY3/2020 average JPY 92.7bn; no restatement rule stated",
+      "quote": "Average FY3/2018-FY3/2020 927億円; target grows 1.52% p.a. from this (via WebFetch summary); 再計算 not mentioned",
+      "url": "https://www.jcr.co.jp/download/8edd95ee2ba0652e75f05372496a9a4540d572bd94fbf2eae7/25d0574.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Premium of JPY 0.5 per JPY 100 face if SPT not achieved (single SPT)",
+      "quote": "SPTs が未達の場合は社債の金額 100 円につき 0.5 円のプレミアムを支払う。",
+      "url": "https://www2.jpx.co.jp/disc/17620/140120210312477895.pdf"
+    },
+    "observed_value": {
+      "value": "Cumulative JPY 416.7bn (797+1,053+1,070+1,247 億円), 106.5% of 3,911",
+      "quote": "Table: FY3/2025 annual 1,247, cumulative 4,167, progress 106.5%; 「SPT 達成となった。」 (via WebFetch)",
+      "url": "https://www.jcr.co.jp/download/8edd95ee2ba0652e75f05372496a9a4540d572bd94fbf2eae7/25d0574.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "SDGs sales single year (JPY 100m)",
+        "observed": 1247,
+        "comparator": ">=",
+        "target": 1164
+      }
+    ],
+    "categorical": "achieved"
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 1,
+    "file": "newframe_work/newframe_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "newframe_work/score_B_g3.json",
+      "newframe_work/score_H_g3.json"
+    ]
+  },
+  "notes": []
+}

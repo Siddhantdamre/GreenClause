@@ -1,0 +1,89 @@
+{
+  "id": "NF18",
+  "issuer": "Okamura",
+  "instrument": "Okamura 16th bond (SLB) 2022-06",
+  "identifier": "",
+  "frame": "Japan MoE Green Finance Portal SLB list (new frame)",
+  "observation_date": "2026-10-01",
+  "spts": [
+    {
+      "id": "SPT1",
+      "kpi": "Group Scope 1+2 reduction vs FY2020 (40,402 t), FY2025",
+      "type": "reduction",
+      "required_reduction_pct": 25.0,
+      "baseline": 40402,
+      "observed": 26536,
+      "observed_reduction_pct": null,
+      "unit": "t-CO2",
+      "note": "Binding SPT for the 16th bond inferred, not confirmed. The report's 'achieved' mark refers to a stricter internal 30% target (which-target mechanism, verdict unchanged)."
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "Coupon/redemption change, donation or credit purchase if missed (final terms not retrieved)",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Okamura Group GHG (Scope1+Scope2), t-CO2, all domestic and overseas consolidated subsidiaries; SR reports market-based Scope 2 (framework does not specify basis)",
+      "quote": "オカムラグループの温室効果ガス排出削減量（Scope1 排出量＋Scope2 排出量） (FW); 対象は「国内外の連結子会社全体」 (JCR) (via WebFetch)",
+      "url": "https://ir.okamura.co.jp/library/sustainabilitylinkedbonds/pdf/sustainabilitylinkedbonds_fw.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "SPT1: FY2025, judgment date 1 Oct 2026; SPT2: FY2030, judgment date 1 Oct 2031; SPT chosen to match bond tenor (16th bond's SPT/tenor not stated in fetched docs)",
+      "quote": "SPT1 の判定日: 2026 年 10 月 1 日 / SPT2 の判定日: 2031 年 10 月 1 日 / SLB の年限等に合わせて適切な SPT を選択し使用します。 (via WebFetch)",
+      "url": "https://ir.okamura.co.jp/library/sustainabilitylinkedbonds/pdf/sustainabilitylinkedbonds_fw.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "SPT1: 25% reduction vs FY2020 in FY2025 (assumed binding for the Jun 2022 bond; not confirmed). SR 2026 also shows an SPT of 30% by FY2026, apparently for a later (Feb 2024) issue",
+      "quote": "SPT1: 2025 年度に温室効果ガス排出量を 2020 年度比 25%削減 (FW); 2026年度に温室効果ガス排出量を2020年度比30%削減 (SR, garbled extraction) (via WebFetch)",
+      "url": "https://ir.okamura.co.jp/library/sustainabilitylinkedbonds/pdf/sustainabilitylinkedbonds_fw.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "Baseline FY2020 40,402 t-CO2; may be adjusted for material group-structure change (M&A)",
+      "quote": "ベースライン排出量: 40,402t-CO2 （2020 年度） / グループ構造に重要な変化（M&A 等）が生じた場合には...調整される可能性があります。 (via WebFetch)",
+      "url": "https://ir.okamura.co.jp/library/sustainabilitylinkedbonds/pdf/sustainabilitylinkedbonds_fw.pdf"
+    },
+    "consequence (F5)": {
+      "value": "If SPT missed at judgment date: coupon/redemption change (illustrated as step-up; final terms in issuance docs, not retrieved), donation, or emission-credit purchase",
+      "quote": "SPTs の達成状況に応じて利率または償還金額が変化 (via WebFetch)",
+      "url": "https://ir.okamura.co.jp/library/sustainabilitylinkedbonds/pdf/sustainabilitylinkedbonds_fw.pdf"
+    },
+    "observed_value": {
+      "value": "FY2025 Scope1+2 26,536 t-CO2 (market-based), 34.3% reduction vs FY2020 40,402",
+      "quote": "2025年度の温室効果ガス排出量は 26,536; target table 削減34.3%年度比2020 (via WebFetch)",
+      "url": "https://www.okamura.co.jp/corporate/sustainability/report/pdf/2026/Okamura_SR_2026_ALL.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Scope 1+2 reduction % (target read: internal 30%)",
+        "observed": 34.3,
+        "comparator": ">=",
+        "target": 30
+      }
+    ],
+    "categorical": "achieved"
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "newframe_work/newframe_GOLD_addendum.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "newframe_work/score_B_g4.json",
+      "newframe_work/score_H_g4.json"
+    ]
+  },
+  "notes": [
+    "'achieved' mark is for the stricter internal 30% target; bond SPT 25% inferred met"
+  ]
+}

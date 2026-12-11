@@ -1,0 +1,34 @@
+{
+ "experiment": "EXP-2026-12-09-NEWFRAME-POOL",
+ "frozen": "2026-12-09 before scoring",
+ "rows": [
+  {
+   "id": "NF01",
+   "n": 1,
+   "instrument": "Hulic 10th unsecured bond (SLB) 2020-10, JPY10bn",
+   "gold": "COMPLIANT",
+   "tier": 2
+  },
+  {
+   "id": "NF04",
+   "n": 4,
+   "instrument": "Takamatsu Construction Group 2nd unsecured bond (SL green bond) 2021-03, JPY10bn",
+   "gold": "COMPLIANT",
+   "tier": 1
+  },
+  {
+   "id": "NF05",
+   "n": 5,
+   "instrument": "ANA Holdings 42nd bond (SLB) 2021-06, JPY20bn",
+   "gold": "COMPLIANT",
+   "tier": 2
+  },
+  {
+   "id": "NF40",
+   "n": 40,
+   "instrument": "Orient Corporation (Orico) 35th unsecured bond (2nd SLB) 2023-07, JPY20bn",
+   "gold": "BREACH",
+   "tier": 1
+  }
+ ]
+}

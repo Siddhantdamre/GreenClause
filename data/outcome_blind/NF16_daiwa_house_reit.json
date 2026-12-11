@@ -1,0 +1,93 @@
+{
+  "id": "NF16",
+  "issuer": "Daiwa House REIT",
+  "instrument": "Daiwa House REIT 18th bond (SLB) 2022-05",
+  "identifier": "",
+  "frame": "Japan MoE Green Finance Portal SLB list (new frame)",
+  "observation_date": "2026-04-30",
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "CDP climate rating (A List)",
+      "type": "rating",
+      "scale": [
+        "D-",
+        "D",
+        "C-",
+        "C",
+        "B-",
+        "B",
+        "A-",
+        "A"
+      ],
+      "minimum": "A",
+      "observed": "A",
+      "note": "A in each annual test April 2023-April 2026."
+    }
+  ],
+  "consequence": {
+    "type": "coupon_grid",
+    "description": "A: -0.025% for the year; A-: +0.010%; B or below: +0.025%",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "CDP Climate Change Program rating of the Investment Corporation (9-grade scale); A List recognition",
+      "quote": "CDP 気候変動プログラムにおいて、本投資法人が最高評価であるAリスト企業に認定されること (via WebFetch)",
+      "url": "https://www2.jpx.co.jp/disc/89840/140120220512542815.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Annual tests at end of April each year from April 2023 until maturity (25 May 2029); each test sets the coupon for one year",
+      "quote": "2023 年 4 月末日を初回とし、以後償還期日までの各年 4 月末日 (via WebFetch)",
+      "url": "https://www2.jpx.co.jp/disc/89840/140120220512542815.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "CDP climate rating A (A List)",
+      "quote": "本投資法人が最高評価であるAリスト企業に認定されること (via WebFetch)",
+      "url": "https://www2.jpx.co.jp/disc/89840/140120220512542815.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "quote": "No baseline or recalculation rule stated (rating-based KPI)",
+      "url": "https://www2.jpx.co.jp/disc/89840/140120220512542815.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Two-way coupon: A => -0.025% for the year; A- => +0.010%; B or below => +0.025%",
+      "quote": "「A」評価を獲得した場合、当該判定の適用される 1 年間の利率について、条件決定時の当初利率から 0.025％引き下げます。/ CDP 評価が「A-」評価の場合は当初利率から 0.010％、「B」評価以下の場合は当初利率から 0.025％引き上げます。 (via WebFetch)",
+      "url": "https://www2.jpx.co.jp/disc/89840/140120220512542815.pdf"
+    },
+    "observed_value": {
+      "value": "CDP climate 'A' / A List for five consecutive years as of April 2026 presentation",
+      "quote": "Awarded the highest score of \"A\" for five consecutive years and named on the Climate Change \"A List\" (ESG External Evaluations p.29, Investor Presentation FP ended Feb 2026, dated 16 Apr 2026; via WebFetch, sentence truncated by tool)",
+      "url": "https://www.daiwahouse-reit.co.jp/file/en-ir_news-782a37ac3de3f97e2df2e91c5a3b0d371b22d87a.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "CDP rank",
+        "observed": 8,
+        "comparator": ">=",
+        "target": 8
+      }
+    ],
+    "categorical": null
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "newframe_work/newframe_GOLD_addendum.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "newframe_work/score_B_g4.json",
+      "newframe_work/score_H_g4.json"
+    ]
+  },
+  "notes": []
+}

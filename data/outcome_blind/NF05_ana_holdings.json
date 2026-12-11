@@ -1,0 +1,133 @@
+{
+  "id": "NF05",
+  "issuer": "ANA Holdings",
+  "instrument": "ANA Holdings 42nd bond (SLB) 2021-06, JPY20bn",
+  "identifier": "",
+  "frame": "Japan MoE Green Finance Portal SLB list (new frame)",
+  "observation_date": "2023-03-31",
+  "spts": [
+    {
+      "id": "SPT1",
+      "kpi": "DJSI World and DJSI Asia Pacific constituent",
+      "type": "boolean",
+      "observed": true,
+      "observed_text": "○"
+    },
+    {
+      "id": "SPT2",
+      "kpi": "FTSE4Good Index constituent",
+      "type": "boolean",
+      "observed": true,
+      "observed_text": "○"
+    },
+    {
+      "id": "SPT3",
+      "kpi": "MSCI Japan ESG Select Leaders Index constituent",
+      "type": "boolean",
+      "observed": false,
+      "observed_text": "×"
+    },
+    {
+      "id": "SPT4",
+      "kpi": "CDP climate score A- or higher",
+      "type": "rating",
+      "scale": [
+        "D-",
+        "D",
+        "C-",
+        "C",
+        "B-",
+        "B",
+        "A-",
+        "A"
+      ],
+      "minimum": "A-",
+      "observed": "A",
+      "observed_text": "○ (A)"
+    }
+  ],
+  "consequence": {
+    "type": "donation",
+    "description": "Donation of 0.1% of the bond amount per year for FY2024-2026 if two or more SPTs are unmet",
+    "trigger": {
+      "rule": "at_least",
+      "k": 2
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Four ESG external-rating SPTs: DJSI World and DJSI Asia Pacific constituent; FTSE4Good Index constituent; MSCI Japan ESG Select Leaders Index constituent; CDP score A- or higher",
+      "quote": "SPT list on the page (DJSI World/Asia Pacific, FTSE4Good, MSCI Japan ESG Select Leaders, CDP「A-」以上) (via WebFetch)",
+      "url": "https://www.ana.co.jp/group/csr/basic_approach/linkedbonds/"
+    },
+    "observation_window (F2)": {
+      "value": "Status as of judgment date, end of FY2022 (31 Mar 2023)",
+      "quote": "判定日の2022年度末（2023年3月31日）時点において",
+      "url": "https://www.ana.co.jp/group/csr/basic_approach/linkedbonds/"
+    },
+    "binding_threshold (F3)": {
+      "value": "Trigger threshold: no more than one of the four SPTs unmet (two or more unmet triggers the consequence)",
+      "quote": "上記4つのSPTsのうち、2022年度末（2023年3月31日）時点で2項目以上が未達成の場合",
+      "url": "https://www.ana.co.jp/group/csr/basic_approach/linkedbonds/"
+    },
+    "baseline_and_restatement (F4)": {
+      "quote": "No baseline or restatement rule stated on page (index membership / rating KPIs)"
+    },
+    "consequence (F5)": {
+      "value": "Donation of 0.1% of the bond amount per year for FY2024-2026 if 2+ SPTs unmet",
+      "quote": "2項目以上が未達成の場合 ... 社債発行額の0.1% × 3年 (FY2024-2026) を寄付 (via WebFetch summary)",
+      "url": "https://www.ana.co.jp/group/csr/basic_approach/linkedbonds/"
+    },
+    "observed_value": {
+      "value": "FY2022: DJSI ○, FTSE4Good ○, MSCI Japan ESG Select Leaders ×, CDP ○ (A); 1 of 4 missed",
+      "quote": "Results table 2022: DJSI ○, FTSE4Good ○, MSCI ×, CDP ○(A); 「判定日の2022年度末（2023年3月31日）時点において、ESGに関わる外部評価である以下3つのSPTsを達成しました。」 (via WebFetch)",
+      "url": "https://www.ana.co.jp/group/csr/basic_approach/linkedbonds/"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "DJSI",
+        "observed": 1,
+        "comparator": ">=",
+        "target": 1
+      },
+      {
+        "label": "FTSE4Good",
+        "observed": 1,
+        "comparator": ">=",
+        "target": 1
+      },
+      {
+        "label": "MSCI Japan ESG Select Leaders",
+        "observed": 0,
+        "comparator": ">=",
+        "target": 1
+      },
+      {
+        "label": "CDP >= A-",
+        "observed": 1,
+        "comparator": ">=",
+        "target": 1
+      }
+    ],
+    "categorical": null
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "newframe_work/newframe_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "BREACH",
+    "source_files": [
+      "newframe_work/score_B_g3.json",
+      "newframe_work/score_H_g3.json"
+    ]
+  },
+  "notes": [
+    "Consequence aggregation: the contract needs two misses; one miss has no consequence."
+  ]
+}

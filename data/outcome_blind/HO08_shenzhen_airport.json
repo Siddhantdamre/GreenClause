@@ -1,0 +1,70 @@
+{
+  "id": "HO08",
+  "issuer": "Shenzhen Airport",
+  "instrument": "Shenzhen Airport 24 Shen Ji 01",
+  "identifier": "148740.SZ",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": null,
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "Not located",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": null,
+      "observed": null,
+      "unit": "",
+      "note": "Terms document had no SLB terms; annual report failed to fetch."
+    }
+  ],
+  "consequence": {
+    "type": "unknown",
+    "description": "Not located",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "quote": "T document is an issuance results announcement with no KPI definition (via WebFetch)",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-05-21/1220119506.PDF"
+    },
+    "observation_window (F2)": {
+      "quote": "No observation date/period in issuance results announcement (via WebFetch)",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-05-21/1220119506.PDF"
+    },
+    "binding_threshold (F3)": {
+      "quote": "No SPT value stated; only title \"2024 年面向专业投资者公开发行公司债券（第一期）（可持续挂钩）\" (via WebFetch)",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-05-21/1220119506.PDF"
+    },
+    "baseline_and_restatement (F4)": {
+      "quote": "No baseline or recalculation clause stated (via WebFetch)",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-05-21/1220119506.PDF"
+    },
+    "consequence (F5)": {
+      "quote": "No step-up terms stated; deal facts only: RMB 500m, coupon 2.25% (via WebFetch)",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-05-21/1220119506.PDF"
+    },
+    "observed_value": {
+      "quote": "R document could not be fetched (client_error)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202504301665119317_1.pdf"
+    }
+  },
+  "headline": null,
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 1,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "UNDETERMINABLE",
+    "headline_rule_H": "UNDETERMINABLE",
+    "source_files": [
+      "heldout_stage2_work/score_B_g1.json",
+      "heldout_stage2_work/score_H_g1.json"
+    ]
+  },
+  "notes": []
+}

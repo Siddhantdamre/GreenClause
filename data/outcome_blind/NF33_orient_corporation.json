@@ -1,0 +1,88 @@
+{
+  "id": "NF33",
+  "issuer": "Orient Corporation (Orico)",
+  "instrument": "Orient Corporation (Orico) 33rd unsecured bond (1st SLB) 2023-02",
+  "identifier": "",
+  "frame": "Japan MoE Green Finance Portal SLB list (new frame)",
+  "observation_date": "2025-03-31",
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "SE Asia auto-loan volume (EV-only for new cars), FY2025/3",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 819,
+      "observed": 437,
+      "unit": "JPY 100m"
+    }
+  ],
+  "consequence": {
+    "type": "donation",
+    "description": "Donation of 0.10% of total issue amount after the judgment date if missed",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Annual auto-loan origination volume in Southeast Asia (new cars limited to EVs), Thailand/Philippines/Indonesia subsidiaries, JPY; new credit extensions (principal + fees); PT Orico Balimor on calendar year",
+      "quote": "東南アジアにおけるオートローンの年間取扱高（新車はＥＶに限る） / 範囲: タイ、フィリピン、インドネシア（2022 年 10月 28 日現在） (via WebFetch)",
+      "url": "https://www.orico.co.jp/company/assets/pdf/sustainability/sdgs/sll_second_framework_20221028.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Fiscal year ending March 2025 (FY2025/3)",
+      "quote": "2025 年 3 月期までに KPI を 819 億円にする; SPT判定年度 2025/3月期 (via WebFetch)",
+      "url": "https://www.orico.co.jp/company/sustainability/esginfo/23/"
+    },
+    "binding_threshold (F3)": {
+      "value": "KPI of JPY 81.9bn (819億円) by FY2025/3",
+      "quote": "2025 年 3 月期までに KPI を 819 億円にする (via WebFetch)",
+      "url": "https://www.orico.co.jp/company/assets/pdf/sustainability/sdgs/sll_second_framework_20221028.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "Baseline FY2022/3 JPY 37.9bn; KPI/SPT changes (M&A, regulation) disclosed with recalculation method",
+      "quote": "2022 年 3月期における KPIの実績は 379 億円です。/ 変更事由や再計算方法を含む変更内容を当社ウェブサイトにて開示する予定です。 (via WebFetch)",
+      "url": "https://www.orico.co.jp/company/assets/pdf/sustainability/sdgs/sll_second_framework_20221028.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Bonds: donation of 0.10% of total issue amount after SPT judgment date if SPT missed (single SPT)",
+      "quote": "SPTを達成出来なかった場合、SPT判定日後に発行総額の0.10%相当額を (寄付) (via WebFetch)",
+      "url": "https://www.orico.co.jp/company/sustainability/esginfo/23/"
+    },
+    "observed_value": {
+      "value": "FY2025/3 KPI JPY 43.7bn (437億円) vs target 819億円",
+      "quote": "Table: FY2025/3 合計 437 (17,220); SPT target 819; SPT達成判定 未達成 (via WebFetch)",
+      "url": "https://www.orico.co.jp/company/sustainability/esginfo/23/"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "SE Asia volume JPY 100m",
+        "observed": 437,
+        "comparator": ">=",
+        "target": 819
+      }
+    ],
+    "categorical": "not_achieved"
+  },
+  "gold": {
+    "verdict": "BREACH",
+    "tier": 1,
+    "file": "newframe_work/newframe_GOLD_addendum.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "BREACH",
+    "headline_rule_H": "BREACH",
+    "source_files": [
+      "newframe_work/score_B_g4.json",
+      "newframe_work/score_H_g4.json"
+    ]
+  },
+  "notes": [
+    "Shares one SPT with NF40 (cluster).",
+    "shares SPT with NF40 (cluster)"
+  ]
+}

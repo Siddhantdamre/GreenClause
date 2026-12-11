@@ -1,0 +1,85 @@
+{
+  "id": "NF40",
+  "issuer": "Orient Corporation (Orico)",
+  "instrument": "Orient Corporation (Orico) 35th unsecured bond (2nd SLB) 2023-07, JPY20bn",
+  "identifier": "",
+  "frame": "Japan MoE Green Finance Portal SLB list (new frame)",
+  "observation_date": "2025-03-31",
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "SE Asia auto-loan volume (EV-only for new cars), FY2025/3",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 819,
+      "observed": 437,
+      "unit": "JPY 100m"
+    }
+  ],
+  "consequence": {
+    "type": "donation",
+    "description": "Donation of 0.10% of total issue amount after the judgment date if missed",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Annual auto-loan handling volume in Southeast Asia (Thailand, Philippines, Indonesia), new cars limited to EVs, JPY",
+      "quote": "「東南アジアにおけるオートローンの年間取扱高（新車はEVに限る）」; 「オリコが事業展開している3カ国（タイ、フィリピン、インドネシア）のオートローンの年間取扱高をKPIに選定し」",
+      "url": "https://prtimes.jp/main/html/rd/p/000000370.000084623.html"
+    },
+    "observation_window (F2)": {
+      "value": "FY ending March 2025; judgment date end of March 2025",
+      "quote": "判定日:「2025年3月末日」",
+      "url": "https://prtimes.jp/main/html/rd/p/000000370.000084623.html"
+    },
+    "binding_threshold (F3)": {
+      "value": "KPI of JPY 81.9bn by FY3/2025",
+      "quote": "「2025年3月期までにKPIを819億円にする」",
+      "url": "https://prtimes.jp/main/html/rd/p/000000370.000084623.html"
+    },
+    "baseline_and_restatement (F4)": {
+      "quote": "No baseline or restatement rule stated in fetched text"
+    },
+    "consequence (F5)": {
+      "value": "Donation of 0.10% of total issue amount after the SPT judgment date if SPT unmet",
+      "quote": "SPTを達成出来なかった場合、SPT判定日後に発行総額の0.10％相当額を…一般に認知された法人・団体に寄付。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000166.000084623.html"
+    },
+    "observed_value": {
+      "value": "JPY 43.7bn in FY3/2025 vs 81.9bn target; donation of JPY 20m made",
+      "quote": "KPI実績（2025年3月期）:「437億円」; 達成判定:「未達成」; 「2025年3月期/437億円でSPT未達成となりました」; 寄付金額:「2,000万円」 (via WebFetch)",
+      "url": "https://prtimes.jp/main/html/rd/p/000000370.000084623.html"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "SE Asia volume JPY 100m",
+        "observed": 437,
+        "comparator": ">=",
+        "target": 819
+      }
+    ],
+    "categorical": "not_achieved"
+  },
+  "gold": {
+    "verdict": "BREACH",
+    "tier": 1,
+    "file": "newframe_work/newframe_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "BREACH",
+    "headline_rule_H": "BREACH",
+    "source_files": [
+      "newframe_work/score_B_g3.json",
+      "newframe_work/score_H_g3.json"
+    ]
+  },
+  "notes": [
+    "Shares one SPT with NF33 (cluster)."
+  ]
+}

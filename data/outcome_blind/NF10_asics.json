@@ -1,0 +1,94 @@
+{
+  "id": "NF10",
+  "issuer": "ASICS",
+  "instrument": "ASICS 5th unsecured bond (SLB) 2021-12",
+  "identifier": "",
+  "frame": "Japan MoE Green Finance Portal SLB list (new frame)",
+  "observation_date": "2026-06-30",
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "CDP Climate Change score (2025)",
+      "type": "rating",
+      "scale": [
+        "D-",
+        "D",
+        "C-",
+        "C",
+        "B-",
+        "B",
+        "A-",
+        "A"
+      ],
+      "minimum": "A-",
+      "observed": "A"
+    }
+  ],
+  "consequence": {
+    "type": "credit_purchase",
+    "description": "Purchase emission credits equal to 0.1% of issue amount if missed",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "CDP Climate Change final score (company-level)",
+      "quote": "ＣＤＰ気候変動の最終スコア「Ａ－」以上の維持 (via WebFetch)",
+      "url": "https://assets.asics.com/system/media_libraries/16579/file.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "2025 performance (CDP 2025 score), judged as of end-June 2026",
+      "quote": "2025年のパフォーマンスをもって達成状況を判定します / ２０２６年６月末時点で、上記のＳＰＴが未達成の場合 (via WebFetch)",
+      "url": "https://assets.asics.com/system/media_libraries/16579/file.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "CDP climate score A- or higher",
+      "quote": "ＣＤＰ気候変動の最終スコア「Ａ－」以上の維持 (via WebFetch)",
+      "url": "https://assets.asics.com/system/media_libraries/16579/file.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "quote": "No baseline or recalculation rule stated (rating-based KPI)",
+      "url": "https://assets.asics.com/system/media_libraries/16579/file.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Purchase emission credits equal to 0.1% of issue amount (donation fallback); no coupon step-up",
+      "quote": "社債発行額の0.1％相当額の排出権...を購入します (via WebFetch)",
+      "url": "https://assets.asics.com/system/media_libraries/16579/file.pdf"
+    },
+    "observed_value": {
+      "value": "2025 CDP climate: A",
+      "quote": "Table: 2025 実績 'A' vs 目標 'Ａ－ 以上' (via WebFetch)",
+      "url": "https://corp.asics.com/jp/investor_relations/stock_info/ratings/sustainability_linked_bond"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "CDP rank (A=8, A-=7)",
+        "observed": 8,
+        "comparator": ">=",
+        "target": 7
+      }
+    ],
+    "categorical": null
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "newframe_work/newframe_GOLD_addendum.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "newframe_work/score_B_g4.json",
+      "newframe_work/score_H_g4.json"
+    ]
+  },
+  "notes": [
+    "O is KPI value next to target only; collector says could be downgraded"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+ "experiment": "EXP-2026-12-09-NEWFRAME-POOL",
+ "part": "addendum: rows from resumed collection",
+ "frozen": "2026-12-09 before scoring",
+ "rows": [
+  {
+   "id": "NF10",
+   "n": 10,
+   "instrument": "ASICS 5th unsecured bond (SLB) 2021-12",
+   "gold": "COMPLIANT",
+   "tier": 2,
+   "note": "O is KPI value next to target only; collector says could be downgraded"
+  },
+  {
+   "id": "NF11",
+   "n": 11,
+   "instrument": "TDK 9th unsecured bond (SLB) 2021-12",
+   "gold": "COMPLIANT",
+   "tier": 2,
+   "note": "O is KPI value next to target only"
+  },
+  {
+   "id": "NF14",
+   "n": 14,
+   "instrument": "Obayashi 25th unsecured bond (SLB, 5y) 2022-04",
+   "gold": "COMPLIANT",
+   "tier": 1
+  },
+  {
+   "id": "NF16",
+   "n": 16,
+   "instrument": "Daiwa House REIT 18th bond (SLB) 2022-05",
+   "gold": "COMPLIANT",
+   "tier": 2
+  },
+  {
+   "id": "NF18",
+   "n": 18,
+   "instrument": "Okamura 16th bond (SLB) 2022-06",
+   "gold": "COMPLIANT",
+   "tier": 2,
+   "note": "'achieved' mark is for the stricter internal 30% target; bond SPT 25% inferred met"
+  },
+  {
+   "id": "NF33",
+   "n": 33,
+   "instrument": "Orient Corporation (Orico) 33rd unsecured bond (1st SLB) 2023-02",
+   "gold": "BREACH",
+   "tier": 1,
+   "note": "shares SPT with NF40 (cluster)"
+  }
+ ]
+}

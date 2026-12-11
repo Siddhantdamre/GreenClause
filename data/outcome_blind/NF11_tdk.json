@@ -1,0 +1,125 @@
+{
+  "id": "NF11",
+  "issuer": "TDK",
+  "instrument": "TDK 9th unsecured bond (SLB) 2021-12",
+  "identifier": "",
+  "frame": "Japan MoE Green Finance Portal SLB list (new frame)",
+  "observation_date": "2026-03-31",
+  "spts": [
+    {
+      "id": "SPT1",
+      "kpi": "Scope 1+2 CO2 per net sales, index FY2014=100",
+      "type": "threshold",
+      "comparator": "<=",
+      "threshold": 70.0,
+      "observed": 31.0,
+      "unit": "index"
+    },
+    {
+      "id": "SPT2",
+      "kpi": "CDP climate score A or A-",
+      "type": "rating",
+      "scale": [
+        "D-",
+        "D",
+        "C-",
+        "C",
+        "B-",
+        "B",
+        "A-",
+        "A"
+      ],
+      "minimum": "A-",
+      "observed": "A-"
+    },
+    {
+      "id": "SPT3",
+      "kpi": "Renewable electricity ratio",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 50.0,
+      "observed": 63.7,
+      "unit": "%"
+    }
+  ],
+  "consequence": {
+    "type": "donation",
+    "description": "Donation of 0.3% of issue amount if two or more of three SPTs are missed",
+    "trigger": {
+      "rule": "at_least",
+      "k": 2
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "KPI-1: (Scope1+Scope2 CO2)/consolidated net sales, t-CO2/100m JPY, TDK group (consolidated, production sites), indexed FY2014=100; KPI-2: CDP climate final score; KPI-3: renewable electricity ratio",
+      "quote": "スコープ 1（直接排出量）とスコープ 2（エネルギー起源間接排出量）の合計値を連結損益計算書上の売上高で除した値である。 / いずれも TDK グループ全体（連結・生産拠点）が対象である。 (via WebFetch)",
+      "url": "https://www.r-i.co.jp/news_release_suf/2021/10/news_release_suf_20211020_jpn_01.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "SPT-1 and SPT-3: FY2025 (FY ending March 2026); SPT-2: calendar 2025 CDP score",
+      "quote": "SPT-1 と SPT-3 については 2025 年度、SPT-2 については 2025 年のパフォーマンスをもって各達成状況を判定する。 (via WebFetch)",
+      "url": "https://www.r-i.co.jp/news_release_suf/2021/10/news_release_suf_20211020_jpn_01.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "SPT-1: intensity index <=70.0 (30% improvement vs FY2014); SPT-2: CDP A/A-; SPT-3: renewable electricity 50%",
+      "quote": "SPT-1 は 2025 年度における CO2 排出量の売上高原単位（KPI-1）を 2014 年度対比で 30%改善すること / A／A－スコアの維持 / 再生可能エネルギー電力導入率（KPI-3）で 50%を達成すること (via WebFetch)",
+      "url": "https://www.r-i.co.jp/news_release_suf/2021/10/news_release_suf_20211020_jpn_01.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "Baseline FY2014 = 100; changes disclosed with recalculation method if unforeseen circumstances",
+      "quote": "2014 年度の実績を基準に指数する / 変更事由や再計算方法を含む変更内容を開示する予定である。 (via WebFetch)",
+      "url": "https://www.r-i.co.jp/news_release_suf/2021/10/news_release_suf_20211020_jpn_01.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Donation of cumulative 0.3% of issue amount if two or more of three SPTs missed",
+      "quote": "TDK が 3 つの SPTs のいずれか 2 つ以上を達成できなかった場合、償還までに、累計で債券発行額の 0.3%相当額の寄付を実施する。 (via WebFetch)",
+      "url": "https://www.r-i.co.jp/news_release_suf/2021/10/news_release_suf_20211020_jpn_01.pdf"
+    },
+    "observed_value": {
+      "value": "FY March 2026 intensity index 31.0; CDP 2025 A-; renewable ratio FY March 2026 63.7%",
+      "quote": "KPI tables on page: FY March 2026 (judgment year) index 31.0; CDP 2025 (judgment year) A-; renewable ratio 2026 (judgment year) 63.7% (via WebFetch)",
+      "url": "https://www.tdk.com/en/sustainability/tdk_sustainability/fundraising/link-loan"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "CO2 intensity index",
+        "observed": 31.0,
+        "comparator": "<=",
+        "target": 70.0
+      },
+      {
+        "label": "CDP rank",
+        "observed": 7,
+        "comparator": ">=",
+        "target": 7
+      },
+      {
+        "label": "Renewable %",
+        "observed": 63.7,
+        "comparator": ">=",
+        "target": 50
+      }
+    ],
+    "categorical": null
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "newframe_work/newframe_GOLD_addendum.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "newframe_work/score_B_g4.json",
+      "newframe_work/score_H_g4.json"
+    ]
+  },
+  "notes": [
+    "O is KPI value next to target only"
+  ]
+}

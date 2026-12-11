@@ -1,0 +1,86 @@
+{
+  "id": "HO12",
+  "issuer": "Tesco",
+  "instrument": "Tesco GBP400m 1.875% 2028",
+  "identifier": "XS2403381069",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2026-02-28",
+  "spts": [
+    {
+      "id": "GHG",
+      "kpi": "Scope 1+2 GHG reduction vs 2015/16, reference year 2025/26",
+      "type": "reduction",
+      "required_reduction_pct": 60.0,
+      "baseline": null,
+      "observed": null,
+      "observed_reduction_pct": 68.0,
+      "unit": "%"
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "+0.375% p.a. on a GHG KPI Step Up Event",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Scope 1 and 2 GHG emissions reduction (GHG KPI); detailed definition in Offering Circular not fetched. Report chart shows Scope 2 market-based",
+      "quote": "GHG KPI Step Up Event (paragraph 16(i)) (via WebFetch); report legend 'Scope 2 (market-based method)'",
+      "url": "https://www.tescoplc.com/media/758107/uko2-2003575561-v1-gbp400m-final-terms-executed-291021.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Reference year 2025/2026 financial year",
+      "quote": "2025/2026 financial year (paragraph 16(iv)) (via WebFetch)",
+      "url": "https://www.tescoplc.com/media/758107/uko2-2003575561-v1-gbp400m-final-terms-executed-291021.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "GHG KPI threshold 60 per cent. reduction",
+      "quote": "60 per cent. (paragraph 16(vi)) (via WebFetch)",
+      "url": "https://www.tescoplc.com/media/758107/uko2-2003575561-v1-gbp400m-final-terms-executed-291021.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "2015/16 baseline (value not stated); recalculation rules not in Final Terms",
+      "quote": "ahead of our 60% reduction target against a 2015/16 baseline (via WebFetch)",
+      "url": "https://www.tescoplc.com/media/yjmlhji0/tesco-sustainability-report-2026.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Coupon step-up 0.375% p.a. on GHG KPI Step Up Event",
+      "quote": "0.375 per cent. per annum in respect of a GHG KPI Step Up Event (via WebFetch)",
+      "url": "https://www.tescoplc.com/media/758107/uko2-2003575561-v1-gbp400m-final-terms-executed-291021.pdf"
+    },
+    "observed_value": {
+      "value": "68% reduction in Scope 1 and 2 vs 2015/16 in 2025/26",
+      "quote": "reducing our Scope 1 and 2 emissions by 68%, ahead of our 60% reduction target against a 2015/16 baseline (via WebFetch)",
+      "url": "https://www.tescoplc.com/media/yjmlhji0/tesco-sustainability-report-2026.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Scope 1+2 reduction %",
+        "observed": 68,
+        "comparator": ">=",
+        "target": 60
+      }
+    ],
+    "categorical": "achieved"
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": true
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "heldout_stage2_work/score_B_g2.json",
+      "heldout_stage2_work/score_H_g2.json"
+    ]
+  },
+  "notes": []
+}

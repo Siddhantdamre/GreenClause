@@ -1,0 +1,91 @@
+{
+  "id": "NF01",
+  "issuer": "Hulic",
+  "instrument": "Hulic 10th unsecured bond (SLB) 2020-10, JPY10bn",
+  "identifier": "",
+  "frame": "Japan MoE Green Finance Portal SLB list (new frame)",
+  "observation_date": "2026-08-31",
+  "spts": [
+    {
+      "id": "SPT1",
+      "kpi": "RE100 progress rate",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 100.0,
+      "observed": 173.7,
+      "unit": "%",
+      "note": "FY2024 value; RE100 achieved in 2023."
+    },
+    {
+      "id": "SPT2",
+      "kpi": "12-storey fire-resistant wooden building (Ginza 8-chome) completed by 2025",
+      "type": "boolean",
+      "observed": true,
+      "observed_text": "Completed Oct 2021"
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "0.10% step-up if any SPT is unmet at 31 Aug 2026",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "RE100 progress rate = non-FIT solar generation / electricity used on the relevant floors (per JCR); SPT2 = completion of a fire-resistant 12-storey wooden commercial building (Ginza 8-chome)",
+      "quote": "SPT①：「2025 年までに RE100(*3)を達成」; JCR: RE100 進捗率 = 非FIT太陽光発電量 ÷ 対象フロア使用電力量 (via WebFetch summary)",
+      "url": "https://www.jcr.co.jp/download/d65687997278d5969e9984b7927efe9919947d86987fe69a31/25d1043.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Targets due by 2025; judgment date 31 Aug 2026",
+      "quote": "2026 年 8 月 31 日において、発行条件と連動する SPTs のいずれかが未達の場合、0.10%のクーポンステップアップが発生",
+      "url": "https://www2.jpx.co.jp/disc/30030/140120201006400349.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "SPT1: RE100 achieved by 2025; SPT2: Ginza 8-chome 12-storey fire-resistant wooden commercial facility completed by 2025",
+      "quote": "SPT①：「2025 年までに RE100 を達成」 SPT②：「2025 年までに銀座 8 丁目開発計画における日本初の耐火木造 12 階建て商業施設を竣工」",
+      "url": "https://www2.jpx.co.jp/disc/30030/140120201006400349.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "quote": "No baseline or recalculation rule stated in fetched documents"
+    },
+    "consequence (F5)": {
+      "value": "0.10% coupon step-up if any linked SPT unmet as of 31 Aug 2026 (applies after 15 Oct 2026)",
+      "quote": "発行条件と連動する SPTs のいずれかが未達の場合、0.10%のクーポンステップアップが発生",
+      "url": "https://www2.jpx.co.jp/disc/30030/140120201006400349.pdf"
+    },
+    "observed_value": {
+      "value": "RE100 progress rate 173.7% in FY2024 (RE100 achieved 2023, two years early); SPT2 building completed Oct 2021",
+      "quote": "「RE100 進捗率は 173.7％であることを確認した。」「当初計画と比べて 2 年早い RE100 達成となった。」「SPT②は既に達成しており」 (via WebFetch)",
+      "url": "https://www.jcr.co.jp/download/d65687997278d5969e9984b7927efe9919947d86987fe69a31/25d1043.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "RE100 progress %",
+        "observed": 173.7,
+        "comparator": ">=",
+        "target": 100
+      }
+    ],
+    "categorical": "achieved"
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "newframe_work/newframe_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "newframe_work/score_B_g3.json",
+      "newframe_work/score_H_g3.json"
+    ]
+  },
+  "notes": []
+}

@@ -1,0 +1,87 @@
+{
+  "id": "HO07",
+  "issuer": "HBIS Group",
+  "instrument": "HBIS Group 23 He Gang 07/08",
+  "identifier": "240394.SH/240395.SH",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2024-12-31",
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "Scrap steel utilisation, Shijiazhuang Iron & Steel, 2024",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 235.0,
+      "observed": 236.0,
+      "unit": "10k t (万吨)"
+    }
+  ],
+  "consequence": {
+    "type": "mandatory_redemption",
+    "description": "Issuer must redeem all bonds at the end of the 2nd interest year if the 2024 target is missed",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Annual scrap steel recovery/utilization of Shijiazhuang Iron & Steel Co., Ltd. (subsidiary), tonnes",
+      "quote": "\"关键绩效指标为石家庄钢铁有限责任公司年度废钢回收利用量；\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202404301632074125_1.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Calendar/fiscal year 2024",
+      "quote": "\"2024年度废钢利用量不少于235.00万吨。\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202404301632074125_1.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "2024 scrap utilization >= 2,350,000 t (235.00万吨)",
+      "quote": "\"石钢公司在2022年废钢利用量为193.20万吨的基础上，2024年度废钢利用量不少于235.00万吨。\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202404301632074125_1.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "2022 baseline 193.20万吨; no recalculation clause found",
+      "quote": "\"在2022年废钢利用量为193.20万吨的基础上\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202404301632074125_1.pdf"
+    },
+    "consequence (F5)": {
+      "value": "If 2024 target missed, issuer must redeem all outstanding bonds at end of 2nd interest year (no bp step-up)",
+      "quote": "\"若发行人在2024年未能达成低碳转型目标，则发行人应在本期债券存续期第2个计息年度末赎回本期债券全部未偿份额。\" (via WebFetch)",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202404301632074125_1.pdf"
+    },
+    "observed_value": {
+      "value": "2024 scrap utilization 236.00万吨 (2.36 Mt)",
+      "quote": "\"石家庄钢铁有限责任公司 2024 年度废钢利用量为 236.00 万吨\"; \"2024 年度本期债券低碳转型绩效目标已完成\" (via WebFetch)",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223435736.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Scrap 万吨",
+        "observed": 236.0,
+        "comparator": ">=",
+        "target": 235.0
+      }
+    ],
+    "categorical": "achieved"
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 1,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "heldout_stage2_work/score_B_g1.json",
+      "heldout_stage2_work/score_H_g1.json"
+    ]
+  },
+  "notes": [
+    "Narrow margin: 1万吨 (10,000 t) above the threshold."
+  ]
+}

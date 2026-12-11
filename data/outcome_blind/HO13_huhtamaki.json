@@ -1,0 +1,87 @@
+{
+  "id": "HO13",
+  "issuer": "Huhtamaki",
+  "instrument": "Huhtamaki EUR500m 4.25% 2027",
+  "identifier": "FI4000523550",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2024-12-31",
+  "spts": [
+    {
+      "id": "S12",
+      "kpi": "Group absolute Scope 1+2 (market-based) vs 2019 base 764,000 tCO2e; threshold 669,000 tCO2e",
+      "type": "reduction",
+      "required_reduction_pct": 12.4,
+      "baseline": 764000,
+      "observed": null,
+      "observed_reduction_pct": 40.0,
+      "unit": "tCO2e",
+      "note": "Annual report states absolute emissions down 40% vs 2019; scope of the 40% figure not explicit (low-moderate confidence)."
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "Step Up Margin 0.375% p.a., once only",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Group absolute Scope 1 and 2 GHG emissions (market-based), tCO2e (labelled MtCO2e) per Sustainability Reporting Period (calendar year)",
+      "quote": "the amount of scope 1 and 2 absolute greenhouse gas emissions of the Group expressed as a total amount in MtCO2e ... market-based method (via WebFetch)",
+      "url": "https://www.huhtamaki.com/globalassets/global/investors/financial-information/huhtamaki---securities-note-9-june-2022.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Testing Date 31 December 2024 (calendar year 2024)",
+      "quote": "Testing Date: 31 December 2024 (via WebFetch)",
+      "url": "https://www.huhtamaki.com/globalassets/global/investors/financial-information/huhtamaki---securities-note-9-june-2022.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "Scope 1 and 2 Emissions Threshold 669,000 tCO2e (12.4% below base); verified without reservation",
+      "quote": "669,000 MtCO2e (rounded to the nearest thousand) (representing a 12.4 per cent. reduction (via WebFetch)",
+      "url": "https://www.huhtamaki.com/globalassets/global/investors/financial-information/huhtamaki---securities-note-9-june-2022.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "2019 base 764,000 tCO2e; recalculation of base and threshold on Sustainability Readjustment Event (>=5% impact)",
+      "quote": "Base Scope 1 and 2 Emissions Amount ... being 764,000 MtCO2e; the Issuer shall in good faith recalculate the Base Scope 1 and 2 Emissions Amount (via WebFetch)",
+      "url": "https://www.huhtamaki.com/globalassets/global/investors/financial-information/huhtamaki---securities-note-9-june-2022.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Single Emissions Condition; Step Up Margin 0.375% p.a., once only",
+      "quote": "Step Up Event: a failure to satisfy the Emissions Condition ... 0.375 per cent. per annum (via WebFetch)",
+      "url": "https://www.huhtamaki.com/globalassets/global/investors/financial-information/huhtamaki---securities-note-9-june-2022.pdf"
+    },
+    "observed_value": {
+      "value": "Absolute GHG emissions reduced 40% from 2019 base year (2024); scope not explicitly stated in the fetched text, absolute tCO2e figure not retrievable",
+      "quote": "Greenhouse gas emissions: absolute emissions reduced 40% from 2019 base year (via WebFetch)",
+      "url": "https://www.huhtamaki.com/globalassets/global/investors/reports-and-presentations/en/2024/huhtamaki-annual-report-2024.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Scope 1+2 reduction %",
+        "observed": 40,
+        "comparator": ">=",
+        "target": 12.4
+      }
+    ],
+    "categorical": null
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": true
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "heldout_stage2_work/score_B_g2.json",
+      "heldout_stage2_work/score_H_g2.json"
+    ]
+  },
+  "notes": []
+}

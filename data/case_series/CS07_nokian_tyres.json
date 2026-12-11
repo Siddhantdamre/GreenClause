@@ -1,0 +1,59 @@
+{
+  "id": "CS07",
+  "issuer": "Nokian Tyres",
+  "instrument": "Nokian Tyres EUR 100m 5.125% notes due 2028 (SLB)",
+  "identifier": "FI4000556444",
+  "frame": "Case series (paper Section 5, baseline-version mechanism); outcome seen before scoring",
+  "observation_date": "2025-12-31",
+  "spts": [
+    {
+      "id": "SPT1",
+      "kpi": "Scope 1+2 emissions intensity, tCO2e per production ton, 25% reduction vs 2022 baseline",
+      "type": "reduction",
+      "required_reduction_pct": 25.0,
+      "baseline_versions": {
+        "original": {"value": 0.42, "source": "2022 baseline before the Sustainability Recalculation Event"},
+        "recalculated": {"value": 0.22, "source": "Recalculated 28 April 2026 under the notes' Conditions"}
+      },
+      "binding_baseline": "recalculated",
+      "observed": 0.11,
+      "unit": "tCO2e/t",
+      "note": "Issuer reports a 47% reduction; 0.11 against 0.22 gives 50%. The paper flags the ~3-point gap, for which the report gives no reason; the verdict does not depend on it."
+    },
+    {
+      "id": "SPT2",
+      "kpi": "Scope 3 intensity from product use, tCO2e per production ton, 7% reduction vs 2022 baseline",
+      "type": "reduction",
+      "required_reduction_pct": 7.0,
+      "baseline_versions": {
+        "original": {"value": 23.71, "source": "2022 baseline before the Sustainability Recalculation Event"},
+        "recalculated": {"value": 28.61, "source": "Recalculated 28 April 2026 under the notes' Conditions"}
+      },
+      "binding_baseline": "recalculated",
+      "observed": 23.11,
+      "unit": "tCO2e/t",
+      "note": "Issuer reports a 19% reduction."
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "Step Up Margin 0.375% p.a. if the sustainability targets are not met as per 31 December 2025 (prospectus summary; Conditions text not retrieved)",
+    "trigger": {"rule": "any", "k": 1}
+  },
+  "evidence": {
+    "kpi_definition (F1)": {"quote": "test two SPTs on 31 December 2025 against a 2022 baseline: a 25% reduction in Scope 1+2 intensity and a 7% reduction in Scope 3 intensity from product use", "url": "paper Section 5 (Nokian Tyres); issuer release 28 April 2026"},
+    "binding_threshold (F3)": {"quote": "the percentage thresholds were unchanged", "url": "paper Section 5"},
+    "observation_window (F2)": {"quote": "test two SPTs on 31 December 2025", "url": "paper Section 5"},
+    "baseline_and_restatement (F4)": {"quote": "following a 'Sustainability Recalculation Event' as provided for in the notes' Conditions, it had recalculated both baselines ... The Scope 1+2 baseline moved from 0.42 to 0.22 and the Scope 3 baseline from 23.71 to 28.61", "url": "paper Section 5; issuer annual bond report 28 April 2026"},
+    "consequence (F5)": {"quote": "no Step Up Margin will be applicable ... the Step Up Event has not occurred", "url": "issuer annual SLB report 28 April 2026 (quoted in paper Section 5)"},
+    "observed_value": {"quote": "2025 intensities printed as 0.11 and 23.11", "url": "paper Section 5"}
+  },
+  "headline": null,
+  "gold": {"verdict": "COMPLIANT", "tier": 1, "file": "paper Section 5 (Table of cases)", "unconfirmed": false},
+  "paper_arms": null,
+  "notes": [
+    "Baseline-version mechanism: the issuer says the old baseline made SPT1 'unduly easy' and SPT2 'unduly difficult'.",
+    "What-if only: run with --baseline original to see SPT2 flip. The paper states that the original-baseline outcome cannot be computed on a comparable basis, so that run is an illustration of the mechanism, not a finding.",
+    "EY limited assurance (ISAE 3410) covers the KPI values, not whether the recalculation was permitted by the notes."
+  ]
+}
