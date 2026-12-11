@@ -1,0 +1,58 @@
+{
+ "id": "E17",
+ "issuer": "Worley Limited",
+ "instrument": "EUR500m sustainability-linked notes 2021 (5y)",
+ "identifier": "XS2351032227 (per tradingview listing in search results; unverified)",
+ "frame": "Sustainalytics SLB SPO search frame (enriched)",
+ "observation_date": "FY2025 (30 June 2025)",
+ "spts": [
+  {
+   "id": "SPT",
+   "kpi": "Absolute Scope 1+2 emissions reduced by at least 57,177 tCO2e vs restated FY2020 baseline 114,343 (i.e. FY2025 total <= 57,166)",
+   "type": "threshold",
+   "comparator": "<=",
+   "threshold": 57166,
+   "unit": "tCO2e",
+   "observed": 31009
+  }
+ ],
+ "consequence": {
+  "type": "coupon_step_up",
+  "description": "step-up if SPT not achieved by FY2025 (amount not retrieved)",
+  "trigger": {
+   "rule": "any",
+   "k": 1
+  }
+ },
+ "evidence": {
+  "binding_threshold (F3)": {
+   "quote": "Absolute Scope 1 and 2 emissions to be reduced by at least 57,177t CO2-eq. by FY2025, which is a 50% reduction with respect to restated FY2020 baseline of 114,343t CO2-eq.",
+   "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/worley-limited-sustainability-linked-bond-framework-second-party-opinion.pdf"
+  },
+  "observed_value": {
+   "quote": "Total Scope 1 and 2: 31,009 (market-based); Scope 1 24,485; Scope 2 6,524 (via WebFetch)",
+   "url": "https://www.worley.com/-/media/files/worley/investors/results-and-presentations/2025/wor-annual-report-2025.pdf"
+  }
+ },
+ "headline": {
+  "readings": [
+   {
+    "label": "S1+2 reduction since FY2020 % (market-based)",
+    "observed": 73,
+    "comparator": ">=",
+    "target": 65
+   }
+  ]
+ },
+ "features": [
+  "F-DEF"
+ ],
+ "flags": [
+  "SPT does not say market- or location-based; location-based FY2025 S1+2 = 57,718 would miss the 57,166 threshold by 552 t",
+  "AR baseline 114,241 vs SPO restated 114,343"
+ ],
+ "gold": {
+  "verdict": "PENDING"
+ },
+ "outcome_text_seen_before_extraction": true
+}
