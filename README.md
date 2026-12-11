@@ -1,84 +1,98 @@
 # GreenClause
 
-ET AI Hackathon 2026 — Problem 4 (AI Intelligence Platform for Data Centre EPC
-Project Delivery).
+**Checks a sustainability-linked bond against its own contract, and shows the clause behind every verdict.**
 
-**One sentence:** checks contractor submittals against project spec across 7
-real engineering requirement types, and answers spec questions by citing the
-exact clause or admitting it doesn't know — never a silent guess either way.
+Sustainability-linked bonds (SLBs) tie the coupon to a target: miss the Sustainability Performance Target (SPT) and the issuer pays more, usually a 25bp step-up. Whether a target was "missed" is usually read off the issuer's headline figure. But the bond's own defined terms decide the answer: which target binds, which baseline version, which measurement window, and how many misses it takes before anything is owed. GreenClause encodes those terms and computes a verdict from them, with an evidence chain that cites each clause.
 
-## Status — first working build (2026-07-26)
+![Demo: the ANA Holdings bond, one of four targets missed, no consequence](docs/demo_screenshot.png)
 
-Nothing existed on disk before today despite planning documents describing
-this as partially built (see "Honesty note" below). This is a from-scratch,
-tested, working MVP of the two capabilities those documents described:
+## Results
 
-- [x] Deterministic spec-vs-submittal deviation checker, 7 requirement types:
-      UPS runtime, UPS efficiency, WUE, condenser water cycles of
-      concentration, waste-heat recovery, generator load, GGBS cement
-      replacement. Every threshold is a real engineering figure with a stated
-      reason (`spec_registry.py`), not an arbitrary number.
-- [x] Three-way verdict per requirement: COMPLIANT / DEVIATION /
-      CANNOT_VERIFY. A missing or unparseable submittal value is never
-      assumed compliant — same "don't guess" principle as DhvaniShield's
-      no-safe-output gate and Holup's abstain option.
-- [x] TF-IDF citation-or-silence Q&A over spec documents (`qa_engine.py`),
-      pure Python, no ML dependency. Retrieval only — it points at the exact
-      clause, it does not compose a free-text answer, and it declines rather
-      than stretches a weak match.
-- [x] Real synthetic test sets with hand-labeled ground truth, both engines:
-      `test_deviation_checker.py` → 23/23 checks pass, precision/recall
-      computed as 1.000/1.000 over 33 labeled + 2 cannot-verify instances
-      (this is a deterministic rule engine, so any FP/FN would mean a real
-      bug, not calibration noise — say so, don't just report the number).
-      `test_qa_engine.py` → 10/10 in-corpus retrieval accuracy, 4/4
-      out-of-corpus silence accuracy, on a 10-document synthetic corpus.
-- [ ] Not built yet: schedule risk prediction, supply chain/shipment
-      tracking, commissioning workflow support, PDF ingestion (submittals
-      are Python dicts right now, not parsed from real documents), expanding
-      the requirement registry beyond these 7 types to ~40 real requirements
-      from public sources (UFGS, Indian DC tenders, CPCB, ECBC).
+On the 26 bonds drawn *outcome-blind* from two pre-specified lists (the paper's Section 6.10), with outcomes hidden until scoring:
 
-## Honesty note
+| | Result | Wilson 95% |
+|---|---|---|
+| Contract-bound verdict matches the issuer/verifier outcome | **24 / 26** (92.3%) | 75.9–97.9% |
+| Undeterminable (no bond terms or report could be found) | 2 (HO06 BTS, HO08 Shenzhen Airport) | |
+| Headline reading differs from the outcome | **2 / 24** determinable (8.3%) | 2.3–25.8% |
+| Bonds where a consequence was actually triggered | 6 | |
+| Model calls or API keys needed for a verdict | 0 | |
 
-Two of this portfolio's own planning documents (`weekly_schedule.md`,
-`hackathon_rubric.md`) describe GreenClause as already having "a
-deterministic deviation engine live... 100% recall/precision on its own
-planted-deviation test set" — but no code, folder, or file for GreenClause
-existed anywhere in the connected workspace before this session. That
-description was aspirational, not actual. This README's checklist reflects
-what was actually built and tested today, not what earlier documents assumed.
+The two headline errors are the two mechanisms the method was built for:
 
-## Run it
+- **ANA Holdings (NF05), consequence aggregation.** One of four SPTs (MSCI index membership) was missed at 31 March 2023. The bond's donation applies only if *two or more* are missed. A headline reader sees a miss and calls a breach; the contract says nothing is owed.
+- **Shui On Land (HO15), which target binds.** The report prints a 2030 science-based target (62.4%) next to the 51.3% reduction achieved. The bond's SPT was 25% by 2024, which was met.
 
-```
-python3 deviation_checker.py     # demo: one site, mixed verdicts
-python3 test_deviation_checker.py
-python3 qa_engine.py             # demo: 2 answerable + 1 silence
-python3 test_qa_engine.py
+`python -m greenclause reproduce` re-runs this table, and the tests check it row by row against the frozen gold and results files (byte-identical copies in `data/frozen/`, SHA-256 verified).
+
+> Scope: these are the paper's numbers, reproduced by the checker from specs encoded from the field-instructed extraction arm. They are a consistency check on a case series, not a measured market rate or a claim about automated extraction. See [Limits](#limits).
+
+## Quick start
+
+Python 3.10+, standard library only.
+
+```bash
+git clone https://github.com/Siddhantdamre/greenclause && cd greenclause
+python -m greenclause reproduce          # the 26-bond table above
+python -m greenclause check NF05         # ANA: verdict with clause-cited evidence chain
+python -m greenclause check CS07 --baseline original   # Nokian what-if: baseline version flips SPT2
+python -m greenclause list
+python -m pytest -q                      # or: python -m unittest discover tests
 ```
 
-Zero external dependencies — stdlib only.
+Open `demo/index.html` in a browser for the interactive demo (no server, no network). Pick a bond, change a reported figure or the trigger rule, and watch the verdict and the evidence chain update.
 
-## Why this scope first
-
-Per `hackathon_rubric.md`'s own evaluation-focus notes, schedule risk
-prediction is the higher-leverage gap for Innovation/Scalability scoring than
-deepening the deviation engine further. That's still true — but with zero
-code existing before today, there was no foundation to build schedule risk
-prediction on top of. This session's job was making the core deviation +
-Q&A capability real and tested first; schedule risk prediction is the next
-session's target, not deprioritized, just sequenced after having something
-that actually runs.
-
-## Files
+Example output (abridged):
 
 ```
-spec_registry.py          7 requirement definitions + real engineering rationale
-deviation_checker.py      core engine: submittal values -> verdicts
-qa_engine.py               TF-IDF citation-or-silence retrieval
-data/submittals.py         5 synthetic sites, hand-labeled ground truth
-data/spec_documents.py     10-document synthetic spec corpus (7 in-scope + 3 adjacent)
-test_deviation_checker.py  23 checks: confusion matrix, boundaries, malformed input
-test_qa_engine.py          17 checks: retrieval accuracy, silence accuracy, degenerate input
+NF05  ANA Holdings  (ANA Holdings 42nd bond (SLB) 2021-06, JPY20bn)
+[3] Observed figure against each SPT
+    SPT1: MET   SPT2: MET   SPT3: MISSED (report: ×)   SPT4: MET (rating A >= A-)
+[4] Consequence aggregation
+    rule: 2 or more of 4 binding SPTs missed; missed 1; trigger not satisfied: no consequence.
+    cite consequence (F5): "2項目以上が未達成の場合 ... 社債発行額の0.1% × 3年 ..."
+VERDICT: MISSED_NO_CONSEQUENCE  (direction COMPLIANT)
+Headline reading would say: BREACH
 ```
+
+## How it works
+
+![Architecture](docs/architecture.png)
+
+1. **Instrument spec.** Each bond is a JSON file (`greenclause/instrument.schema.json`) holding the five fields the paper's field list requires: F1 defined term of each KPI, F2 observation window, F3 the binding threshold, F4 baseline value and version (with restatement), F5 the consequence and its aggregation rule, plus the observed figure. Each field keeps its verbatim quote and source URL.
+2. **Checker** (`greenclause/checker.py`). Evaluates each SPT (threshold, percentage reduction from a named baseline version, boolean, or rating scale), then applies the contract's trigger rule (any miss, k-of-n, all) with three-valued logic, so a missing value only makes the verdict undeterminable when it could change the outcome.
+3. **Verdict.** `MET`, `MISSED_NO_CONSEQUENCE`, `CONSEQUENCE_TRIGGERED` or `UNDETERMINABLE`, with a four-step evidence chain (defined term, window and baseline, observed figure, consequence) citing the clause at each step.
+4. **Headline reader** (`greenclause/headline.py`). The comparison baseline: the paper's frozen rule R1–R6 (issuer's figure vs the target printed next to it, any miss is a breach, contract structure ignored).
+5. **Optional extraction hook** (`greenclause/extract.py`). Pass any `complete(prompt) -> str` function to draft a spec from document text; the result is schema-validated and flagged for human review. The core never calls a model.
+
+The demo page runs a JavaScript port of the same checker; `tests/test_js_parity.py` runs it under Node and checks it agrees with Python on every bundled bond.
+
+## Repository layout
+
+```
+greenclause/        checker, headline reader, schema, stats, CLI, optional extraction hook
+data/outcome_blind/ 26 instrument specs (16 AFII 2024 frame, 10 Japan MoE frame)
+data/case_series/   Nokian Tyres worked case (baseline-version mechanism)
+data/frozen/        byte-identical gold, results and analysis files from the paper, with SHA256SUMS
+demo/               template.html + checker.js -> index.html (built by scripts/build_demo.py)
+tests/              paper reproduction, worked cases, engine units, JS parity
+docs/               architecture diagram, case study, walkthrough
+prototype_datacentre_2026_07/  the earlier data-centre EPC build this project grew from
+```
+
+## Where it came from
+
+GreenClause started in July 2026 as a data-centre EPC submittal checker (kept in `prototype_datacentre_2026_07/`). The core question stayed the same: do reported figures match the binding text's own definitions? It moved to sustainability-linked bonds because there both the binding covenant and the reported outcome are public, and the consequence is priced.
+
+## Limits
+
+- The checker is deterministic, so its agreement with the outcomes depends on the specs being right. The specs were encoded from the paper's field-instructed extraction arm, which used the issuer's outcome statement on some rows; agreement with that arm is 26/26 by design.
+- 26 bonds from two lists is a case series. No prevalence or market rate follows from it.
+- Gold labels come from issuer or verifier statements; four held-out golds are marked unconfirmed in the frozen file.
+- Some inputs carry caveats recorded in each spec's `notes` (for example Okamura's binding SPT is inferred; Huhtamaki's 40% figure does not state its scope).
+- For Nokian Tyres the paper states that the original-baseline outcome cannot be computed on a comparable basis; the `--baseline original` run illustrates the mechanism only.
+- Not investment, legal or assurance advice.
+
+## Paper
+
+S. Damre, D. Sharma, U. G. *Checking Sustainability-Linked Covenants Against Their Own Defined Terms.* Manuscript in preparation for *Artificial Intelligence and Law*, 2027. SRM Institute of Science and Technology, major project 21CSP401L/402L. A frozen register of 18 Japanese SLBs with predictions made before their outcomes existed is timestamped on the Bitcoin blockchain via OpenTimestamps (11 December 2026); it is not part of this repository.

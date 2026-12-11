@@ -1,0 +1,117 @@
+{
+  "id": "HO11",
+  "issuer": "L'Oreal",
+  "instrument": "L'Oreal EUR1.25bn 0.875% 2026",
+  "identifier": "FR0014009EJ8",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2025-12-31",
+  "spts": [
+    {
+      "id": "KPI1a",
+      "kpi": "Carbon-neutral operated sites",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 100,
+      "observed": 96,
+      "unit": "%"
+    },
+    {
+      "id": "KPI1b",
+      "kpi": "Cradle-to-shelf GHG per sold product vs 2021",
+      "type": "reduction",
+      "required_reduction_pct": 14.0,
+      "baseline": 446,
+      "observed": null,
+      "observed_reduction_pct": 5.0,
+      "unit": "gCO2e/product",
+      "note": "5% vs prospectus baseline; 10.0% vs restated baseline. Missed under both baseline versions."
+    },
+    {
+      "id": "KPI2",
+      "kpi": "Recycled or biobased packaging plastic",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 50,
+      "observed": 50.14,
+      "unit": "%"
+    }
+  ],
+  "consequence": {
+    "type": "premium_at_maturity",
+    "description": "Premium Payment Amount at maturity if any SPT is missed",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Three KPIs: (1a) Carbon Neutral Sites - share of Operated Sites with Scope 1+2 GHG reduced to zero (with exclusions); (1b) Cradle-to-Shelf GHG Emissions (Scope 1, 2 and Selected Scope 3) per sold product; (2) share of packaging plastic from recycled or biobased materials",
+      "quote": "SPT ... threshold or objective of 100 per cent. set for the Carbon Neutral Sites KPI; objective of 14 per cent. reduction set for the Cradle-to-Shelf GHG Emissions KPI; threshold or objective of fifty (50) per cent. set for the Plastics Packaging KPI (via WebFetch, prospectus definitions summarised)",
+      "url": "https://www.loreal-finance.com/system/files/2022-03/L%27Or%C3%A9al%20-%20Prospectus%20%28final%20with%20approval%29%2810229383257.1%29_2.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Target Observation Date 31 December 2025",
+      "quote": "Target Observation Date means 31 December 2025 (via WebFetch)",
+      "url": "https://www.loreal-finance.com/system/files/2022-03/L%27Or%C3%A9al%20-%20Prospectus%20%28final%20with%20approval%29%2810229383257.1%29_2.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "100% carbon neutral sites; 14% cradle-to-shelf intensity reduction vs 2021; 50% recycled/biobased plastic",
+      "quote": "the threshold or objective of 100 per cent. ... the objective of 14 per cent. reduction ... the threshold or objective of fifty (50) per cent. (via WebFetch)",
+      "url": "https://www.loreal-finance.com/system/files/2022-03/L%27Or%C3%A9al%20-%20Prospectus%20%28final%20with%20approval%29%2810229383257.1%29_2.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "2021 Base Year 446 gCO2e per sold product; KPI Change may give rise to recalculation (Condition 5.5, text not read)",
+      "quote": "2021 Base Year ... is equal to 446 grams of CO2 equivalent per sold product; may give rise to a recalculation of any of the Key Performance Indicators (via WebFetch)",
+      "url": "https://www.loreal-finance.com/system/files/2022-03/L%27Or%C3%A9al%20-%20Prospectus%20%28final%20with%20approval%29%2810229383257.1%29_2.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Premium Payment Amount at maturity if any SPT missed (any-of aggregation); amount in Condition 5 not read",
+      "quote": "fails to achieve any of the Sustainability Performance Targets on the Target Observation Date ... Premium Payment Date means the 2026 Bonds Maturity Date (via WebFetch)",
+      "url": "https://www.loreal-finance.com/system/files/2022-03/L%27Or%C3%A9al%20-%20Prospectus%20%28final%20with%20approval%29%2810229383257.1%29_2.pdf"
+    },
+    "observed_value": {
+      "value": "KPI 1a 96% (Not achieved); KPI 1b 5% reduction vs prospectus baseline (10.0% vs restated) - missed 14%; KPI 2 50.14% (Achieved)",
+      "quote": "96% ... Not achieved; missed its 14% reduction target; 50.14% ... Achieved (via WebFetch)",
+      "url": "https://www.loreal-finance.com/eng/2025-universal-registration-document/en/article/280/"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "KPI1b reduction %",
+        "observed": 5,
+        "comparator": ">=",
+        "target": 14
+      },
+      {
+        "label": "KPI1a %",
+        "observed": 96,
+        "comparator": ">=",
+        "target": 100
+      },
+      {
+        "label": "KPI2 %",
+        "observed": 50,
+        "comparator": ">=",
+        "target": 50
+      }
+    ],
+    "categorical": "not_achieved"
+  },
+  "gold": {
+    "verdict": "BREACH",
+    "tier": 1,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": true
+  },
+  "paper_arms": {
+    "field_instructed_B": "BREACH",
+    "headline_rule_H": "BREACH",
+    "source_files": [
+      "heldout_stage2_work/score_B_g2.json",
+      "heldout_stage2_work/score_H_g2.json"
+    ]
+  },
+  "notes": []
+}

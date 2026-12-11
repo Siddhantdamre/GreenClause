@@ -1,0 +1,87 @@
+{
+  "id": "HO17",
+  "issuer": "ASTM S.p.A.",
+  "instrument": "ASTM S.p.A. SLB",
+  "identifier": "XS2412267358",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2025-07-31",
+  "spts": [
+    {
+      "id": "S12",
+      "kpi": "Absolute Scope 1+2 (market-based) vs 2020 baseline 113,835 tCO2e",
+      "type": "reduction",
+      "required_reduction_pct": 10.0,
+      "baseline": 113835,
+      "observed": 41938,
+      "observed_reduction_pct": null,
+      "unit": "tCO2eq",
+      "note": "Reference year ambiguous (2024 or 2025); 2025 value 28,194 also passes."
+    }
+  ],
+  "consequence": {
+    "type": "premium_at_maturity",
+    "description": "Premium 0.40% p.a. on a Scope 1 and 2 Emissions Event, payable at maturity",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Absolute Scope 1 and 2 GHG emissions (tCO2eq), Scope 2 market-based; perimeter ASTM and wholly consolidated subsidiaries in 2020 consolidated FS",
+      "quote": "Reduction of absolute Scope 1 and 2 GHG emissions, calculated in tons of carbon dioxide equivalent (tCO2eq) ... ASTM and all its wholly consolidated subsidiaries included in the 2020 Consolidated Financial Statements (via WebFetch)",
+      "url": "https://www.astm.it/wp-content/uploads/2026/04/ASTM_SLB_Progress_Report_2025.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Final Terms: Reference Year 2025; progress report describes Set 1 observation date July 2025 referencing reporting year 2024 (inconsistent; both checked)",
+      "quote": "Reference Year(s): 2025 (Final Terms); by 10% at the observation date in July 2025 (with reference to the reporting year closed on 31 December 2024) (progress report) (via WebFetch)",
+      "url": "https://www.astm.it/wp-content/uploads/2024/02/ASTM-Final-Terms-2026-Notes.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "Scope 1 and 2 threshold 10 per cent. reduction vs 2020; Scope 3 Not Applicable",
+      "quote": "10 per cent. ... Scope 3 threshold Not Applicable (via WebFetch)",
+      "url": "https://www.astm.it/wp-content/uploads/2024/02/ASTM-Final-Terms-2026-Notes.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "2020 baseline 113,835 tCO2eq (S1 51,840; S2 MB 61,995); no recalculation event occurred",
+      "quote": "Baseline 2020: 113,835 tCO2eq ... no event has occurred that led to the recalculation of the 2020 baseline (via WebFetch)",
+      "url": "https://www.astm.it/wp-content/uploads/2026/04/ASTM_SLB_Progress_Report_2025.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Premium 0.40% p.a. on Scope 1 and 2 Emissions Event, payable at maturity",
+      "quote": "0.40 per cent. per annum at the occurrence of a Scope 1 and 2 Emissions Event (via WebFetch)",
+      "url": "https://www.astm.it/wp-content/uploads/2024/02/ASTM-Final-Terms-2026-Notes.pdf"
+    },
+    "observed_value": {
+      "value": "2024: 41,938 tCO2eq (-63%); 2025: 28,194 tCO2eq (-75%) vs 2020",
+      "quote": "As of 31 December 2025, Scope 1 and 2 (market-based) emissions equal to 28,194 tCO2eq; table 2024 41,938 (via WebFetch)",
+      "url": "https://www.astm.it/wp-content/uploads/2026/04/ASTM_SLB_Progress_Report_2025.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Scope 1+2 reduction %",
+        "observed": 75,
+        "comparator": ">=",
+        "target": 10
+      }
+    ],
+    "categorical": "achieved"
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "heldout_stage2_work/score_B_g2.json",
+      "heldout_stage2_work/score_H_g2.json"
+    ]
+  },
+  "notes": []
+}

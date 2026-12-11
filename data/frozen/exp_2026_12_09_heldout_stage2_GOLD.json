@@ -1,0 +1,143 @@
+{
+ "experiment": "EXP-2026-12-09-HELDOUT-STAGE2",
+ "frozen_utc": "2026-12-09 before any scorer",
+ "source": "Notebook 12-05/12-06 Lab 3 stage-1 entries",
+ "rows": [
+  {
+   "id": "HO01",
+   "instrument": "Legrand",
+   "identifier": "FR001400I5S6",
+   "gold": "BREACH",
+   "tier": 1,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO02",
+   "instrument": "London & Quadrant Housing Trust",
+   "identifier": "XS2430702105",
+   "gold": "BREACH",
+   "tier": 1,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO03",
+   "instrument": "BEWI ASA",
+   "identifier": "SE0016276398",
+   "gold": "BREACH",
+   "tier": 1,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO04",
+   "instrument": "Jian San YK01 (name as recorded in Notebook 12-06)",
+   "identifier": "240425.SH",
+   "gold": "COMPLIANT",
+   "tier": 1,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO05",
+   "instrument": "B3 S.A. (KPI#2 diversity)",
+   "identifier": "USP19118AA91",
+   "gold": "COMPLIANT",
+   "tier": 1,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO06",
+   "instrument": "BTS Group Holdings BTSG255A",
+   "identifier": "TH0221035502 (link unconfirmed)",
+   "gold": "COMPLIANT",
+   "tier": 1,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO07",
+   "instrument": "HBIS Group 23 He Gang 07/08",
+   "identifier": "240394.SH/240395.SH",
+   "gold": "COMPLIANT",
+   "tier": 1,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO08",
+   "instrument": "Shenzhen Airport 24 Shen Ji 01",
+   "identifier": "148740.SZ",
+   "gold": "COMPLIANT",
+   "tier": 1,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO09",
+   "instrument": "Shandong Hi-Speed 23 Lu Gao Y4",
+   "identifier": "(matched on name/date/size)",
+   "gold": "COMPLIANT",
+   "tier": 1,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO10",
+   "instrument": "Hapag-Lloyd EUR300m 2.50% 2028",
+   "identifier": "XS2326548562",
+   "gold": "COMPLIANT",
+   "tier": 1,
+   "gold_unconfirmed": true
+  },
+  {
+   "id": "HO11",
+   "instrument": "L'Oreal EUR1.25bn 0.875% 2026",
+   "identifier": "FR0014009EJ8",
+   "gold": "BREACH",
+   "tier": 1,
+   "gold_unconfirmed": true
+  },
+  {
+   "id": "HO12",
+   "instrument": "Tesco GBP400m 1.875% 2028",
+   "identifier": "XS2403381069",
+   "gold": "COMPLIANT",
+   "tier": 2,
+   "gold_unconfirmed": true
+  },
+  {
+   "id": "HO13",
+   "instrument": "Huhtamaki EUR500m 4.25% 2027",
+   "identifier": "FI4000523550",
+   "gold": "COMPLIANT",
+   "tier": 2,
+   "gold_unconfirmed": true
+  },
+  {
+   "id": "HO14",
+   "instrument": "GLP J-REIT SLB",
+   "identifier": "(matched by issue date)",
+   "gold": "COMPLIANT",
+   "tier": 2,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO15",
+   "instrument": "Shui On Land SLB",
+   "identifier": "",
+   "gold": "COMPLIANT",
+   "tier": 2,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO16",
+   "instrument": "Graanul Invest / Cullinan SLB",
+   "identifier": "",
+   "gold": "COMPLIANT",
+   "tier": 2,
+   "gold_unconfirmed": false
+  },
+  {
+   "id": "HO17",
+   "instrument": "ASTM S.p.A. SLB",
+   "identifier": "XS2412267358",
+   "gold": "COMPLIANT",
+   "tier": 2,
+   "gold_unconfirmed": false
+  }
+ ]
+}

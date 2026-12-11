@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Siddhantdamre/greenclause/instrument.schema.json",
+  "title": "GreenClause instrument spec",
+  "description": "A sustainability-linked instrument's binding covenant terms, observed figures and evidence, in the form the checker evaluates.",
+  "type": "object",
+  "required": ["id", "issuer", "spts", "consequence"],
+  "properties": {
+    "id": {"type": "string"},
+    "issuer": {"type": "string"},
+    "instrument": {"type": "string"},
+    "identifier": {"type": "string"},
+    "frame": {"type": "string"},
+    "observation_date": {"type": ["string", "null"]},
+    "spts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kpi", "type"],
+        "properties": {
+          "id": {"type": "string"},
+          "kpi": {"type": "string"},
+          "type": {"enum": ["threshold", "reduction", "boolean", "rating"]},
+          "binding": {"type": "boolean"},
+          "comparator": {"enum": [">=", "<=", ">", "<"]},
+          "threshold": {"type": ["number", "null"]},
+          "required_reduction_pct": {"type": "number"},
+          "baseline": {"type": ["number", "null"]},
+          "baseline_versions": {"type": "object", "additionalProperties": {"type": "object", "required": ["value"]}},
+          "binding_baseline": {"type": "string"},
+          "observed": {"type": ["number", "boolean", "string", "null"]},
+          "observed_reduction_pct": {"type": ["number", "null"]},
+          "scale": {"type": "array", "items": {"type": "string"}},
+          "minimum": {"type": "string"},
+          "unit": {"type": "string"},
+          "note": {"type": "string"}
+        },
+        "allOf": [
+          {"if": {"properties": {"type": {"const": "threshold"}}}, "then": {"required": ["comparator", "threshold", "observed"]}},
+          {"if": {"properties": {"type": {"const": "reduction"}}}, "then": {"required": ["required_reduction_pct"]}},
+          {"if": {"properties": {"type": {"const": "rating"}}}, "then": {"required": ["scale", "minimum", "observed"]}}
+        ]
+      }
+    },
+    "consequence": {
+      "type": "object",
+      "required": ["type", "description", "trigger"],
+      "properties": {
+        "type": {"type": "string"},
+        "description": {"type": "string"},
+        "trigger": {
+          "type": "object",
+          "required": ["rule"],
+          "properties": {"rule": {"enum": ["any", "at_least", "all"]}, "k": {"type": "integer", "minimum": 1}}
+        }
+      }
+    },
+    "evidence": {"type": "object"},
+    "headline": {"type": ["object", "null"]},
+    "gold": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

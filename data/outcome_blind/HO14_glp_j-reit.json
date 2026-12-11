@@ -1,0 +1,86 @@
+{
+  "id": "HO14",
+  "issuer": "GLP J-REIT",
+  "instrument": "GLP J-REIT SLB",
+  "identifier": "(matched by issue date)",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2024-12-31",
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "Share of owned GFA with high-grade green certification",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 80.0,
+      "observed": 88.6,
+      "unit": "%",
+      "note": "Observed at 30 Sep 2024, before the 31 Dec 2024 observation date; JCR states SPT achieved."
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_down_forgone",
+    "description": "Step-down structure: coupon falls 0.284% to 0.234% if met; stays at 0.284% if missed",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Share of owned properties (gross floor area basis) holding high-grade environmental certification (DBJ GB 3-star+, CASBEE B+, BELS 3+, LEED Silver+); one document also says 'floor area basis'",
+      "quote": "高ランクの環境認証の取得割合を80%以上（延床面積ベース）とする; 適格物件の総延べ床面積を、GLP 投資法人の保有物件総延べ床面積で除した割合 (via WebFetch)",
+      "url": "https://www2.jpx.co.jp/disc/32810/140120210917499881.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Observation date 31 Dec 2024 (first), judgment date 28 Jul 2025; then annually",
+      "quote": "判定基準日 ... 2024年12月31日 (first), 判定日 2025年7月28日 (via WebFetch, summarised)",
+      "url": "https://www2.jpx.co.jp/disc/32810/140120210917499881.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": ">=80% certification ratio (GFA basis)",
+      "quote": "2024 年までに本投資法人が保有する全物件の延床面積ベースでの環境認証の取得割合を 80％以上とする (via WebFetch)",
+      "url": "https://www.jcr.co.jp/download/1baa7b9af85e21bbbecbb7ea5f1b1bc6b1bf2b727abbb0eb7a/24d1389.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "67% at end of August 2021; no restatement rule found",
+      "quote": "2021年8月末の環境認証取得割合は67% (via WebFetch)",
+      "url": "https://www2.jpx.co.jp/disc/32810/140120210917499881.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Step-down structure: if SPT met, coupon falls 0.284% -> 0.234% from following 28 Sep; if missed, coupon stays 0.284% (no step-up)",
+      "quote": "判定基準日において SPTs を達成していない場合、当該判定基準日の翌年の9月28日以降の利率は当初利率と同じ0.284%が適用されます (via WebFetch)",
+      "url": "https://www2.jpx.co.jp/disc/32810/140120210917499881.pdf"
+    },
+    "observed_value": {
+      "value": "88.6% as of 30 Sep 2024 (69 of 88 properties); JCR limited assurance dated 13 Dec 2024",
+      "quote": "延べ床面積ベースの環境認証取得割合が 88.6%（参考：保有物件 88 件中、KPI で定めた適格物件 69 件）; 本ファイナンスにおける SPT は既に達成されている (via WebFetch)",
+      "url": "https://www.jcr.co.jp/download/1baa7b9af85e21bbbecbb7ea5f1b1bc6b1bf2b727abbb0eb7a/24d1389.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Certified GFA %",
+        "observed": 88.6,
+        "comparator": ">=",
+        "target": 80
+      }
+    ],
+    "categorical": "achieved"
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "heldout_stage2_work/score_B_g2.json",
+      "heldout_stage2_work/score_H_g2.json"
+    ]
+  },
+  "notes": []
+}

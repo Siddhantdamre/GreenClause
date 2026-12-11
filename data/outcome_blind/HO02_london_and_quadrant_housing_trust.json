@@ -1,0 +1,95 @@
+{
+  "id": "HO02",
+  "issuer": "London & Quadrant Housing Trust",
+  "instrument": "London & Quadrant Housing Trust",
+  "identifier": "XS2430702105",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2024-03-31",
+  "spts": [
+    {
+      "id": "KPI1",
+      "kpi": "Scope 1+2 GHG emissions reduction vs 31 March 2020",
+      "type": "reduction",
+      "required_reduction_pct": 20.0,
+      "baseline": null,
+      "observed": null,
+      "observed_reduction_pct": -3.01,
+      "unit": "%",
+      "note": "Baseline value not quantified in fetched documents; reported cumulative change +3.01% absolute (+9.01% on another column, -2.48% on intensity). Every reading is far from -20%."
+    },
+    {
+      "id": "KPI2-3",
+      "kpi": "Other framework KPIs",
+      "type": "boolean",
+      "observed": null,
+      "binding": false,
+      "note": "No stated consequence; not linked to the step-up."
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "Coupon 2.00% to 2.125% from 30 Sep 2024 to maturity if KPI1 is missed",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Scope 1 and 2 GHG emissions (L&Q); SLB update states absolute reduction; performance tables describe intensity (tCO2e per unit). Market/location basis not stated.",
+      "quote": "\"Reduce scope 1 and 2 greenhouse gas emissions by 20% against a baseline of 31 March 2020.\" (SLB update, via WebFetch); tables: \"20% reduction in carbon emissions intensity (scope 1 and 2) by 31 March 2024.\"",
+      "url": "https://www.lqgroup.org.uk/-/media/files/investor-updates/lq-slb-update-march-24.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Observation date 31 March 2024 (FY2023/24)",
+      "quote": "Observation date: 31 March 2024 (via WebFetch summary of SLB update)",
+      "url": "https://www.lqgroup.org.uk/-/media/files/investor-updates/lq-slb-update-march-24.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "KPI1 (20% reduction in scope 1+2 vs 31 March 2020) is the step-up-linked target; KPIs 2-3 have no stated consequence",
+      "quote": "Missing KPI 1 triggers a \"Step Up Event\" (via WebFetch)",
+      "url": "https://www.lqgroup.org.uk/-/media/files/investor-updates/lq-slb-update-march-24.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "Baseline as at 31 March 2020; value not quantified in fetched docs. 2024 framework mentions possible restatement of SPTs/pro-forma baseline adjustments (general, not bond-specific).",
+      "quote": "\"any re-assessments of KPIs and/or restatement of the SPT and/or pro-forma adjustments of baselines\" (framework, via WebFetch)",
+      "url": "https://www.lqgroup.org.uk/-/media/files/investor-updates/sustainability-finance-framework-2024.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Coupon step-up 2.00% to 2.125% from 30 September 2024 to maturity if KPI1 missed",
+      "quote": "Step Up Event raises the coupon from 2.00% to 2.125%, effective 30 September 2024 until maturity (via WebFetch)",
+      "url": "https://www.lqgroup.org.uk/-/media/files/investor-updates/lq-slb-update-march-24.pdf"
+    },
+    "observed_value": {
+      "value": "FY2023/24 scope 1+2 = 33,810.95 tCO2e (up 6.28% YoY); cumulative change columns +9.01%/+3.01% (absolute) and -2.48% (intensity) - nowhere near -20%. SLB update projected KPI1 'likely to be missed'.",
+      "quote": "Carbon emissions (tCO2e): \"31,811.89 tCO2e\" (2022/23), \"33,810.95 tCO2e\" (2023/24) ... \"+6.28%\" ... cumulative \"+9.01%\" and \"+3.01%\"; intensity cumulative \"- 2.48%\" (via WebFetch); DNV: combined Scope 1 and 2: 33,810.95 tCO2e",
+      "url": "https://www.lqgroup.org.uk/-/media/files/corporate/lq-sustainability-performance-tables-2024.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Scope 1+2 cumulative reduction %",
+        "observed": -3.01,
+        "comparator": ">=",
+        "target": 20
+      }
+    ],
+    "categorical": null
+  },
+  "gold": {
+    "verdict": "BREACH",
+    "tier": 1,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "BREACH",
+    "headline_rule_H": "BREACH",
+    "source_files": [
+      "heldout_stage2_work/score_B_g1.json",
+      "heldout_stage2_work/score_H_g1.json"
+    ]
+  },
+  "notes": []
+}

@@ -1,0 +1,85 @@
+{
+  "id": "HO05",
+  "issuer": "B3 S.A.",
+  "instrument": "B3 S.A. (KPI#2 diversity)",
+  "identifier": "USP19118AA91",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2024-12-31",
+  "spts": [
+    {
+      "id": "KPI2",
+      "kpi": "Create a diversity index of B3-listed companies by 31 Dec 2024",
+      "type": "boolean",
+      "observed": true,
+      "observed_text": "IDIVERSA B3 launched, valid from 15 Aug 2023"
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "+0.125% from the September 2025 coupon if the index target is missed",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "KPI 2 (framework numbering): creation of a diversity index of B3-listed companies; methodology not defined at framework time",
+      "quote": "\"B3 intends to create an index of companies listed on the exchange that meet certain\" ... \"B3 has not yet defined a methodology for the development of the index.\" (SPO, via WebFetch); news: \"Criação, até 2024, de um índice de mercado para medir a performance de empresas que tenham bons indicadores de diversidade\"",
+      "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/b3-sustainability-linked-financing-framework-second-party-opinion.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Target Observation Date 31 December 2024",
+      "quote": "\"Sustainability Performance Target Observation Date: December 31, 2024\" (via WebFetch)",
+      "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/b3-sustainability-linked-financing-framework-second-party-opinion.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "Create, by 2024, an index incentivising listed companies to improve diversity and inclusion practices",
+      "quote": "\"To create an index that incentivizes companies listed in B3's to improve their diversity and inclusion practices\" (via WebFetch)",
+      "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/b3-sustainability-linked-financing-framework-second-party-opinion.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "2020 baseline: no such index exists; framework allows re-assessment/restatement and exclusion of material acquisitions",
+      "quote": "\"2020 Baseline: Currently, an index that details diversity of Brazilian companies does not exist.\"; \"Any re-assessments of the KPIs and/or restatement of the SPTs and/or pro-forma adjustments of baselines or KPI scope.\" (via WebFetch)",
+      "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/b3-sustainability-linked-financing-framework-second-party-opinion.pdf"
+    },
+    "consequence (F5)": {
+      "value": "+0.125% coupon from September 2025 coupon if index target missed (each target has its own step-up)",
+      "quote": "\"os juros serão acrescidos de 0,125% a partir do pagamento do cupom em setembro de 2025\" (via WebFetch)",
+      "url": "https://www.b3.com.br/pt_br/noticias/b3-lanca-titulo-sustentavel-atrelado-a-metas-de-diversidade.htm"
+    },
+    "observed_value": {
+      "value": "IDIVERSA B3 diversity index (gender and race) launched and valid from 15 August 2023, before the 31 Dec 2024 observation date",
+      "quote": "Circular 142/2023-PRE dated \"August 15, 2023\" launches \"the B3 Diversity Index (IDIVERSA B3)\" \"as of August 15, 2023\"; news: \"Com validade a partir de hoje (15/08), a primeira carteira do IDIVERSA B3 incluirá 79 ativos de 75 empresas\" (via WebFetch)",
+      "url": "https://www.b3.com.br/data/files/34/23/9F/E7/AD9F98101D7C7D98DC0D8AA8/OC%20142-2023%20PRE%20Lan%C3%A7amento%20do%20%C3%8Dndice%20de%20Diversidade%20B3%20-%20IDIVERSA%20B3%20(EN).pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Diversity index created",
+        "observed": 1,
+        "comparator": ">=",
+        "target": 1
+      }
+    ],
+    "categorical": null
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 1,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "heldout_stage2_work/score_B_g1.json",
+      "heldout_stage2_work/score_H_g1.json"
+    ]
+  },
+  "notes": [
+    "The women-in-leadership SPT (35% by 2026) is not yet tested and is out of scope of the gold label."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "HO10",
+  "issuer": "Hapag-Lloyd",
+  "instrument": "Hapag-Lloyd EUR300m 2.50% 2028",
+  "identifier": "XS2326548562",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2025-07-31",
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "Owned-fleet tank-to-wake AER, reference year 2024",
+      "type": "threshold",
+      "comparator": "<=",
+      "threshold": 6.83,
+      "observed": 5.96,
+      "unit": "gCO2/dwt-nm"
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "25bp step-up from the next interest payment date if the SPT is not met or not verified",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Tank-to-wake AER (gCO2/dwt-nm) weighted average of the fleet owned by Hapag-Lloyd AG (owned fleet only)",
+      "quote": "weighted average tank-to-wake AER of the fleet owned by Hapag-Lloyd AG in the year 2024 ... g CO2/dwt x NM ... comprising 131 vessels; HLAG has decided to focus the SPT on the owned fleet (via WebFetch)",
+      "url": "https://www.hapag-lloyd.com/content/dam/website/downloads/ir/HLAG_SLB_SPT_Verification_2024.pdf ; https://www.hapag-lloyd.com/content/dam/website/downloads/ir/HLAG_Sustainability_Linked_Bond_Eligibilty_Assessment.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Reference Period calendar year 2024; Testing Date 31 July 2025",
+      "quote": "the Testing Date for the Bond will be 31 July 2025 ... the Reference Period being the calendar year 2024 (via WebFetch)",
+      "url": "https://www.hapag-lloyd.com/content/dam/website/downloads/ir/HLAG_Sustainability_Linked_Bond_Eligibilty_Assessment.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "2024 SPT trajectory AER 6.83 gCO2/dwt-nm (on path to 4.67 in 2030)",
+      "quote": "the AER of the SPT trajectory (6.83 g CO2/dwt x NM) ... for the year 2024, provided in the Sustainability Linked Bond Framework (via WebFetch)",
+      "url": "https://www.hapag-lloyd.com/content/dam/website/downloads/ir/HLAG_SLB_SPT_Verification_2024.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "2008 baseline 11.68 gCO2/dwt-nm; recalculation allowed in line with science, restatements reported",
+      "quote": "HLAG has chosen 2008 as base year ... from 11.68 g CO2/dwt x nm to 4.67; Re-calculations, if needed, will take place (via WebFetch)",
+      "url": "https://www.hapag-lloyd.com/content/dam/website/downloads/ir/HLAG_Sustainability_Linked_Bond_Eligibilty_Assessment.pdf"
+    },
+    "consequence (F5)": {
+      "value": "25bp coupon step-up from next interest payment date if SPT not met / not verified",
+      "quote": "will result in a coupon step-up of 25 bps from the next interest payment date onwards (via WebFetch)",
+      "url": "https://www.hapag-lloyd.com/content/dam/website/downloads/ir/HLAG_Sustainability_Linked_Bond_Eligibilty_Assessment.pdf"
+    },
+    "observed_value": {
+      "value": "5.96 gCO2/dwt-nm (2024, owned fleet, verified)",
+      "quote": "amounts to 5.96 g CO2/dwt x NM ... is below (i.e., better than) the AER of the SPT trajectory (6.83 g CO2/dwt x NM) (via WebFetch)",
+      "url": "https://www.hapag-lloyd.com/content/dam/website/downloads/ir/HLAG_SLB_SPT_Verification_2024.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "AER",
+        "observed": 5.57,
+        "comparator": "<=",
+        "target": 6.7
+      }
+    ],
+    "categorical": null
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 1,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": true
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "heldout_stage2_work/score_B_g2.json",
+      "heldout_stage2_work/score_H_g2.json"
+    ]
+  },
+  "notes": []
+}

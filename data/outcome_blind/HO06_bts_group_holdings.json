@@ -1,0 +1,84 @@
+{
+  "id": "HO06",
+  "issuer": "BTS Group Holdings",
+  "instrument": "BTS Group Holdings BTSG255A",
+  "identifier": "TH0221035502 (link unconfirmed)",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": null,
+  "spts": [
+    {
+      "id": "KPI1",
+      "kpi": "Traction electricity per car-km (Green Line)",
+      "type": "threshold",
+      "comparator": "<=",
+      "threshold": null,
+      "observed": null,
+      "unit": "kWh/car-km",
+      "note": "Bond-specific binding SPT and observation period not located (framework only)."
+    },
+    {
+      "id": "KPI2",
+      "kpi": "Renewable electricity share (Green Line)",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": null,
+      "observed": null,
+      "unit": "%"
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "Step-up per transaction documentation; amount not in framework",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "KPI1: traction electricity per car-km, Green Line Network, BTSC scope (kWh/car-km); KPI2: renewable electricity MWh / total electricity MWh (traction + non-traction), Green Line Network",
+      "quote": "\"Total electricity consumed to power trains ( traction electricity consumption) per car- km travelled by trains\"; \"The total renewable electricity consumption ( MWh) divided by total electricity consumption ( MWh)\" (framework p.10-11, via WebFetch)",
+      "url": "https://www.btsgroup.co.th/storage/download/sustainability/sustainability-linked-bond/20220530-sustainability-linked-finance-framework.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Observation periods FY23/24, FY25/26, FY27/28, FY30/31 (1 Apr - 31 Mar); which one applies to BTSG255A not stated in fetched docs",
+      "quote": "Observation period 1 Apr 2023 - 31 Mar 2024 (FY23/24) ... 1 Apr 2025 - 31 Mar 2026 (FY25/26) ... (framework table p.12, via WebFetch)",
+      "url": "https://www.btsgroup.co.th/storage/download/sustainability/sustainability-linked-bond/20220530-sustainability-linked-finance-framework.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "Framework SPTs e.g. FY23/24 KPI1 <=2.55 kWh/car-km, KPI2 >=10% RE; bond-specific binding SPT not available (no bond terms located)",
+      "quote": "FY23/24 target \"2.55\" kWh/car-km; RE \"at least 10% of the Green Line Network's total electricity consumption\" (via WebFetch)",
+      "url": "https://www.btsgroup.co.th/storage/download/sustainability/sustainability-linked-bond/20220530-sustainability-linked-finance-framework.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "KPI1 baseline FY2018/19 2.73 kWh/car-km; recalculation allowed for M&A etc., verified by external reviewer",
+      "quote": "\"FY2018/19 Baseline: 2.73\"; \"Such recalculation or pro forma adjustments will have to be verified and approved by an independent External Reviewer\" (via WebFetch)",
+      "url": "https://www.btsgroup.co.th/storage/download/sustainability/sustainability-linked-bond/20220530-sustainability-linked-finance-framework.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Coupon step-up/margin adjustment/premium per transaction documentation; amounts not in framework",
+      "quote": "a missed SPT \"will result in a coupon step- up/ step- down or a margin adjustment\" ... from \"the first day of the next interest period\" (via WebFetch)",
+      "url": "https://www.btsgroup.co.th/storage/download/sustainability/sustainability-linked-bond/20220530-sustainability-linked-finance-framework.pdf"
+    },
+    "observed_value": {
+      "quote": "Framework and SPO contain actuals only up to FY20/21 (KPI1 2.24; KPI2 0%); no post-issuance reporting document provided (R: none located)",
+      "url": "https://www.btsgroup.co.th/storage/download/sustainability/sustainability-linked-bond/20220530-sustainability-linked-finance-framework.pdf"
+    }
+  },
+  "headline": null,
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 1,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "UNDETERMINABLE",
+    "headline_rule_H": "UNDETERMINABLE",
+    "source_files": [
+      "heldout_stage2_work/score_B_g1.json",
+      "heldout_stage2_work/score_H_g1.json"
+    ]
+  },
+  "notes": []
+}

@@ -1,0 +1,100 @@
+{
+  "id": "NF14",
+  "issuer": "Obayashi",
+  "instrument": "Obayashi 25th unsecured bond (SLB, 5y) 2022-04",
+  "identifier": "",
+  "frame": "Japan MoE Green Finance Portal SLB list (new frame)",
+  "observation_date": "2026-03-31",
+  "spts": [
+    {
+      "id": "SPT1",
+      "kpi": "Scope 1+2 reduction vs FY2019, FY2025",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 25.2,
+      "observed": 35.0,
+      "unit": "%"
+    },
+    {
+      "id": "SPT2",
+      "kpi": "Scope 3 (cat. 1, 11) reduction vs FY2019, FY2025",
+      "type": "threshold",
+      "comparator": ">=",
+      "threshold": 15.0,
+      "observed": 41.4,
+      "unit": "%"
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up_or_donation",
+    "description": "Per-SPT step-up or donation after the judgment date (form set at issuance)",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "KPI1: Obayashi Group (domestic and overseas consolidated) Scope 1+2 GHG, CO2e per GHG Protocol, % reduction vs FY2019; KPI2: Scope 3 categories 1 and 11; market/location basis not stated",
+      "quote": "国内外連結対象の大林グループ会社の企業活動からの直接排出（Scope 1）及び...間接排出（Scope 2）による温室効果ガス排出量 / カテゴリー1（資材製造時の排出量）およびカテゴリー11（引き渡した建築物の運用に伴う排出量）が対象となります (via WebFetch)",
+      "url": "https://www.obayashi.co.jp/news/upload/img/sustainability_linked_finance_framework202203.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "FY2025 (judgment fiscal year per issuer report; framework defers judgment date to statutory disclosure for each financing)",
+      "quote": "判定年度 2025 年度 (report, via WebFetch); 判定日...については、各ファイナンス実施時の法定開示書類にて特定し、開示します。 (framework)",
+      "url": "https://www.obayashi.co.jp/sustainability/upload/file/sustainabilitylinkedbond_report_202610.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "FY2025 annual targets: Scope1+2 -25.2% (282,709 t-CO2); Scope3 -15.0% (3,899,800 t-CO2) vs FY2019",
+      "quote": "Scope 1・2 2025年度 282,709 t-CO2（25.2%減）; Scope 3 2025年度 3,899,800 t-CO2（15.0%減） (framework table via WebFetch)",
+      "url": "https://www.obayashi.co.jp/news/upload/img/sustainability_linked_finance_framework202203.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "Baseline FY2019: Scope1+2 378,000 t-CO2; Scope3 4,588,000 t-CO2; targets/SPTs revised on major portfolio change",
+      "quote": "大林グループの大幅な事業ポートフォリオ変更により KPI 1 及び KPI 2 の目標値の修正や更新を行う場合は、SPTs もあわせて修正、更新を行います。 (via WebFetch)",
+      "url": "https://www.obayashi.co.jp/news/upload/img/sustainability_linked_finance_framework202203.pdf"
+    },
+    "consequence (F5)": {
+      "value": "Per-SPT coupon step-up after judgment date, or donation (7/10 for SPT1 miss, 3/10 for SPT2 miss); exact form/rate set at issuance (not retrieved)",
+      "quote": "各SPTが未達成／達成の場合、判定日の後の利払い時より償還／返済まで...利率が上昇／低下します / SPT 1 が未達成の場合は...10 分の 7 を、SPT 2 が未達成の場合は、その 10 分の 3 を寄付します。 (via WebFetch)",
+      "url": "https://www.obayashi.co.jp/news/upload/img/sustainability_linked_finance_framework202203.pdf"
+    },
+    "observed_value": {
+      "value": "FY2025: Scope1+2 reduction 35.0%; Scope3 reduction 41.4% (JQA-verified)",
+      "quote": "Table columns 実績/判定: SPT1 25.2% / 35.0% 達成; SPT2 15.0% / 41.4% 達成; 'SPT1 および SPT2 のいずれも⽬標値を達成しました。' (via WebFetch)",
+      "url": "https://www.obayashi.co.jp/sustainability/upload/file/sustainabilitylinkedbond_report_202610.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Scope 1+2 reduction %",
+        "observed": 35.0,
+        "comparator": ">=",
+        "target": 25.2
+      },
+      {
+        "label": "Scope 3 reduction %",
+        "observed": 41.4,
+        "comparator": ">=",
+        "target": 15.0
+      }
+    ],
+    "categorical": "achieved"
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 1,
+    "file": "newframe_work/newframe_GOLD_addendum.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "COMPLIANT",
+    "source_files": [
+      "newframe_work/score_B_g4.json",
+      "newframe_work/score_H_g4.json"
+    ]
+  },
+  "notes": []
+}

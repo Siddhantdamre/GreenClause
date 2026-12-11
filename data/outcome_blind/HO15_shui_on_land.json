@@ -1,0 +1,87 @@
+{
+  "id": "HO15",
+  "issuer": "Shui On Land",
+  "instrument": "Shui On Land SLB",
+  "identifier": "",
+  "frame": "AFII 2024 SLB observation summary (held-out frame)",
+  "observation_date": "2024-12-31",
+  "spts": [
+    {
+      "id": "SPT",
+      "kpi": "Scope 1+2 intensity (kgCO2/m2) reduction vs 2019 baseline 62.60, by 2024",
+      "type": "reduction",
+      "required_reduction_pct": 25.0,
+      "baseline": 62.6,
+      "observed": 30.49,
+      "observed_reduction_pct": null,
+      "unit": "kgCO2/m2",
+      "note": "Perimeter of the report figure not confirmed identical to the SLB perimeter; margin is large."
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "0.25% step-up from the next interest period after the observation date",
+    "trigger": {
+      "rule": "any",
+      "k": 1
+    }
+  },
+  "evidence": {
+    "kpi_definition (F1)": {
+      "value": "Scope 1 and 2 GHG emission intensity (kgCO2/m2) of assets wholly or partially owned and operated by SOL for at least one year; GHG Protocol; market/location basis not specified",
+      "quote": "The KPI is defined as the Scope 1 and 2 emission intensity of assets that are wholly or partially owned and operated by SOL for at least one year (via WebFetch)",
+      "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/shui-on-land-sustainability-linked-bond-framework-second-party-opinion.pdf"
+    },
+    "observation_window (F2)": {
+      "value": "Target year 2024 (specific observation date not given in fetched docs)",
+      "quote": "Reduction of Scope 1 and 2 GHG emissions intensity by 25% by 2024 from a 2019 baseline (via WebFetch)",
+      "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/shui-on-land-sustainability-linked-bond-framework-second-party-opinion.pdf"
+    },
+    "binding_threshold (F3)": {
+      "value": "25% intensity reduction by 2024 vs 2019 (implied 46.95 kgCO2/m2)",
+      "quote": "Reduction of Scope 1 and 2 GHG emissions intensity by 25% by 2024 from a 2019 baseline; Table 2 2024 SPT 46.95 (via WebFetch)",
+      "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/shui-on-land-sustainability-linked-bond-framework-second-party-opinion.pdf"
+    },
+    "baseline_and_restatement (F4)": {
+      "value": "2019 baseline 62.60 kgCO2/m2; KPI/SPT may change on material business/portfolio change, publicly announced",
+      "quote": "the KPI or SPT may change to reflect the new context (via WebFetch)",
+      "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/shui-on-land-sustainability-linked-bond-framework-second-party-opinion.pdf"
+    },
+    "consequence (F5)": {
+      "value": "0.25% coupon step-up from next interest period after target observation date to maturity (or equivalent certificates/donation)",
+      "quote": "from the first day of the next interest period immediately following the target observation date until maturity of the bond (via WebFetch)",
+      "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/shui-on-land-sustainability-linked-bond-framework-second-party-opinion.pdf"
+    },
+    "observed_value": {
+      "value": "2024 intensity ~30.49 kgCO2e/m2 vs 62.60 in 2019, -51.3%",
+      "quote": "Achieved a 51.3% reduction in Scope 1 & 2 carbon emissions intensity (via WebFetch; chart values 62.60 and 30.49 mapping inferred by WebFetch)",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042301179.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {
+        "label": "Scope 1+2 intensity reduction % (target read: 2030 SBT)",
+        "observed": 51.3,
+        "comparator": ">=",
+        "target": 62.4
+      }
+    ],
+    "categorical": null
+  },
+  "gold": {
+    "verdict": "COMPLIANT",
+    "tier": 2,
+    "file": "exp_2026_12_09_heldout_stage2_GOLD.json",
+    "unconfirmed": false
+  },
+  "paper_arms": {
+    "field_instructed_B": "COMPLIANT",
+    "headline_rule_H": "BREACH",
+    "source_files": [
+      "heldout_stage2_work/score_B_g2.json",
+      "heldout_stage2_work/score_H_g2.json"
+    ]
+  },
+  "notes": []
+}
