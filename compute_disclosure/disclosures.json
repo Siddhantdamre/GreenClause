@@ -1,0 +1,96 @@
+{
+  "_note": "Every input is quoted from a primary source fetched 2026-12-11. null = not disclosed; the checker never fills it in.",
+  "models": [
+    {
+      "id": "llama2_7b", "name": "Llama 2 7B", "moe": false,
+      "active_params": 7e9, "total_params": 7e9, "tokens": 2.0e12,
+      "reported_flop": null, "gpu_hours": 184320, "chip": "A100", "precision": "BF16", "precision_stated": false,
+      "tdp_w": 400, "emissions_t": 31.22,
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md",
+      "quotes": ["|Llama 2 7B|184320|400|31.22|", "Llama 2 was pretrained on 2 trillion tokens"]
+    },
+    {
+      "id": "llama2_13b", "name": "Llama 2 13B", "moe": false,
+      "active_params": 13e9, "total_params": 13e9, "tokens": 2.0e12,
+      "reported_flop": null, "gpu_hours": 368640, "chip": "A100", "precision": "BF16", "precision_stated": false,
+      "tdp_w": 400, "emissions_t": 62.44,
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md",
+      "quotes": ["|Llama 2 13B|368640|400|62.44|"]
+    },
+    {
+      "id": "llama2_70b", "name": "Llama 2 70B", "moe": false,
+      "active_params": 70e9, "total_params": 70e9, "tokens": 2.0e12,
+      "reported_flop": null, "gpu_hours": 1720320, "chip": "A100", "precision": "BF16", "precision_stated": false,
+      "tdp_w": 400, "emissions_t": 291.42,
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md",
+      "quotes": ["|Llama 2 70B|1720320|400|291.42|"]
+    },
+    {
+      "id": "llama31_8b", "name": "Llama 3.1 8B", "moe": false,
+      "active_params": 8e9, "total_params": 8e9, "tokens": 15e12,
+      "reported_flop": null, "gpu_hours": 1.46e6, "chip": "H100", "precision": "BF16", "precision_stated": true,
+      "tdp_w": 700, "emissions_t": 420,
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md",
+      "quotes": ["Llama 3.1 8B | 1.46M | 700 | 420 | 0", "Llama 3.1 was pretrained on ~15 trillion tokens"]
+    },
+    {
+      "id": "llama31_70b", "name": "Llama 3.1 70B", "moe": false,
+      "active_params": 70e9, "total_params": 70e9, "tokens": 15e12,
+      "reported_flop": null, "gpu_hours": 7.0e6, "chip": "H100", "precision": "BF16", "precision_stated": true,
+      "tdp_w": 700, "emissions_t": 2040,
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md",
+      "quotes": ["Llama 3.1 70B | 7.0M | 700 | 2,040 | 0"]
+    },
+    {
+      "id": "llama31_405b", "name": "Llama 3.1 405B (positive control)", "moe": false, "control": true,
+      "active_params": 405e9, "total_params": 405e9, "tokens": 15.6e12,
+      "reported_flop": 3.8e25, "gpu_hours": 30.84e6, "chip": "H100", "precision": "BF16", "precision_stated": true,
+      "tdp_w": 700, "emissions_t": 8930,
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md ; https://arxiv.org/abs/2407.21783",
+      "quotes": ["Llama 3.1 405B | 30.84M | 700 | 8,930 | 0", "paper: 3.8 x 10^25 FLOPs, 15.6T text tokens, BF16 MFU 38-43%"]
+    },
+    {
+      "id": "llama33_70b", "name": "Llama 3.3 70B", "moe": false,
+      "active_params": 70e9, "total_params": 70e9, "tokens": 15e12,
+      "reported_flop": null, "gpu_hours": 7.0e6, "chip": "H100", "precision": "BF16", "precision_stated": false,
+      "tdp_w": 700, "emissions_t": 12.9,
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md",
+      "quotes": ["| Llama 3.3 70B | 7.0M | 700 | 12.9 | 0 |", "Training utilized a cumulative of **39.3**M GPU hours of computation ... per the table below"]
+    },
+    {
+      "id": "llama4_scout", "name": "Llama 4 Scout", "moe": true,
+      "active_params": 17e9, "total_params": 109e9, "tokens": 40e12,
+      "reported_flop": null, "gpu_hours": 5.0e6, "chip": "H100", "precision": "BF16", "precision_stated": false,
+      "tdp_w": 700, "emissions_t": 1354,
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
+      "quotes": ["17B (Activated) 109B (Total)", "Llama 4 Scout was pretrained on ~40 trillion tokens", "| Llama 4 Scout | 5.0M | 700 | 1,354 | 0 |"]
+    },
+    {
+      "id": "llama4_maverick", "name": "Llama 4 Maverick", "moe": true,
+      "active_params": 17e9, "total_params": 400e9, "tokens": 22e12,
+      "reported_flop": null, "gpu_hours": 2.38e6, "chip": "H100", "precision": "BF16", "precision_stated": false,
+      "tdp_w": 700, "emissions_t": 645,
+      "teacher": {"name": "Llama 4 Behemoth", "active_params": 288e9, "fraction_of_tokens": null,
+                  "quotes": ["We codistilled the Llama 4 Maverick model from Llama 4 Behemoth as a teacher model", "288B active parameters ... nearly two trillion total parameters", "amortizes the computational cost of resource-intensive forward passes of the teacher across most of the training data"],
+                  "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"},
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
+      "quotes": ["17B (Activated) 400B (Total)", "Llama 4 Maverick was pretrained on ~22 trillion tokens", "| Llama 4 Maverick | 2.38M | 700 | 645 | 0 |"]
+    },
+    {
+      "id": "deepseek_v3", "name": "DeepSeek-V3", "moe": true,
+      "active_params": 37e9, "total_params": 671e9, "tokens": 14.8e12,
+      "reported_flop": null, "gpu_hours": 2.788e6, "chip": "H800", "precision": "FP8", "precision_stated": true,
+      "tdp_w": null, "emissions_t": null,
+      "source": "https://github.com/deepseek-ai/DeepSeek-V3/blob/main/README.md",
+      "quotes": ["671B total parameters with 37B activated for each token", "pre-train DeepSeek-V3 on 14.8 trillion diverse and high-quality tokens", "requires only 2.788M H800 GPU hours for its full training", "FP8 mixed precision training framework"]
+    },
+    {
+      "id": "qwen3_235b", "name": "Qwen3-235B-A22B", "moe": true,
+      "active_params": 22e9, "total_params": 235e9, "tokens": 36e12,
+      "reported_flop": null, "gpu_hours": null, "chip": null, "precision": null, "precision_stated": false,
+      "tdp_w": null, "emissions_t": null,
+      "source": "https://qwenlm.github.io/blog/qwen3/",
+      "quotes": ["approximately 36 trillion tokens covering 119 languages and dialects", "235 billion total parameters and 22 billion activated parameters"]
+    }
+  ]
+}
