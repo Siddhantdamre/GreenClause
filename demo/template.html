@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenClause covenant checker</title>
+<meta name="claude:search" content="An interactive checker for sustainability-linked bonds. Pick one of 26 real bonds, see each target compared with the reported figure, the contract's trigger rule and a clause-cited verdict, and change the inputs to see what would flip it. Deep green header, verdict card with bars and an evidence chain, and a results table comparing contract-bound and headline readings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a verification tool shown to examiners and interviewers, clinical and exact
+   IDEA a transit-authority status board: each bond is a line, each target a station, the trigger is the signal
+   PICTURE the verdict card: target bars with the threshold mark, a k-of-n signal of misses, the evidence chain
+   COLOUR deep green #00463c header, white body, lime-white #e6f5c8 for met, coral #ff6f59 for missed/breach
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT laptop: finding band, then picker left 280px and verdict card right; phone: title, card, picker, table */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#10201b,#e8efe9);--mute:light-dark(#4d5f58,#a9bab2);--line:light-dark(#d9e2de,#2a3a34);--panel:light-dark(#f5f8f6,#16211d);--green:#00463c;--lime:#e6f5c8;--ok:light-dark(#1e7a4f,#7fd6a4);--okbg:light-dark(#e6f5c8,#1d3a2a);--bad:light-dark(#c8432f,#ff8a75);--badbg:light-dark(#ffe4de,#43231d);--unk:light-dark(#7b7f86,#9aa0a8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--green);color:#fff}
+.top h1{font-size:clamp(30px,4.4vw,48px);max-width:20ch;text-wrap:balance}
+.top p{max-width:62ch;color:#d6e6df;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin-top:28px;border-top:1px solid #2f6a5e}
+.figs div{padding:14px 16px 4px 0}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Inter Tight",sans-serif;color:var(--lime);white-space:nowrap}
+.figs span{font-size:14px;color:#cfe0d8}
+.tool{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+.pick{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.list button{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;min-height:44px;cursor:pointer}
+.list button:hover{background:color-mix(in srgb,var(--green) 8%,transparent)}
+.list button[aria-current=true]{background:color-mix(in srgb,var(--green) 16%,transparent);font-weight:600}
+.list small{color:var(--mute);font-size:13px;font-weight:400}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.dot.b{background:var(--bad)}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.head{padding:20px 22px;border-bottom:1px solid var(--line)}
+.head h2{font-size:clamp(24px,3vw,32px)}
+.meta{color:var(--mute);font-size:14px;margin-top:6px}
+.verd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.verd>div{padding:16px 22px;border-right:1px solid var(--line)}
+.verd>div:last-child{border-right:0}
+.verd label{display:block;font-size:13px;color:var(--mute)}
+.verd strong{display:block;font:700 22px/1.15 "Inter Tight",sans-serif;margin-top:4px}
+.main{background:var(--okbg)}
+.main.b{background:var(--badbg)}
+.main.u{background:var(--panel)}
+.tag{font-weight:700}
+.tag.BREACH{color:var(--bad)}
+.tag.COMPLIANT{color:var(--ok)}
+.tag.UNDETERMINABLE{color:var(--unk)}
+.sec{padding:18px 22px;border-bottom:1px solid var(--line)}
+.sec h3{font-size:18px;margin-bottom:10px}
+.spt{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.spt:first-of-type{border-top:0}
+.spt .k{font-weight:600}
+.spt .c{grid-column:1/-1;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.st{font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.st.MET{background:var(--okbg);color:var(--ok)}
+.st.MISSED{background:var(--badbg);color:var(--bad)}
+.st.UNDETERMINABLE{background:var(--panel);color:var(--unk)}
+.track{grid-column:1/-1;position:relative;height:14px;background:var(--panel);border-radius:7px;margin:4px 0 18px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--ok)}
+.fill.m{background:var(--bad)}
+.mark{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.mark span{position:absolute;top:22px;transform:translateX(-50%);font-size:13px;white-space:nowrap;color:var(--mute)}
+.edit{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.edit input,.edit select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);font-size:16px}
+.sig{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.lamp{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.lamp.MISSED{background:var(--bad);border-color:var(--bad);color:#fff}
+.lamp.MET{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.lamp.UNDETERMINABLE{border-style:dashed;color:var(--unk)}
+.need{font-size:14px;color:var(--mute)}
+.rule{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.rule select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
+.btn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.g{background:none;color:var(--ink);border-color:var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+ol.chain{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.chain li{position:relative;padding:0 0 16px 40px;counter-increment:s}
+ol.chain li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+ol.chain li::after{content:"";position:absolute;left:12px;top:28px;bottom:2px;width:2px;background:var(--line)}
+ol.chain li:last-child::after{display:none}
+.q{font-size:14px;color:var(--mute);border-left:3px solid var(--lime);padding:2px 0 2px 10px;margin:6px 0 0;overflow-wrap:anywhere}
+.q a{font-size:13px}
+.notes{font-size:14px;color:var(--mute);margin:0;padding-left:18px}
+.whatif{font-size:14px;color:var(--bad);font-weight:600;margin-left:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+tr.diff td{background:var(--badbg)}
+h2.s{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 18px}
+textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:8px;padding:10px;font:14px/1.45 ui-monospace,Menlo,monospace;background:var(--panel)}
+.err{color:var(--bad);font-size:14px;white-space:pre-wrap}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:24px}
+.how p{margin:6px 0 0;color:var(--mute);font-size:15px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.pick{position:static;max-height:340px;order:2}.verd{grid-template-columns:minmax(0,1fr)}.verd>div{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.spt{grid-template-columns:minmax(0,1fr) 120px}table{font-size:13px}th,td{padding:6px 5px}.hide-s{display:none}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .35s ease}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>Reading the bond's own contract got 24 of 26 bonds right. Reading the headline got 2 wrong.</h1>
+    <p>GreenClause checks a sustainability-linked bond against its own defined terms: which target binds, which baseline version, and how many misses it takes before the step-up, premium or donation applies. Every verdict comes with the clause it rests on.</p>
+    <div class="figs">
+      <div><b>24 / 26</b><span>outcome-blind bonds where the contract-bound verdict matches the issuer or verifier (2 undeterminable)</span></div>
+      <div><b>2 / 24</b><span>determinable bonds where the headline reading differs: ANA and Shui On Land</span></div>
+      <div><b>6</b><span>bonds where a consequence was actually triggered</span></div>
+      <div><b>0</b><span>model calls or API keys needed to reach a verdict</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap tool">
+    <nav class="pick" aria-label="Bonds">
+      <div class="filters" id="filters">
+        <button class="chip" data-f="all" aria-pressed="true">All 27</button>
+        <button class="chip" data-f="diff" aria-pressed="false">Headline differs</button>
+        <button class="chip" data-f="breach" aria-pressed="false">Breaches</button>
+      </div>
+      <div class="list" id="list"></div>
+    </nav>
+    <article class="card" id="card" aria-live="polite"></article>
+  </div>
+</main>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2 class="s">The 26 outcome-blind bonds, side by side</h2>
+    <p class="lede">Drawn from two pre-specified lists before any outcome was opened (16 from the AFII 2024 observation summary, 10 from Japan's Ministry of the Environment SLB list). Rows in red are where a headline reading gets the direction wrong. Click a row to open it.</p>
+    <div class="scroll"><table id="tbl"><thead><tr><th>Id</th><th>Issuer</th><th>Issuer / verifier</th><th>Contract-bound verdict</th><th>Headline reading</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap how">
+    <div><h3>1. Defined term</h3><p>Each KPI is stored with its scope, unit and the threshold that binds this bond, not an internal or science-based target printed nearby.</p></div>
+    <div><h3>2. Window and baseline</h3><p>The observation date and the baseline version the contract uses, including recalculated baselines after a restatement event.</p></div>
+    <div><h3>3. Observed figure</h3><p>The issuer's reported value for that window, compared with the threshold, with the arithmetic shown.</p></div>
+    <div><h3>4. Consequence rule</h3><p>Any miss, two or more misses, or all: the contract's own aggregation decides whether anything is owed.</p></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2 class="s">Check your own bond</h2>
+    <p class="lede">Paste an instrument spec in the same JSON shape as the bundled ones (the current bond is loaded as a starting point) and press Check.</p>
+    <textarea id="own" spellcheck="false" aria-label="Instrument spec JSON"></textarea>
+    <div class="rule"><button class="btn" id="runOwn">Check this spec</button><button class="btn g" id="loadCur">Load current bond</button><span class="err" id="ownErr"></span></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    Figures come from the paper's outcome-blind comparison and its frozen gold files; the checker reproduces them row by row (see the repository tests). Inputs were extracted from public bond documents and issuer reports; two bonds lack documents and stay undeterminable. A case series and a method, not investment, legal or assurance advice.
+  </div>
+</footer>
+
+<script>
+/*CHECKER*/
+</script>
+<script>
+{
+const SPECS = /*DATA*/;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const LABEL = {MET:"All targets met", MISSED_NO_CONSEQUENCE:"Target missed, no consequence", CONSEQUENCE_TRIGGERED:"Consequence triggered", UNDETERMINABLE:"Undeterminable"};
+const byId = Object.fromEntries(SPECS.map(s => [s.id, s]));
+let cur = null, work = null, version = null, filter = "all";
+
+const isDiff = s => { const h = GC.headline(s).direction; return h !== "UNDETERMINABLE" && h !== s.gold.verdict; };
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function renderList() {
+  const shown = SPECS.filter(s => filter === "all" || (filter === "diff" && isDiff(s)) || (filter === "breach" && s.gold.verdict === "BREACH"));
+  document.getElementById("list").innerHTML = shown.map(s =>
+    `<button data-id="${esc(s.id)}" aria-current="${cur && cur.id === s.id}"><span class="dot ${s.gold.verdict === "BREACH" ? "b" : ""}"></span><span>${esc(s.issuer)}<br><small>${esc(s.id)}${s.id.startsWith("CS") ? " · worked case" : ""}${isDiff(s) ? " · headline differs" : ""}</small></span><small>${esc(s.observation_date ? s.observation_date.slice(0, 4) : "")}</small></button>`).join("");
+}
+
+function bar(r) {
+  if (r.value == null || r.target == null) return "";
+  const vals = [Math.abs(r.value), Math.abs(r.target)];
+  const max = Math.max(...vals) * 1.18 || 1;
+  const w = Math.max(0, Math.min(100, r.value / max * 100)), t = r.target / max * 100;
+  return `<div class="track" aria-hidden="true"><div class="fill ${r.status === "MISSED" ? "m" : ""}" style="width:${w}%"></div><div class="mark" style="left:${t}%"><span>${r.comparator} ${esc(+(+r.target).toFixed(3))}</span></div></div>`;
+}
+
+function editor(s, i) {
+  if (s.type === "boolean") return `<select id="ed${i}" data-i="${i}"><option value="true"${s.observed === true ? " selected" : ""}>Achieved</option><option value="false"${s.observed === false ? " selected" : ""}>Not achieved</option><option value=""${s.observed == null ? " selected" : ""}>Unknown</option></select>`;
+  if (s.type === "rating") return `<select id="ed${i}" data-i="${i}">${s.scale.map(x => `<option${x === s.observed ? " selected" : ""}>${esc(x)}</option>`).join("")}</select>`;
+  const v = s.type === "reduction" && s.observed == null ? s.observed_reduction_pct : s.observed;
+  return `<input id="ed${i}" data-i="${i}" type="number" step="any" inputmode="decimal" value="${v ?? ""}" aria-label="Observed value for ${esc(s.id)}">`;
+}
+
+function cite(e) {
+  if (!e || !e.quote) return "";
+  const url = e.url && /^https?:/.test(e.url) ? `<br><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>` : (e.url ? `<br>${esc(e.url)}` : "");
+  return `<p class="q">"${esc(e.quote.length > 260 ? e.quote.slice(0, 257) + "..." : e.quote)}"${url}</p>`;
+}
+
+function renderCard() {
+  const s = work, v = GC.check(s, version), h = GC.headline(cur), ev = s.evidence || {};
+  const changed = JSON.stringify(s) !== JSON.stringify(cur) || version !== null && version !== bindingVersion(cur);
+  const cls = v.direction === "BREACH" ? "b" : v.direction === "UNDETERMINABLE" ? "u" : "";
+  const versions = s.spts.find(x => x.baseline_versions);
+  const lamps = v.spts.filter(r => r.binding).map(r => `<span class="lamp ${r.status}" title="${esc(r.id)}: ${r.status}">${esc(r.id.replace(/^(SPT|KPI)/, "").slice(0, 3) || r.id)}</span>`).join("");
+  document.getElementById("card").innerHTML = `
+  <div class="head"><h2>${esc(s.issuer)}</h2><div class="meta">${esc(s.instrument)}${s.identifier ? " · " + esc(s.identifier) : ""}<br>${esc(s.frame)} · observation ${esc(s.observation_date || "not located")}</div></div>
+  <div class="verd">
+    <div class="main ${cls}"><label>Contract-bound verdict${changed ? " (what-if)" : ""}</label><strong>${LABEL[v.verdict]}</strong><span class="tag ${v.direction}">${v.direction}</span></div>
+    <div><label>Headline reading</label><strong class="tag ${h.direction}">${s.headline ? h.direction : "Not recorded"}</strong><span class="meta">${s.headline ? "issuer's figure vs nearby target" : "not applicable"}</span></div>
+    <div><label>Issuer / verifier</label><strong class="tag ${s.gold.verdict}">${esc(s.gold.verdict)}</strong><span class="meta">Tier ${esc(s.gold.tier)} gold label</span></div>
+  </div>
+  <div class="sec"><h3>Each target against the reported figure</h3>
+    ${versions ? `<div class="rule" style="margin:0 0 10px"><label for="ver">Baseline version</label><select id="ver">${Object.keys(versions.baseline_versions).map(k => `<option${k === (version || versions.binding_baseline) ? " selected" : ""} value="${esc(k)}">${esc(k)}${k === versions.binding_baseline ? " (binding)" : " (what-if)"}</option>`).join("")}</select></div>` : ""}
+    ${v.spts.map((r, i) => `<div class="spt"><div><span class="k">${esc(r.id)}</span> <span class="st ${r.status}">${r.status}</span>${r.binding ? "" : ' <span class="meta">not linked to the consequence</span>'}<br>${esc(s.spts[i].kpi)}</div><div class="edit">${editor(s.spts[i], i)}</div>${bar(r)}<div class="c">${esc(r.computation)}${r.note ? "<br>" + esc(r.note) : ""}</div></div>`).join("")}
+  </div>
+  <div class="sec"><h3>Does the contract's trigger fire?</h3>
+    <div class="sig">${lamps}<span class="need">${v.missed} missed of ${v.n}; the clause needs ${v.k} → ${v.fired === true ? "<b class='tag BREACH'>fires</b>" : v.fired === false ? "<b class='tag COMPLIANT'>does not fire</b>" : "<b class='tag UNDETERMINABLE'>cannot tell</b>"}</span></div>
+    <div class="rule"><label for="rule">Trigger rule</label><select id="rule"><option value="any">Any 1 miss</option>${v.n > 1 ? Array.from({length: v.n - 1}, (_, j) => j + 2).map(k => `<option value="at_least:${k}">${k} or more misses</option>`).join("") : ""}</select><span class="meta">${esc(s.consequence.description)}</span></div>
+    <div class="rule"><button class="btn g" id="reset"${changed ? "" : " disabled"}>Reset to the bond as filed</button>${changed ? '<span class="whatif">You are looking at a what-if, not the filed bond.</span>' : ""}</div>
+  </div>
+  <div class="sec"><h3>Evidence chain</h3><ol class="chain">
+    <li><b>Defined term and binding threshold.</b>${cite(ev["kpi_definition (F1)"])}${cite(ev["binding_threshold (F3)"])}</li>
+    <li><b>Window and baseline version.</b> ${esc(s.observation_date || "")}${cite(ev["observation_window (F2)"])}${cite(ev["baseline_and_restatement (F4)"])}</li>
+    <li><b>Observed figure.</b>${cite(ev["observed_value"])}</li>
+    <li><b>Consequence and its aggregation.</b> ${esc(v.trigger_rule)}.${cite(ev["consequence (F5)"])}</li>
+  </ol>
+  <details><summary>Why the headline reading says ${h.direction}</summary><ul class="notes">${h.detail.map(d => `<li>${esc(d)}</li>`).join("")}</ul></details>
+  </div>
+  ${(s.notes || []).length ? `<div class="sec"><h3>Caveats</h3><ul class="notes">${s.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}`;
+  const t = s.consequence.trigger; document.getElementById("rule").value = t.rule === "at_least" ? "at_least:" + t.k : t.rule === "all" ? "at_least:" + v.n : "any";
+}
+
+const bindingVersion = s => (s.spts.find(x => x.baseline_versions) || {}).binding_baseline || null;
+
+function select(id) {
+  cur = byId[id] || byId.NF05; work = clone(cur); version = null;
+  try { history.replaceState(null, "", "#" + cur.id); } catch (e) {}
+  renderList(); renderCard();
+  document.getElementById("own").value = JSON.stringify({id: cur.id, issuer: cur.issuer, spts: cur.spts, consequence: cur.consequence}, null, 2);
+}
+
+function renderTable() {
+  document.querySelector("#tbl tbody").innerHTML = SPECS.filter(s => !s.id.startsWith("CS")).map(s => {
+    const v = GC.check(s), h = GC.headline(s);
+    return `<tr data-id="${esc(s.id)}" class="${isDiff(s) ? "diff" : ""}"><td>${esc(s.id)}</td><td>${esc(s.issuer)}</td><td class="tag ${s.gold.verdict}">${esc(s.gold.verdict)}</td><td><span class="tag ${v.direction}">${v.direction}</span> <span class="meta hide-s">${LABEL[v.verdict].toLowerCase()}</span></td><td class="tag ${h.direction}">${h.direction}</td></tr>`;
+  }).join("");
+}
+
+document.getElementById("list").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) select(b.dataset.id); });
+document.querySelector("#tbl tbody").addEventListener("click", e => { const r = e.target.closest("tr[data-id]"); if (r) { select(r.dataset.id); document.getElementById("card").scrollIntoView({behavior: "smooth"}); } });
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest("[data-f]"); if (!b) return; filter = b.dataset.f;
+  document.querySelectorAll("#filters .chip").forEach(c => c.setAttribute("aria-pressed", c === b)); renderList();
+});
+const card = document.getElementById("card");
+card.addEventListener("change", e => {
+  const el = e.target;
+  if (el.id === "ver") { version = el.value; }
+  else if (el.id === "rule") { const [r, k] = el.value.split(":"); work.consequence.trigger = r === "any" ? {rule: "any", k: 1} : {rule: "at_least", k: +k}; }
+  else if (el.dataset.i != null) {
+    const s = work.spts[+el.dataset.i];
+    if (s.type === "boolean") s.observed = el.value === "" ? null : el.value === "true";
+    else if (s.type === "rating") s.observed = el.value;
+    else { const x = el.value === "" ? null : +el.value; if (s.type === "reduction" && s.observed == null) s.observed_reduction_pct = x; else s.observed = x; }
+  } else return;
+  renderCard();
+});
+card.addEventListener("click", e => { if (e.target.id === "reset") { work = clone(cur); version = null; renderCard(); } });
+document.getElementById("loadCur").addEventListener("click", () => select(cur.id));
+document.getElementById("runOwn").addEventListener("click", () => {
+  const err = document.getElementById("ownErr"); err.textContent = "";
+  try {
+    const s = JSON.parse(document.getElementById("own").value);
+    if (!Array.isArray(s.spts) || !s.consequence || !s.consequence.trigger) throw new Error("A spec needs spts[] and consequence.trigger.");
+    const full = Object.assign({id: "OWN", issuer: "Your bond", instrument: "", frame: "Pasted spec", observation_date: null, evidence: {}, headline: null, gold: {verdict: "n/a", tier: "-"}, notes: []}, s);
+    cur = full; work = clone(full); version = null; renderList(); renderCard();
+    document.getElementById("card").scrollIntoView({behavior: "smooth"});
+  } catch (x) { err.textContent = "Could not check this spec: " + x.message; }
+});
+renderTable();
+select((location.hash || "#NF05").slice(1));
+}
+</script>
+</body>
+</html>
