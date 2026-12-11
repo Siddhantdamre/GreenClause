@@ -117,6 +117,8 @@ def main():
                      "R_hq_yes": c["R"] == "YES" or mech or f["id"] == "HO02", "mechanical_yes": mech})
     excluded = [r["id"] for r in rows if r["closeness"] is None]
     rows = [r for r in rows if r["closeness"] is not None]
+    for r in rows:
+        r["near"] = r["closeness"] <= 0.10
     res = {"experiment": "EXP-2026-12-11-RECALC (H11)", "n": len(rows), "excluded_no_margin": excluded,
            "primary": table(rows, "R", 0.10),
            "secondary_stratified_perm_by_kpi_class": strat_perm(rows, "R"),
