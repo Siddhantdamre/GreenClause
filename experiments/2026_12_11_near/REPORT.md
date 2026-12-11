@@ -22,6 +22,14 @@ they affect. MANIFEST.sha256 (67669031…, stamped) was frozen before
   75–96%). Discordant pairs split 2/0, p = 0.5, a difference of +5.4
   points. Issuer claim only got 24 of 37 against the checker's 35
   (11/0, p = 0.001).
+- **What the pooled number is, plainly.** 26 of the 37 bonds (S26)
+  had already been run through both readers before any of today's
+  preregistrations (paper §6.10; 9 Dec). Both discordant pairs (Shui On
+  HO15, ANA NF05) are from that set. Only 11 instruments are new today
+  (F2 7, enriched 3, near 1), and both readers got all 11 right. Today's
+  new data therefore add no evidence either way on checker vs
+  headline. The pooled p = 0.5 is the old in-sample result plus 11
+  ties.
 
 ## Step A (closeness), 10 pool bonds
 | Bond | Pre-test value | r | Result |
@@ -58,7 +66,10 @@ they affect. MANIFEST.sha256 (67669031…, stamped) was frozen before
    3 more had a definition or reporting change. The one judgeable bond
    met two targets by under 1.5%.
 3. **Transparency gap, updated.** All three outcome-blind frames
-   together: 51 of 62 due bonds were not judgeable (82%, CI 71–90%).
+   together, counting each bond once: 45 of 56 due bonds were not
+   judgeable after this re-search (80%, CI 68–89%). The 6 near bonds
+   are F2/SPO-frame bonds searched again, not new bonds. An earlier
+   version said 51 of 62 (82%), which counted them twice.
 
 ## Threats to validity
 - n is tiny. H8 and H9 have no power, and this was stated in advance.

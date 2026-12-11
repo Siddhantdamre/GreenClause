@@ -60,7 +60,9 @@ the target printed next to it)?
 All discordant pairs favour the checker, and no instrument anywhere has
 the headline right and the checker wrong. But the preregistered primary
 test is **not significant** (p = 0.50). H1 is not falsified, and it is
-not confirmed either.
+not confirmed either. Both discordant pairs (HO15, NF05) are in S26, which both readers
+had been run on before this preregistration. The 7 new F2 instruments
+are 7 ties.
 
 Other baselines on the pool: issuer statement alone (B1) is right on
 21/33 and loses to the checker 10 to 0 (p = 0.002, the one significant

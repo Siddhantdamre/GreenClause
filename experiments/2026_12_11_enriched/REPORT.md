@@ -31,6 +31,11 @@ outcomes are seen?
 | Pool S26 + F2 + enriched | checker 34/36 (82–99%), headline 32/36 (75–96%), +5.6 pts, discordant 2/0, p = 0.5 |
 | Issuer statement alone vs checker, pool | 11 to 0, p = 0.001 |
 
+Note on the pool: 26 of its 36 bonds (S26) were run through both
+readers before today's preregistrations, and both discordant pairs come
+from that set. The 10 new instruments (F2 7, enriched 3) are 10 ties,
+so they add no evidence either way.
+
 The checker has still never been beaten on any real bond (36) or
 perturbed variant (48,000).
 
