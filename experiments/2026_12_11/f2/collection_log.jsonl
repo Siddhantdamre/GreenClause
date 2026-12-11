@@ -1,0 +1,13 @@
+{"event":"collection start","utc":"2026-12-11T11:27:00"}
+{"id": "F201", "utc_done": "2026-12-11T10:38:07", "status": "ELIGIBLE", "fetches": 5}
+{"id":"Kerry Group XS2414830963","status":"NOT_DETERMINED","note":"Framework SPTs found (ISS SPO: S1+2 -49% by 2025 and -55% by 2030; food waste -30%/-50%), but which SPT/observation date binds the EUR750m 2031 notes was not located in 6 fetches; outcome not consulted for scoring.","utc":"2026-12-11T11:40:00"}
+{"id":"Pusterla 1880 IT0005436677","status":"NOT_DETERMINED","note":"No bond terms or reports found in the first search; small private issuer.","utc":"2026-12-11T11:43:00"}
+{"id": "F202", "utc_done": "2026-12-11T10:39:29", "status": "ELIGIBLE", "fetches": 2}
+{"id":"Aeroporti di Roma XS2337326727","status":"NOT_DETERMINED","note":"2021 SLB terms (SPT/observation date) not found in 4 fetches; documents found describe the 2026 SLB and 2030 targets.","utc":"2026-12-11T11:55:00"}
+{"id":"Verallia FR0014003G27","status":"NOT_DETERMINED","note":"Terms found (SPO: SPT1 CO2 S1+2 2,625 kt in 2025 vs 3,090 kt 2019; SPT2 external cullet 59% by 2025); 2025 values found in the 2031-notes verification report (2,375 kt; 57.7%), but no issuer/verifier statement on the step-up and the trigger rule (one vs both SPTs) was not found within 5 calls. Not scored. Note: figures imply SPT2 missed.","utc":"2026-12-11T12:02:00"}
+{"id": "F203", "utc_done": "2026-12-11T10:41:23", "status": "ELIGIBLE", "fetches": 2}
+{"id": "F204", "utc_done": "2026-12-11T10:42:09", "status": "ELIGIBLE", "fetches": 3}
+{"id":"HIME (Saur) XS2385390724","status":"NOT_DETERMINED","note":"Framework SPTs found (DNV: water withdrawals 177.62 m3/subscriber 2023, carbon intensity 76.0 t/MEUR 2023, women execs 28% 2023; 2025 SPTs), but no reported SPT values or outcome statement in 5 calls; 2025 notes partly repaid via 2024 tender.","utc":"2026-12-11T12:15:00"}
+{"id":"Black Sea Trade and Development Bank XS2337066042","status":"NOT_DETERMINED","note":"No SLB terms or outcome found in the first search (private placement).","utc":"2026-12-11T12:17:00"}
+{"id":"Faurecia/Forvia XS2405483301","status":"NOT_DETERMINED","note":"SPT found (CO2 neutral Scopes 1 and 2 by 2025 vs 2019, per pricing release); no observation date, step-up terms or outcome statement found in 4 calls; 2027 notes partly redeemed in 2025.","utc":"2026-12-11T12:22:00"}
+{"id":"OVS XS2393520734","status":"NOT_DETERMINED","note":"Terms found (2022 progress report: S1+2 -21% by 2024 vs 2019, S3 -21% by 2024, Higg 100%/80% by 2024; step-up up to 0.25%), but no FY2024 outcome statement within 5 calls.","utc":"2026-12-11T12:30:00"}

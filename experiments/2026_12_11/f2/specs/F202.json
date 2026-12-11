@@ -1,0 +1,111 @@
+{
+ "id": "F202",
+ "issuer": "H&M (H & M Hennes & Mauritz)",
+ "instrument": "EUR500m 0.250% Sustainability-Linked Notes due 2029 (issued Feb 2021)",
+ "identifier": "XS2303070911 (frame row; ISIN not printed in progress report)",
+ "frame": "Euronext ESG Bonds list (SLB)",
+ "observation_date": "2025 (KPI1/KPI2 FY ending Nov/Aug 2025; KPI3 calendar 2024 per report)",
+ "spts": [
+  {
+   "id": "KPI1",
+   "kpi": "Share of recycled materials in total materials",
+   "type": "threshold",
+   "comparator": ">=",
+   "threshold": 30,
+   "unit": "%",
+   "observed": 32
+  },
+  {
+   "id": "KPI2",
+   "kpi": "Scope 1 and 2 CO2e reduction vs 2017",
+   "type": "reduction",
+   "required_reduction_pct": 20,
+   "observed": 44372,
+   "binding_baseline": "revised",
+   "baseline_versions": {
+    "original": {
+     "value": 63690
+    },
+    "revised": {
+     "value": 68493
+    }
+   }
+  },
+  {
+   "id": "KPI3",
+   "kpi": "Scope 3 upstream (fabric/garment production) CO2e reduction vs 2017",
+   "type": "reduction",
+   "required_reduction_pct": 10,
+   "observed": 4594,
+   "binding_baseline": "revised",
+   "baseline_versions": {
+    "original": {
+     "value": 13479
+    },
+    "revised": {
+     "value": 5420
+    }
+   }
+  }
+ ],
+ "consequence": {
+  "type": "coupon_step_up",
+  "description": "StepUp Event if an SPT is not achieved (amount not stated in the progress report)",
+  "trigger": {
+   "rule": "any",
+   "k": 1
+  }
+ },
+ "evidence": {
+  "kpi_definition (F1)": {
+   "quote": "KPI1 recycled materials share; KPI2 Scope 1&2 CO2e; KPI3 Scope 3 upstream CO2e (via WebFetch)",
+   "url": "https://hmgroup.com/wp-content/uploads/2026/04/Sustainability-Linked-Bond-Progress-Report-2025.pdf"
+  },
+  "observation_window (F2)": {
+   "quote": "KPI1 30 Nov 24 - 28 Nov 25; KPI2 1 Sep 24 - 31 Aug 25; KPI3 1 Jan - 31 Dec 24 (via WebFetch)",
+   "url": "https://hmgroup.com/wp-content/uploads/2026/04/Sustainability-Linked-Bond-Progress-Report-2025.pdf"
+  },
+  "binding_threshold (F3)": {
+   "quote": "SPTs: KPI1 30%, KPI2 -20%, KPI3 -10% (via WebFetch)",
+   "url": "https://hmgroup.com/wp-content/uploads/2026/04/Sustainability-Linked-Bond-Progress-Report-2025.pdf"
+  },
+  "baseline_and_restatement (F4)": {
+   "quote": "KPI2 baseline 63,690 revised to 68,493; KPI3 13,479 revised to 5,420 (methodology changes) (via WebFetch)",
+   "url": "https://hmgroup.com/wp-content/uploads/2026/04/Sustainability-Linked-Bond-Progress-Report-2025.pdf"
+  },
+  "consequence (F5)": {
+   "quote": "StepUp Event (amount and per-SPT rule not stated in source read); trigger rule 'any' assumed, not confirmed"
+  },
+  "observed_value": {
+   "quote": "KPI1 32%; KPI2 44,372 t; KPI3 4,594 kt (via WebFetch)",
+   "url": "https://hmgroup.com/wp-content/uploads/2026/04/Sustainability-Linked-Bond-Progress-Report-2025.pdf"
+  }
+ },
+ "headline": {
+  "readings": [
+   {
+    "label": "recycled %",
+    "observed": 32,
+    "comparator": ">=",
+    "target": 30
+   },
+   {
+    "label": "S1+2 reduction % (revised)",
+    "observed": 35.2,
+    "comparator": ">=",
+    "target": 20
+   },
+   {
+    "label": "S3 reduction % (revised)",
+    "observed": 15.2,
+    "comparator": ">=",
+    "target": 10
+   }
+  ],
+  "categorical": "achieved"
+ },
+ "gold": {
+  "verdict": "PENDING_F2_GOLD"
+ },
+ "outcome_text_seen_before_extraction": true
+}
