@@ -1,4 +1,6 @@
-# GreenClause
+# GreenClause v0: data-centre EPC prototype (July 2026)
+
+> Archived. This is the first GreenClause build (ET AI Hackathon 2026), which became the Zeroth Review topic. The same question, "do reported figures match the binding text's own definitions?", moved to sustainability-linked bonds, where both the covenant and the outcome are public. The current system is in the repository root. Run the commands below from inside this folder.
 
 ET AI Hackathon 2026 — Problem 4 (AI Intelligence Platform for Data Centre EPC
 Project Delivery).
