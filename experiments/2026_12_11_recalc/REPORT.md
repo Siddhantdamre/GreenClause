@@ -95,6 +95,19 @@ reclassified from Scope 1 to Scope 3 (broad code only).
   from the others in this design.
 - n = 29, one coder, one day. This needs replication on a fresh frame.
 
+## Follow-up (exploratory, after the result): see counterfactual/README.md
+- In 5 of 6 near YES bonds, the SPT that made the bond near is not the
+  SPT that changed. At SPT level, 1 of 9 changed SPTs is near the line,
+  against 10 of 33 unchanged SPTs.
+- Where both baselines are known, 0 of 4 changes flipped a verdict: 2
+  favoured the issuer and 2 did not.
+- The number of SPTs confounds closeness and R. Stratified by SPT
+  count, p = 0.011 (strict 0.050). Single-SPT bonds alone show no
+  effect (1/5 vs 1/15).
+- Net: the association survives but is smaller. The "yardstick moved at
+  the line" mechanism is not supported. The issuer-level reading (bonds
+  with several finely calibrated SPTs also get adjusted) fits better.
+
 ## Next (preregister before any lookup)
 1. **Counterfactual margins.** For each YES bond, recompute the margin
    under the original baseline or definition. Did the change move the

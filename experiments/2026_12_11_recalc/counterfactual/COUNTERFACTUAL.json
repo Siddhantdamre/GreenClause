@@ -1,0 +1,144 @@
+[
+ {
+  "id": "HO11",
+  "issuer": "L'Oreal",
+  "near": true,
+  "affected_spts": [
+   "KPI1b"
+  ],
+  "closest_spt": "KPI2",
+  "closest_margin": 0.0028,
+  "closeness_driven_by_affected_spt": false,
+  "baseline_versions": []
+ },
+ {
+  "id": "F203",
+  "issuer": "Fomento Economico Mexicano (FEMSA)",
+  "near": true,
+  "affected_spts": [
+   "SPT1.1"
+  ],
+  "closest_spt": "SPT2.1",
+  "closest_margin": 0.0031,
+  "closeness_driven_by_affected_spt": false,
+  "baseline_versions": []
+ },
+ {
+  "id": "HO01",
+  "issuer": "Legrand",
+  "near": true,
+  "affected_spts": [
+   "KPI3a",
+   "KPI3b"
+  ],
+  "closest_spt": "KPI4",
+  "closest_margin": 0.0167,
+  "closeness_driven_by_affected_spt": false,
+  "baseline_versions": []
+ },
+ {
+  "id": "HO16",
+  "issuer": "Graanul Invest",
+  "near": true,
+  "affected_spts": [
+   "SPT"
+  ],
+  "closest_spt": "SPT",
+  "closest_margin": 0.0191,
+  "closeness_driven_by_affected_spt": true,
+  "baseline_versions": []
+ },
+ {
+  "id": "F202",
+  "issuer": "H&M (H & M Hennes & Mauritz)",
+  "near": true,
+  "affected_spts": [
+   "KPI2",
+   "KPI3"
+  ],
+  "closest_spt": "KPI1",
+  "closest_margin": 0.0667,
+  "closeness_driven_by_affected_spt": false,
+  "baseline_versions": [
+   {
+    "spt": "KPI2",
+    "version": "original",
+    "binding": false,
+    "reduction_pct": 30.33,
+    "required": 20,
+    "met": true,
+    "rel_margin": 0.5166
+   },
+   {
+    "spt": "KPI2",
+    "version": "revised",
+    "binding": true,
+    "reduction_pct": 35.22,
+    "required": 20,
+    "met": true,
+    "rel_margin": 0.7608
+   },
+   {
+    "spt": "KPI3",
+    "version": "original",
+    "binding": false,
+    "reduction_pct": 65.92,
+    "required": 10,
+    "met": true,
+    "rel_margin": 5.5917
+   },
+   {
+    "spt": "KPI3",
+    "version": "revised",
+    "binding": true,
+    "reduction_pct": 15.24,
+    "required": 10,
+    "met": true,
+    "rel_margin": 0.524
+   }
+  ]
+ },
+ {
+  "id": "F207",
+  "issuer": "Eramet",
+  "near": true,
+  "affected_spts": [
+   "SPT1"
+  ],
+  "closest_spt": "SPT2",
+  "closest_margin": 0.0746,
+  "closeness_driven_by_affected_spt": false,
+  "baseline_versions": [
+   {
+    "spt": "SPT1",
+    "version": "original",
+    "binding": false,
+    "reduction_pct": 26.45,
+    "required": 35,
+    "met": false,
+    "rel_margin": -0.2444
+   },
+   {
+    "spt": "SPT1",
+    "version": "recalculated",
+    "binding": true,
+    "reduction_pct": 23.93,
+    "required": 35,
+    "met": false,
+    "rel_margin": -0.3162
+   }
+  ]
+ },
+ {
+  "id": "E17",
+  "issuer": "Worley Limited",
+  "near": false,
+  "affected_spts": [
+   "SPT"
+  ],
+  "closest_spt": "SPT",
+  "closest_margin": 0.4576,
+  "closeness_driven_by_affected_spt": true,
+  "baseline_versions": []
+ }
+]
