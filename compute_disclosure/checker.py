@@ -45,7 +45,7 @@ def summarise(est, keys=None):
             "flip": max(vals) > THRESHOLD >= min(vals), "n": len(vals)}
 
 
-GUIDANCE_KEYS = ("D1_reported", "D2_6ND_active", "D4_hardware")  # draft Commission guidance: active params
+GUIDANCE_KEYS = ("D1_reported", "D2_6ND_active", "D4_hardware")  # consultation-draft reading (active params); superseded, see PREREG_STUDY2.md
 
 
 def hardware_band(m):
