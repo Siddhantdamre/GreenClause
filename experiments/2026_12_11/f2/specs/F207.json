@@ -1,0 +1,90 @@
+{
+ "id": "F207",
+ "issuer": "Eramet",
+ "instrument": "EUR500m 7.000% Sustainability-Linked Bonds due 22 May 2028",
+ "identifier": "FR001400HZE3",
+ "frame": "Euronext ESG Bonds list (SLB)",
+ "observation_date": "2025-12-31",
+ "spts": [
+  {
+   "id": "SPT1",
+   "kpi": "Carbon intensity, Scopes 1&2 (tCO2e per t production ready to be sold), -35% vs 2019 KPI Baseline",
+   "type": "reduction",
+   "required_reduction_pct": 35,
+   "observed": 0.267,
+   "binding_baseline": "recalculated",
+   "baseline_versions": {
+    "original": {
+     "value": 0.363
+    },
+    "recalculated": {
+     "value": 0.351
+    }
+   }
+  },
+  {
+   "id": "SPT2",
+   "kpi": "Share of suppliers and customers by emissions having decarbonisation targets",
+   "type": "threshold",
+   "comparator": ">=",
+   "threshold": 67,
+   "unit": "%",
+   "observed": 72
+  }
+ ],
+ "consequence": {
+  "type": "coupon_step_up",
+  "description": "+0.250% p.a. from 22 May 2026 (missed SPT)",
+  "trigger": {
+   "rule": "any",
+   "k": 1
+  }
+ },
+ "evidence": {
+  "kpi_definition (F1)": {
+   "quote": "SPT 1 Carbon Intensity Scopes 1 & 2; SPT 2 Share of Suppliers and Customers by Emissions having Decarbonisation Targets (via WebFetch)",
+   "url": "https://www.eramet.com/wp-content/uploads/2026/04/2026-04-22-Eramet-PR-Notice-to-bondholders.pdf"
+  },
+  "observation_window (F2)": {
+   "quote": "Target Observation Date 31 December 2025 (via WebFetch)",
+   "url": "https://www.eramet.com/wp-content/uploads/2026/04/2026-04-22-Eramet-PR-Notice-to-bondholders.pdf"
+  },
+  "binding_threshold (F3)": {
+   "quote": "35% reduction from the KPI Baseline; 67% (via WebFetch)",
+   "url": "https://www.eramet.com/wp-content/uploads/2026/04/2026-04-22-Eramet-PR-Notice-to-bondholders.pdf"
+  },
+  "baseline_and_restatement (F4)": {
+   "quote": "KPI Baseline recalculated after divestment of Eramet Titanium & Iron (notice 7 June 2024): 0.363 -> 0.351 tCO2e/t (strikethrough reading inferred); 2026 notice states recalculated baseline 0.351",
+   "url": "https://www.eramet.com/wp-content/uploads/2024/06/2024-06-07-Eramet-Recalculation-notice-SLB-2028-Eramet.pdf"
+  },
+  "consequence (F5)": {
+   "quote": "Original Rate increases by 0.250% per annum ... 7.250% from and including 22 May 2026 (via WebFetch)",
+   "url": "https://www.eramet.com/wp-content/uploads/2026/04/2026-04-22-Eramet-PR-Notice-to-bondholders.pdf"
+  },
+  "observed_value": {
+   "quote": "Carbon intensity 0.267 vs expected 0.227; share 72% vs 67% (via WebFetch)",
+   "url": "https://www.eramet.com/wp-content/uploads/2026/04/2026-04-22-Eramet-PR-Notice-to-bondholders.pdf"
+  }
+ },
+ "headline": {
+  "readings": [
+   {
+    "label": "CO2 intensity vs 35% target (recalc baseline)",
+    "observed": 0.267,
+    "comparator": "<=",
+    "target": 0.228
+   },
+   {
+    "label": "supplier/customer share %",
+    "observed": 72,
+    "comparator": ">=",
+    "target": 67
+   }
+  ],
+  "categorical": "not_achieved"
+ },
+ "gold": {
+  "verdict": "PENDING_F2_GOLD"
+ },
+ "outcome_text_seen_before_extraction": true
+}

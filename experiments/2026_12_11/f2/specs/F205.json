@@ -1,0 +1,80 @@
+{
+ "id": "F205",
+ "issuer": "Pernod Ricard",
+ "instrument": "EUR600m 3.250% Sustainability-Linked Notes due 2 Nov 2028",
+ "identifier": "FR001400DOV0",
+ "frame": "Euronext ESG Bonds list (SLB)",
+ "observation_date": "2025-06-30 (FY2025)",
+ "spts": [
+  {
+   "id": "GHG",
+   "kpi": "GHG Emissions KPI reduction vs FY2018 baseline",
+   "type": "reduction",
+   "required_reduction_pct": 26,
+   "baseline": 297971,
+   "observed": 173731
+  },
+  {
+   "id": "WATER",
+   "kpi": "Water Consumption KPI (m3/kL) reduction vs FY2018",
+   "type": "reduction",
+   "required_reduction_pct": 12.5,
+   "baseline": 19.0,
+   "observed": 16.2
+  }
+ ],
+ "consequence": {
+  "type": "coupon_step_up",
+  "description": "+0.25% p.a. on interest payment dates 2 Nov 2026, 2027 and maturity if a Sustainability Trigger Event occurs",
+  "trigger": {
+   "rule": "any",
+   "k": 1
+  }
+ },
+ "evidence": {
+  "kpi_definition (F1)": {
+   "quote": "GHG Emissions KPI and Water Consumption KPI (Final Terms, via WebFetch)",
+   "url": "https://www.pernod-ricard.com:443/sites/default/files/inline-files/FR001400DOV0.pdf"
+  },
+  "observation_window (F2)": {
+   "quote": "Target Observation Date: 30 June 2025 or such other date falling within the 2025 calendar year (via WebFetch)",
+   "url": "https://www.pernod-ricard.com:443/sites/default/files/inline-files/FR001400DOV0.pdf"
+  },
+  "binding_threshold (F3)": {
+   "quote": "Reduction by 26% (GHG) and 12.5% (Water) by the Target Observation Date compared to the Baseline Date (via WebFetch)",
+   "url": "https://www.pernod-ricard.com:443/sites/default/files/inline-files/FR001400DOV0.pdf"
+  },
+  "baseline_and_restatement (F4)": {
+   "quote": "Baseline 30 June 2018; a Notice of Recalculation exists on the issuer site (not read); certificate shows FY2018 baseline 297,971 tCO2e and 19.0 m3/kL"
+  },
+  "consequence (F5)": {
+   "quote": "if a Sustainability Trigger Event occurs, 0.25 per cent. per annum (via WebFetch)",
+   "url": "https://www.pernod-ricard.com:443/sites/default/files/inline-files/FR001400DOV0.pdf"
+  },
+  "observed_value": {
+   "quote": "FY2025 173,731 tCO2e (-42%); 16.2 m3/kL (-15%) (via WebFetch)",
+   "url": "https://www.pernod-ricard.com/sites/default/files/2025-09/%284%29%203.750%25%20Fixed%20Notes%20due%2002112032%20%E2%80%93%20Assurance%20Report%20FY25%20issued%20by%20the%20External%20Verifier.pdf"
+  }
+ },
+ "headline": {
+  "readings": [
+   {
+    "label": "GHG reduction %",
+    "observed": 41.7,
+    "comparator": ">=",
+    "target": 26
+   },
+   {
+    "label": "water reduction %",
+    "observed": 14.7,
+    "comparator": ">=",
+    "target": 12.5
+   }
+  ],
+  "categorical": "achieved"
+ },
+ "gold": {
+  "verdict": "PENDING_F2_GOLD"
+ },
+ "outcome_text_seen_before_extraction": true
+}

@@ -1,0 +1,18 @@
+{
+ "experiment": "EXP-2026-12-11-NEAR",
+ "n": 1,
+ "gold": [
+  {
+   "id": "N02",
+   "verdict": "COMPLIANT",
+   "tier": 2,
+   "quote": "Integrated Report 2023: Group 'achieved its targets for all three' sustainability-linked KPIs; values 29% / 177.19 / 74.9 vs 28 / 177.62 / 76.0",
+   "url": "https://www.saur.com/app/uploads/2025/06/Saur-RI2023_EN-014-Web.pdf",
+   "read_via": "WebFetch summary",
+   "flags": [
+    "issuer statement, no trustee/verifier notice found",
+    "KPI definitions drifted between 2022 and 2023 reports"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "F206",
+ "issuer": "Wallenius Wilhelmsen ASA",
+ "instrument": "NOK1,250m sustainability-linked senior unsecured bond 2022/2027",
+ "identifier": "NO0012495912",
+ "frame": "Euronext ESG Bonds list (SLB)",
+ "observation_date": "2025-12-31",
+ "spts": [
+  {
+   "id": "SPT",
+   "kpi": "Fleet weighted average CO2 intensity (gCO2/GT.nm), interim SPT -10.1% vs 2019",
+   "type": "threshold",
+   "comparator": "<=",
+   "threshold": 5.2,
+   "unit": "gCO2/GT.nm",
+   "observed": 4.92
+  }
+ ],
+ "consequence": {
+  "type": "unspecified_adjustment",
+  "description": "Bond financial consequence if SPT missed at 31.12.2025 (amount not stated in the progress report)",
+  "trigger": {
+   "rule": "any",
+   "k": 1
+  }
+ },
+ "evidence": {
+  "kpi_definition (F1)": {
+   "quote": "The chosen KPI for the framework is the fleet weighted average CO2 intensity (via WebFetch)",
+   "url": "https://walleniuswilhelmsen.com/stock-exchange-notice/wallenius-wilhelmsen-updates-its-progress-on-2022-emissions-target"
+  },
+  "observation_window (F2)": {
+   "quote": "NO0012495912: Target observation date 31.12.2025 (via WebFetch)",
+   "url": "https://www.walleniuswilhelmsen.com/storage/images/Investor-relations/Sustainability-linked-financing-framework-2022-Progress-Report-2025.pdf"
+  },
+  "binding_threshold (F3)": {
+   "quote": "Applicable Interim SPT: -10.1% vs 2019 / KPI level 5.20 (via WebFetch)",
+   "url": "https://www.walleniuswilhelmsen.com/storage/images/Investor-relations/Sustainability-linked-financing-framework-2022-Progress-Report-2025.pdf"
+  },
+  "baseline_and_restatement (F4)": {
+   "quote": "SPT expressed as KPI level 5.20; 2019 baseline"
+  },
+  "consequence (F5)": {
+   "quote": "bond consequence not stated in the source read; 2022 loan SPT miss 'does not impact the pricing of the issued sustainability-linked bond' (via WebFetch)",
+   "url": "https://walleniuswilhelmsen.com/stock-exchange-notice/wallenius-wilhelmsen-updates-its-progress-on-2022-emissions-target"
+  },
+  "observed_value": {
+   "quote": "2025 result 4.92 gCO2/GT.nm vs 2025 target 5.20 (via WebFetch)",
+   "url": "https://www.walleniuswilhelmsen.com/storage/images/Investor-relations/Sustainability-linked-financing-framework-2022-Progress-Report-2025.pdf"
+  }
+ },
+ "headline": {
+  "readings": [
+   {
+    "label": "CO2 intensity 2025",
+    "observed": 4.92,
+    "comparator": "<=",
+    "target": 5.2
+   }
+  ],
+  "categorical": "achieved"
+ },
+ "gold": {
+  "verdict": "PENDING_F2_GOLD"
+ },
+ "outcome_text_seen_before_extraction": true
+}

@@ -1,0 +1,59 @@
+{
+ "id": "E24",
+ "issuer": "Orbia Advance Corporation",
+ "instrument": "USD500m 2.875% Sustainability-Linked Notes due 2031 (issued 2021-05-11)",
+ "identifier": "not retrieved",
+ "frame": "ISS SPO search frame (enriched)",
+ "observation_date": "2025-12-31",
+ "spts": [
+  {
+   "id": "SPT2025",
+   "kpi": "Absolute SOx emissions, -60% vs 2018 baseline 1,355 t (<= 544 t)",
+   "type": "threshold",
+   "comparator": "<=",
+   "threshold": 544,
+   "unit": "t SOx",
+   "observed": 174
+  }
+ ],
+ "consequence": {
+  "type": "coupon_step_up",
+  "description": "coupon step-up if SPT not met (amount in offering memorandum, not retrieved)",
+  "trigger": {
+   "rule": "any",
+   "k": 1
+  }
+ },
+ "evidence": {
+  "binding_threshold (F3)": {
+   "quote": "60% reduction by 31/12/2025 (544 tons) vs 2018 baseline 1,355 tons (ISS SPO, via WebFetch)",
+   "url": "https://spowidget.iss-corporate.com/icsspoapp/file/documents/spo/spo-20210504-orbia.pdf"
+  },
+  "observed_value": {
+   "quote": "'174' next to 'Tons in 2025'; '87% reduction of our sulfur oxide (SOx) emissions vs. 2018 baseline' (layout jumbled, via WebFetch)",
+   "url": "https://www.orbia.com/49f907/siteassets/6.-sustainability/2025-impact-report/orbia_impact_report_2025.pdf"
+  }
+ },
+ "headline": {
+  "readings": [
+   {
+    "label": "SOx reduction vs 2018 %",
+    "observed": 87,
+    "comparator": ">=",
+    "target": 60
+   }
+  ],
+  "categorical": "achieved"
+ },
+ "features": [
+  "F-NB",
+  "F-BL"
+ ],
+ "flags": [
+  "2023 interim SPT (44%) value not retrieved; observed 174 t read from jumbled layout"
+ ],
+ "gold": {
+  "verdict": "PENDING"
+ },
+ "outcome_text_seen_before_extraction": true
+}

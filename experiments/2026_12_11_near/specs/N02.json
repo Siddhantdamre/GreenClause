@@ -1,0 +1,90 @@
+{
+ "id": "N02",
+ "issuer": "HIME (Saur Group)",
+ "instrument": "EUR sustainability-linked notes 2021 (inaugural SLB, EUR 950m programme)",
+ "identifier": "XS2385390724",
+ "frame": "near-threshold pool (EXP-2026-12-11-NEAR)",
+ "observation_date": "2023-12-31",
+ "spts": [
+  {
+   "id": "SPT1.1",
+   "kpi": "Water withdrawn per subscriber, m3/yr (2020 base 180.31)",
+   "type": "threshold",
+   "comparator": "<=",
+   "threshold": 177.62,
+   "unit": "m3/subscriber",
+   "observed": 177.19
+  },
+  {
+   "id": "SPT2",
+   "kpi": "Scope 1+2 carbon intensity, tCO2e per EUR m revenue",
+   "type": "threshold",
+   "comparator": "<=",
+   "threshold": 76.0,
+   "unit": "tCO2e/MEUR",
+   "observed": 74.9
+  },
+  {
+   "id": "SPT3",
+   "kpi": "Share of women in executive positions",
+   "type": "threshold",
+   "comparator": ">=",
+   "threshold": 28,
+   "unit": "%",
+   "observed": 29
+  }
+ ],
+ "consequence": {
+  "type": "coupon_step_up",
+  "description": "step-up coupon if an SPT is missed at the observation date; amount per transaction documents (not retrieved)",
+  "trigger": {
+   "rule": "any",
+   "k": 1
+  }
+ },
+ "evidence": {
+  "binding_thresholds": {
+   "quote": "177.62 m3/yr./subscriber by 2023; 76.0 tCO2eq./MEUR by 2023; at least 28% by 2023 (DNV eligibility assessment May 2024, via WebFetch)",
+   "url": "https://www.saur.com/app/uploads/2025/06/2024-May-update-Saur_Sustainability-Linked-Bond-and-Loan-Eligibility-Assessment.pdf"
+  },
+  "observed_values": {
+   "quote": "2023: women 29%; water withdrawn 177.19 m3/subscriber; carbon intensity 74.9 tCO2e/EURm (3-year rolling average 2021-2023); issuer says it achieved its targets for all three SL KPIs (Integrated Report 2023, via WebFetch)",
+   "url": "https://www.saur.com/app/uploads/2025/06/Saur-RI2023_EN-014-Web.pdf"
+  }
+ },
+ "headline": {
+  "readings": [
+   {
+    "label": "water m3/subscriber",
+    "observed": 177.2,
+    "comparator": "<=",
+    "target": 177.62
+   },
+   {
+    "label": "carbon tCO2e/EURm (rounded)",
+    "observed": 75,
+    "comparator": "<=",
+    "target": 76.0
+   },
+   {
+    "label": "women exec %",
+    "observed": 29,
+    "comparator": ">=",
+    "target": 28
+   }
+  ],
+  "categorical": "achieved"
+ },
+ "features": [
+  "F-NEAR",
+  "F-DEF"
+ ],
+ "flags": [
+  "Definition drift: step-A 2022 values (water 161.6, carbon 114.3) differ from the 2023 report's restated 2022 water 177.8 and a 3-year rolling carbon average; the bond's own KPI definitions were not read, so the 2023 values are taken as the issuer reports them",
+  "Two SPTs met by small margins: water 0.43 m3 (0.24%), carbon 1.1 t/MEUR (1.4%)"
+ ],
+ "gold": {
+  "verdict": "PENDING"
+ },
+ "outcome_text_seen_before_extraction": true
+}

@@ -1,0 +1,33 @@
+{
+ "frame": "enriched SPO frame",
+ "n": 3,
+ "gold": [
+  {
+   "id": "E17",
+   "verdict": "COMPLIANT",
+   "tier": 2,
+   "quote": "FY2025 S1+2 31,009 tCO2e (market-based) vs contract threshold 57,166; no issuer statement on the bond found in 6 calls",
+   "url": "https://www.worley.com/-/media/files/worley/investors/results-and-presentations/2025/wor-annual-report-2025.pdf",
+   "read_via": "WebFetch summary",
+   "flags": [
+    "Scope 2 basis of SPT unconfirmed"
+   ]
+  },
+  {
+   "id": "E24",
+   "verdict": "COMPLIANT",
+   "tier": 1,
+   "quote": "CEO message: Orbia 'exceeded our 60% sulfur oxide (SOx) reduction commitment', 'fully satisfying the requirements of our sustainability-linked bond' (via WebFetch)",
+   "url": "https://www.orbia.com/49f907/siteassets/6.-sustainability/2025-impact-report/orbia_impact_report_2025.pdf",
+   "read_via": "WebFetch summary"
+  },
+  {
+   "id": "E05",
+   "verdict": "COMPLIANT",
+   "tier": 1,
+   "quote": "Constellium 'has achieved' SPT 1 (0.57 lower than target 0.615); 'no interest rate stepup or penalty is applicable for the period commencing April 15, 2026' (via WebFetch)",
+   "url": "https://res.cloudinary.com/constellium/image/upload/v1774018121/PDF%20documents/Sustainable%20Financing/2026/Constellium_SE_Sustainability-Linked_Senior_Notes_February_2021_-_Satisfaction_Notice_2_fxwtrh.pdf",
+   "read_via": "WebFetch summary"
+  }
+ ]
+}

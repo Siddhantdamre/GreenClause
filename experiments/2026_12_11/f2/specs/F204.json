@@ -1,0 +1,92 @@
+{
+ "id": "F204",
+ "issuer": "Teva Pharmaceutical Finance II BV (Teva)",
+ "instrument": "EUR1.5bn sustainability-linked notes (Nov 2021)",
+ "identifier": "XS2406607171",
+ "frame": "Euronext ESG Bonds list (SLB)",
+ "observation_date": "2025",
+ "spts": [
+  {
+   "id": "SPT1",
+   "kpi": "Scope 1 and 2 GHG reduction vs 2019",
+   "type": "reduction",
+   "required_reduction_pct": 25,
+   "observed_reduction_pct": 39
+  },
+  {
+   "id": "SPT2",
+   "kpi": "Increase in regulatory submissions (WHO EML, NCDs, LMICs) 2022-2025 vs 2017-2020",
+   "type": "threshold",
+   "comparator": ">=",
+   "threshold": 75,
+   "unit": "submissions (cumulative)",
+   "observed": 83
+  },
+  {
+   "id": "SPT3",
+   "kpi": "Product volume in LMICs (single unit doses), 2025",
+   "type": "threshold",
+   "comparator": ">=",
+   "threshold": 1.24,
+   "unit": "m doses",
+   "observed": 6.7
+  }
+ ],
+ "consequence": {
+  "type": "coupon_step_up",
+  "description": "Coupon step-up if SPTs are not met (amount and per-SPT rule not stated in the sources read)",
+  "trigger": {
+   "rule": "any",
+   "k": 1
+  }
+ },
+ "evidence": {
+  "kpi_definition (F1)": {
+   "quote": "Scope 1&2 -25% vs 2019 by 2025; +150% regulatory submissions 2022-2025 vs 2017-2020; +150% product volume 2025 vs 2020 (via WebFetch)",
+   "url": "https://www.teva.de/assets/media/01_Teva/01_Teva_Weltweit/Teva_in_Deutschland/ESG/teva-esg-progress-report-2025.pdf"
+  },
+  "observation_window (F2)": {
+   "quote": "2025 targets (via WebFetch)"
+  },
+  "binding_threshold (F3)": {
+   "quote": "target of 75 submissions; target 1.24m doses; 25% reduction (via WebFetch)"
+  },
+  "baseline_and_restatement (F4)": {
+   "quote": "reported reductions used; no restatement noted"
+  },
+  "consequence (F5)": {
+   "quote": "step-up terms not in sources read; trigger 'any' assumed, not confirmed"
+  },
+  "observed_value": {
+   "quote": "39% S1+2 reduction; 83 cumulative submissions; 6.7m doses (via WebFetch)",
+   "url": "https://www.teva.de/assets/media/01_Teva/01_Teva_Weltweit/Teva_in_Deutschland/ESG/teva-esg-progress-report-2025.pdf"
+  }
+ },
+ "headline": {
+  "readings": [
+   {
+    "label": "S1+2 reduction %",
+    "observed": 39,
+    "comparator": ">=",
+    "target": 25
+   },
+   {
+    "label": "submissions",
+    "observed": 83,
+    "comparator": ">=",
+    "target": 75
+   },
+   {
+    "label": "doses m",
+    "observed": 6.7,
+    "comparator": ">=",
+    "target": 1.24
+   }
+  ],
+  "categorical": "achieved"
+ },
+ "gold": {
+  "verdict": "PENDING_F2_GOLD"
+ },
+ "outcome_text_seen_before_extraction": true
+}

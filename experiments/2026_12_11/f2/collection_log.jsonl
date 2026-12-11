@@ -1,0 +1,76 @@
+{"event":"collection start","utc":"2026-12-11T11:27:00"}
+{"id": "F201", "utc_done": "2026-12-11T10:38:07", "status": "ELIGIBLE", "fetches": 5}
+{"id":"Kerry Group XS2414830963","status":"NOT_DETERMINED","note":"Framework SPTs found (ISS SPO: S1+2 -49% by 2025 and -55% by 2030; food waste -30%/-50%), but which SPT/observation date binds the EUR750m 2031 notes was not located in 6 fetches; outcome not consulted for scoring.","utc":"2026-12-11T11:40:00"}
+{"id":"Pusterla 1880 IT0005436677","status":"NOT_DETERMINED","note":"No bond terms or reports found in the first search; small private issuer.","utc":"2026-12-11T11:43:00"}
+{"id": "F202", "utc_done": "2026-12-11T10:39:29", "status": "ELIGIBLE", "fetches": 2}
+{"id":"Aeroporti di Roma XS2337326727","status":"NOT_DETERMINED","note":"2021 SLB terms (SPT/observation date) not found in 4 fetches; documents found describe the 2026 SLB and 2030 targets.","utc":"2026-12-11T11:55:00"}
+{"id":"Verallia FR0014003G27","status":"NOT_DETERMINED","note":"Terms found (SPO: SPT1 CO2 S1+2 2,625 kt in 2025 vs 3,090 kt 2019; SPT2 external cullet 59% by 2025); 2025 values found in the 2031-notes verification report (2,375 kt; 57.7%), but no issuer/verifier statement on the step-up and the trigger rule (one vs both SPTs) was not found within 5 calls. Not scored. Note: figures imply SPT2 missed.","utc":"2026-12-11T12:02:00"}
+{"id": "F203", "utc_done": "2026-12-11T10:41:23", "status": "ELIGIBLE", "fetches": 2}
+{"id": "F204", "utc_done": "2026-12-11T10:42:09", "status": "ELIGIBLE", "fetches": 3}
+{"id":"HIME (Saur) XS2385390724","status":"NOT_DETERMINED","note":"Framework SPTs found (DNV: water withdrawals 177.62 m3/subscriber 2023, carbon intensity 76.0 t/MEUR 2023, women execs 28% 2023; 2025 SPTs), but no reported SPT values or outcome statement in 5 calls; 2025 notes partly repaid via 2024 tender.","utc":"2026-12-11T12:15:00"}
+{"id":"Black Sea Trade and Development Bank XS2337066042","status":"NOT_DETERMINED","note":"No SLB terms or outcome found in the first search (private placement).","utc":"2026-12-11T12:17:00"}
+{"id":"Faurecia/Forvia XS2405483301","status":"NOT_DETERMINED","note":"SPT found (CO2 neutral Scopes 1 and 2 by 2025 vs 2019, per pricing release); no observation date, step-up terms or outcome statement found in 4 calls; 2027 notes partly redeemed in 2025.","utc":"2026-12-11T12:22:00"}
+{"id":"OVS XS2393520734","status":"NOT_DETERMINED","note":"Terms found (2022 progress report: S1+2 -21% by 2024 vs 2019, S3 -21% by 2024, Higg 100%/80% by 2024; step-up up to 0.25%), but no FY2024 outcome statement within 5 calls.","utc":"2026-12-11T12:30:00"}
+{"id":"Atos FR0014006G24","status":"NOT_DETERMINED","note":"Unsecured notes were restructured in the 2024 accelerated safeguard plan (search results only, not opened); no SPT outcome expected. Not scored.","utc":"2026-12-11T12:33:00"}
+{"id":"Norsk Hydro NO0012767252","status":"NOT_DETERMINED","note":"Bond SPT/observation date not confirmed from documents read (framework 2022 not opened within budget); 2025 S1+2 -18.7% vs 2018 reported but not linked to the bond. 5 calls.","utc":"2026-12-11T12:40:00"}
+{"id":"CPI Property Group XS2432162654","status":"FUTURE","judgement_date":"2027-12-31","note":"SPT ~22% GHG intensity reduction by YE2027 (2030 notes); outcome not searched.","utc":"2026-12-11T12:43:00"}
+{"id":"Coca-Cola Icecek XS2434515313","status":"FUTURE","judgement_date":"2027 (water efficiency +13% by 2027)","note":"outcome not searched","utc":"2026-12-11T12:45:00"}
+{"id": "F205", "utc_done": "2026-12-11T10:46:06", "status": "ELIGIBLE", "fetches": 4}
+{"id":"Vestas XS2449929517","status":"FUTURE","judgement_date":"Reference Year 2030 (Series 2, due 2034)","note":"Frozen pick is Series 2; sibling Series 1 (XS2449928543, reference year 2025, per-SPT step-ups 0.10/0.05/0.10) is skipped by the one-per-issuer rule. Outcome not searched.","utc":"2026-12-11T12:55:00"}
+{"id":"Carrefour FR0014009E07","status":"NOT_DETERMINED","note":"Bond final terms/SPT mapping and 2025 outcome statement not found in 3 calls (documents found: 2024 framework, later SLB releases).","utc":"2026-12-11T12:59:00"}
+{"id":"HLD Europe XS2470158259","status":"NOT_DETERMINED","note":"No SLB terms or outcome found in the first search.","utc":"2026-12-11T13:02:00"}
+{"id": "F206", "utc_done": "2026-12-11T10:47:40", "status": "ELIGIBLE", "fetches": 3, "note": "2022 framework KPI missed (5.89 vs 5.71) affected only the loans, not the bond: a contract-vs-headline divergence outside the bond's own observation date"}
+{"id":"Sanofi FR0014009KQ0","status":"FUTURE","judgement_date":"cumulative 2022-2026 window (>=1.5m patients), observation after 2026","note":"outcome not searched","utc":"2026-12-11T13:08:00"}
+{"id":"Teleperformance FR001400ASK0","status":"NOT_DETERMINED","note":"SPTs/observation date not found in 3 calls (pricing release and 2024 URD excerpt lack terms).","utc":"2026-12-11T13:12:00"}
+{"id":"Fabbrica Italiana Sintetici XS2436585355","status":"NOT_DETERMINED","note":"No SPT terms found in first search; 2026 refinancing after Bain acquisition suggests the 2027 notes were redeemed before testing.","utc":"2026-12-11T13:14:00"}
+{"id":"Saint-Gobain XS2517103334","status":"FUTURE","judgement_date":"2030 targets (S1+2 -33%, waste -80% vs 2017); step-up on 2032 coupon","utc":"2026-12-11T13:18:00"}
+{"id":"Gasunie XS2498042584","status":"FUTURE","judgement_date":"2030-12-31 (framework SPTs; terms read from the 2021 inaugural release, assumed same framework for the 2022 bond)","utc":"2026-12-11T13:18:00"}
+{"id":"Autostrade per l'Italia XS2579897633","status":"NOT_DETERMINED","note":"Bond-specific SPT/observation date not found in 2 calls (framework links only; GHG and EV-charging KPIs).","utc":"2026-12-11T13:22:00"}
+{"id":"Nokia XS2488809612","status":"FUTURE","judgement_date":"2030 (S1+2+3 -50% vs 2019; baseline recalculated 34.96 -> 41.77 MtCO2e)","note":"Progress report covers the EUR500m 4.375% redemption notes due 2031; ISIN not printed.","utc":"2026-12-11T13:22:00"}
+{"id":"SPIE FR001400F2K3","status":"NOT_DETERMINED","note":"SPTs/observation date not found in 2 calls (framework PDFs linked, not opened).","utc":"2026-12-11T13:25:00"}
+{"id":"Hera XS2613472963","status":"NOT_DETERMINED","note":"Terms not found in 2 calls (release page lacks SPTs).","utc":"2026-12-11T13:33:00"}
+{"id":"Nexans FR001400H0F5","status":"NOT_DETERMINED","note":"Pricing page empty; terms not read in 2 calls.","utc":"2026-12-11T13:33:00"}
+{"id":"Maire Tecnimont XS2668070662","status":"NOT_DETERMINED","note":"Terms found (2024 progress report: SPT1 S1+2 -35% by 2025 vs 2018; SPT2 Scope 3 PG&S intensity -9% by 2025 vs 2022; 0.25% per failed KPI from Oct 2026; reference year 2025). 2025 outcome statement not found in 5 calls (2025 SLB progress report likely published after the stored copies). Note: 2024 SPT2 at -7% vs -9%.","utc":"2026-12-11T13:33:00"}
+{"id": "F207", "utc_done": "2026-12-11T10:50:42", "status": "ELIGIBLE", "fetches": 3}
+{"id":"CAP Holding XS2726850881","status":"NOT_DETERMINED","note":"First search found an SLB page; not opened within the remaining budget allocation (to be retried if time permits).","utc":"2026-12-11T13:40:00"}
+{"id":"CAP Holding XS2726850881","status":"FUTURE","supersedes_previous_row":true,"judgement_date":"2027 (water leaks) / 2030-12-31 (GHG)","note":"Supersedes the earlier NOT_DETERMINED row, which was logged before the budget was used.","utc":"2026-12-11T13:44:00"}
+{"id":"GLX Holding NO0012838970","status":"NOT_DETERMINED","note":"KPIs and premium found (final terms: S1+2, connected lighting share, landfill waste; redemption premium 0.50% reduced by 1/3 per SPT met; additive structure), but SPT values and outcome not read within 5 calls; bonds called March 2026.","utc":"2026-12-11T13:48:00"}
+{"id":"Weir Group XS2630496672","status":"FUTURE","judgement_date":"2026-12-31 (S1+2 -19.1% vs 2019; +0.75% final coupon)","utc":"2026-12-11T13:53:00"}
+{"id":"SSAB XS2638895842","status":"NOT_DETERMINED","note":"Release lacks SPTs; not found in 2 calls.","utc":"2026-12-11T13:53:00"}
+{"id":"Abertis XS2582860909","status":"FUTURE","judgement_date":"2027 (S1+2 -40%, S3 intensity -16%, 833 EVCPs)","utc":"2026-12-11T13:53:00"}
+{"id":"Orange FR001400KKM2","status":"FUTURE","judgement_date":"2030 (S1+2+3 -45% vs 2020; 6m beneficiaries cumulative 2021-2030)","utc":"2026-12-11T13:58:00"}
+{"id":"Pandora XS2596599147","status":"NOT_DETERMINED","note":"Terms found (SPT1 S1+2 -90% by 2025 vs 2019, +25bp redemption; SPT2 S3 -14% by 2027, +50bp; SPT3 100% recycled silver/gold by 2025, +25bp; per-SPT step-ups). SPT3 reported met for 2025; SPT1 2025 value vs 2019 not found within 5 calls.","utc":"2026-12-11T14:04:00"}
+{"id":"Ferrovial XS2680945479","status":"NOT_DETERMINED","note":"Terms partly found (KPI1 S1+2 SPT 31.9%, KPI2 S3 20.0%; step-up 0.30/0.45/0.75% from Sept 2029; KPI1 baseline recalculated 555,124 -> 601,893 t in June 2024). SPT Testing Date not found (step-up period suggests FY2027/28, i.e. probably FUTURE). 5 calls.","utc":"2026-12-11T14:08:00"}
+{"id":"Mundys XS2750308483","status":"NOT_DETERMINED","note":"KPIs undefined on release (decarbonisation to 2030; premium up to 0.75%); observation date not found in 2 calls; likely FUTURE.","utc":"2026-12-11T14:13:00"}
+{"id":"Sociedade Independente de Comunicacao PTSINCOM0001","status":"FUTURE","judgement_date":"2027-12-31 (sign-language hours +30%; S1+2 -30%; 0.20%/0.40% redemption amount)","utc":"2026-12-11T14:13:00"}
+{"id":"Rikshem XS2774953090","status":"NOT_DETERMINED","note":"2025 investor report shows 2025 values above interim targets but gives no bond observation date or step-up; bond-specific terms not found in 2 calls.","utc":"2026-12-11T14:13:00"}
+{"id":"Reno de Medici (RDM) 2029 notes","status":"NOT_DETERMINED","note":"Pricing release describes 2029 floating-rate senior secured notes with no SLB terms; the earlier 2026 SLN were redeemed. No KPI outcome to judge.","utc":"2026-12-11T10:56:00"}
+{"id":"Vista Alegre Atlantis (VAA)","status":"FUTURE","judgement_date":"2028-12-31 (KPI tep per tonne of good pieces, SPT 0.365; 0.25% redemption amount)","utc":"2026-12-11T10:56:00"}
+{"id":"twma","status":"NOT_DETERMINED","note":"Issue article gives no KPI/SPT terms; terms not found within budget.","utc":"2026-12-11T10:56:00"}
+{"id":"Egis FR001400RL59","status":"NOT_DETERMINED","note":"Euro PP July 2024, 6y; 3 KPIs named (GHG, eco-designed projects, eco-design training) but targets/observation dates not found in 3 calls; likely FUTURE.","utc":"2026-12-11T10:56:58"}
+{"id":"Pirelli XS2847641961","status":"NOT_DETERMINED","note":"SLB due 2029; framework May 2024; KPI/SPT/observation date not found in 4 calls (issuer page links PDF only).","utc":"2026-12-11T10:56:58"}
+{"id":"Ulker Biskuvi XS2855391533","status":"FUTURE","judgement_date":"targets 2030 (S1+2 -42%, S3 -25%) per EBRD release","utc":"2026-12-11T10:56:58"}
+{"id":"Loomis XS2897290115","status":"FUTURE","judgement_date":"2027 (S1+2 CO2 -34% vs 2019)","utc":"2026-12-11T10:56:58"}
+{"id":"SFL NO0013200543","status":"FUTURE","judgement_date":"2026 (AER yoy >=2.00%; +0.50% redemption) per framework","utc":"2026-12-11T10:56:58"}
+{"id":"Heidelberg Materials XS2721465271","status":"FUTURE","judgement_date":"FY2026 and FY2030 (step-up 0.15% from 2027-11-21; 0.35% from 2031-11-21) per KID","utc":"2026-12-11T10:56:58"}
+{"id":"KPN XS2406890066","status":"FUTURE","judgement_date":"2030-12-31 (Scope 3 -30% vs 2014; +0.375% from 2031-11-15)","utc":"2026-12-11T10:56:58"}
+{"id":"Valeo FR001400EA16","status":"NOT_DETERMINED","note":"EUR750m 5.375% SLB due 2027 'linked to a sustainable development objective for 2025'; make-whole redeemed 2026-08-24; SPT definition and 2025 outcome not found in 5 calls.","utc":"2026-12-11T10:58:00"}
+{"id":"Nemak US64045DAC83","status":"FUTURE","judgement_date":"2026-12-31 (SPT1 S1+2 -18% vs 2019) and 2030-12-31 per SPO","utc":"2026-12-11T10:58:00"}
+{"id":"Proximus BE0002830116","status":"NOT_ELIGIBLE_MISCLASSIFIED","note":"Issuer funding page lists BE0002830116 as a EUR750m green bond due 2036, not sustainability-linked; Euronext type label appears wrong.","utc":"2026-12-11T10:58:00"}
+{"id":"GEK TERNA GRC145121CD2","status":"NOT_DETERMINED","note":"SPT: CO2 intensity -25% vs 2021 by end-2025, +0.20% step-up (EBRD release); FY2025 results release (Apr 2026) gives no SPT outcome; 5 calls used.","utc":"2026-12-11T10:58:49"}
+{"id":"BEL FR001400MN03","status":"FUTURE","judgement_date":"targets 2028 (dairy diagnostics 80%, Nutri+ 83%) and 2035 (S1+2 -75.6% vs 2017); EUR135m Euro PP due 2030","utc":"2026-12-11T10:58:49"}
+{"id":"PostNL XS2803804314","status":"FUTURE","judgement_date":"2030 (S1+2 -90%, S3 -45% vs 2021, women in senior mgmt 36%; single 100bp step-up on final coupon)","utc":"2026-12-11T10:59:26"}
+{"id":"Fibra Uno USP9401JAB37","status":"NOT_DETERMINED","note":"KPI = certified gross leasable area; SPT values and observation date not found in 2 calls; issued Jan 2025, likely FUTURE.","utc":"2026-12-11T10:59:26"}
+{"id":"MPC Container Ships NO0013355248","status":"NOT_DETERMINED","note":"7.375% SLB due 2029-10-09 (issued Sept 2024); KPI/SPT/observation date not found in 2 calls; likely FUTURE.","utc":"2026-12-11T10:59:26"}
+{"id":"Zorlu XS2926261426","status":"NOT_DETERMINED","note":"SBTi-aligned carbon targets; SPT values/dates not on issuer page; 2 calls; issued 2024, likely FUTURE.","utc":"2026-12-11T10:59:26"}
+{"id":"Wienerberger AT0000A37249","status":"FUTURE","judgement_date":"2026 targets (S1+2 intensity 75% of 2020; NZB revenue share 75%); final coupon linked; due 2028","utc":"2026-12-11T11:00:00"}
+{"id":"Republic of Slovenia SI0002105052","status":"FUTURE","judgement_date":"2030 (GHG -35% / -45% vs 2005; +/-50bp from year 9)","utc":"2026-12-11T11:00:00"}
+{"id":"Mota-Engil PTMEN2OM0007","status":"NOT_DETERMINED","note":"KPI incl. local talent in management; SPT values/dates not found in 2 calls; 2024-2029 bonds, likely FUTURE.","utc":"2026-12-11T11:00:00"}
+{"id":"Klaveness Combination Carriers NO0013008656","status":"FUTURE","judgement_date":"EEOI interim SPT 5.3 at YE2026, final 4.1 at YE2030 (framework)","utc":"2026-12-11T11:00:00"}
+{"id":"Securitas XS3003424341","status":"FUTURE","judgement_date":"2030-12-31 (S1+2 -42%, S3 -42%; +0.375% each) per final terms","utc":"2026-12-11T11:00:15"}
+{"id":"CUF PTVAIAOM0003","status":"FUTURE","judgement_date":"2028 single observation (training 75%; EV/hybrid fleet 40%; +25bp)","utc":"2026-12-11T11:00:15"}
+{"id":"INWIT XS3201918318","status":"NOT_DETERMINED","note":"Issued Oct 2025; SPT/observation date not found in 1 call; likely FUTURE.","utc":"2026-12-11T11:00:15"}
+{"id":"DIB Sukuk XS3002400540","status":"NOT_DETERMINED","note":"Debut SL sukuk issued Nov 2025; SPT/observation date not found in 1 call; likely FUTURE.","utc":"2026-12-11T11:00:15"}
+{"id":"Norlandia NO0013266684","status":"NOT_DETERMINED","note":"Listing release page empty; SLB terms not found in 2 calls.","utc":"2026-12-11T11:00:15"}
+{"id":"The Navigator Company PTPTIHOM0003","status":"NOT_DETERMINED","note":"EUR100m SLB 2024-2031 confirmed by Interbolsa notice; KPI/SPT/dates not found in 2 calls; likely FUTURE.","utc":"2026-12-11T11:00:15"}
+{"event":"frame exhausted: all 74 TO_ATTEMPT issuers attempted","utc":"2026-12-11T11:00:15"}

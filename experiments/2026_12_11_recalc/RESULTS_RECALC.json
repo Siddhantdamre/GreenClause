@@ -1,0 +1,764 @@
+{
+ "experiment": "EXP-2026-12-11-RECALC (H11)",
+ "n": 29,
+ "excluded_no_margin": [],
+ "primary": {
+  "band": 0.1,
+  "near": {
+   "yes": 6,
+   "n": 10,
+   "pct": 60.0,
+   "wilson95": [
+    31.3,
+    83.2
+   ],
+   "ids": [
+    "HO01",
+    "HO07",
+    "HO11",
+    "HO16",
+    "NF04",
+    "F202",
+    "F203",
+    "F206",
+    "F207",
+    "E05"
+   ]
+  },
+  "far": {
+   "yes": 1,
+   "n": 19,
+   "pct": 5.3,
+   "wilson95": [
+    0.9,
+    24.6
+   ]
+  },
+  "fisher_p_two_sided": 0.0026,
+  "risk_difference_pct_points": 54.7,
+  "newcombe95": [
+   20.1,
+   78.3
+  ],
+  "odds_ratio_haldane": 17.81
+ },
+ "secondary_stratified_perm_by_kpi_class": {
+  "obs_near_yes": 6,
+  "expected": 2.43,
+  "p_two_sided": 0.0024
+ },
+ "sensitivity": {
+  "band_0.05": {
+   "band": 0.05,
+   "near": {
+    "yes": 4,
+    "n": 5,
+    "pct": 80.0,
+    "wilson95": [
+     37.6,
+     96.4
+    ],
+    "ids": [
+     "HO01",
+     "HO07",
+     "HO11",
+     "HO16",
+     "F203"
+    ]
+   },
+   "far": {
+    "yes": 3,
+    "n": 24,
+    "pct": 12.5,
+    "wilson95": [
+     4.3,
+     31.0
+    ]
+   },
+   "fisher_p_two_sided": 0.0067,
+   "risk_difference_pct_points": 67.5,
+   "newcombe95": [
+    21.2,
+    85.8
+   ],
+   "odds_ratio_haldane": 18.43
+  },
+  "band_0.20": {
+   "band": 0.2,
+   "near": {
+    "yes": 6,
+    "n": 15,
+    "pct": 40.0,
+    "wilson95": [
+     19.8,
+     64.3
+    ],
+    "ids": [
+     "HO01",
+     "HO07",
+     "HO10",
+     "HO11",
+     "HO12",
+     "HO14",
+     "HO16",
+     "NF04",
+     "F202",
+     "F203",
+     "F204",
+     "F205",
+     "F206",
+     "F207",
+     "E05"
+    ]
+   },
+   "far": {
+    "yes": 1,
+    "n": 14,
+    "pct": 7.1,
+    "wilson95": [
+     1.3,
+     31.5
+    ]
+   },
+   "fisher_p_two_sided": 0.0801,
+   "risk_difference_pct_points": 32.9,
+   "newcombe95": [
+    1.2,
+    57.8
+   ],
+   "odds_ratio_haldane": 6.16
+  },
+  "strict_R_band_0.10": {
+   "band": 0.1,
+   "near": {
+    "yes": 4,
+    "n": 10,
+    "pct": 40.0,
+    "wilson95": [
+     16.8,
+     68.7
+    ],
+    "ids": [
+     "HO01",
+     "HO07",
+     "HO11",
+     "HO16",
+     "NF04",
+     "F202",
+     "F203",
+     "F206",
+     "F207",
+     "E05"
+    ]
+   },
+   "far": {
+    "yes": 0,
+    "n": 19,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     16.8
+    ]
+   },
+   "fisher_p_two_sided": 0.0088,
+   "risk_difference_pct_points": 40.0,
+   "newcombe95": [
+    11.4,
+    68.7
+   ],
+   "odds_ratio_haldane": 27.0
+  },
+  "strict_R_stratified": {
+   "obs_near_yes": 4,
+   "expected": 1.38,
+   "p_two_sided": 0.01
+  },
+  "HO02_recoded_yes_band_0.10": {
+   "band": 0.1,
+   "near": {
+    "yes": 6,
+    "n": 10,
+    "pct": 60.0,
+    "wilson95": [
+     31.3,
+     83.2
+    ],
+    "ids": [
+     "HO01",
+     "HO07",
+     "HO11",
+     "HO16",
+     "NF04",
+     "F202",
+     "F203",
+     "F206",
+     "F207",
+     "E05"
+    ]
+   },
+   "far": {
+    "yes": 2,
+    "n": 19,
+    "pct": 10.5,
+    "wilson95": [
+     2.9,
+     31.4
+    ]
+   },
+   "fisher_p_two_sided": 0.0089,
+   "risk_difference_pct_points": 49.5,
+   "newcombe95": [
+    14.0,
+    73.9
+   ],
+   "odds_ratio_haldane": 10.11
+  }
+ },
+ "rows": [
+  {
+   "id": "HO01",
+   "issuer": "Legrand",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "KPI3a",
+     0.308
+    ],
+    [
+     "KPI3b",
+     -0.1475
+    ],
+    [
+     "KPI4",
+     0.0167
+    ]
+   ],
+   "closeness": 0.0167,
+   "R": true,
+   "R_strict": false,
+   "R_hq_yes": true,
+   "mechanical_yes": false,
+   "near": true
+  },
+  {
+   "id": "HO02",
+   "issuer": "London & Quadrant Housing Trust",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "KPI1",
+     -1.1505
+    ]
+   ],
+   "closeness": 1.1505,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": true,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "HO03",
+   "issuer": "BEWI ASA",
+   "kpi_class": "other",
+   "margins": [
+    [
+     "EPS",
+     -0.2637
+    ]
+   ],
+   "closeness": 0.2637,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "HO04",
+   "issuer": "CSCEC Third Bureau (Jian San YK01)",
+   "kpi_class": "other",
+   "margins": [
+    [
+     "SPT",
+     1.36
+    ]
+   ],
+   "closeness": 1.36,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "HO07",
+   "issuer": "HBIS Group",
+   "kpi_class": "other",
+   "margins": [
+    [
+     "SPT",
+     0.0043
+    ]
+   ],
+   "closeness": 0.0043,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": true
+  },
+  {
+   "id": "HO10",
+   "issuer": "Hapag-Lloyd",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT",
+     0.1274
+    ]
+   ],
+   "closeness": 0.1274,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "HO11",
+   "issuer": "L'Oreal",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "KPI1a",
+     -0.04
+    ],
+    [
+     "KPI1b",
+     -0.6429
+    ],
+    [
+     "KPI2",
+     0.0028
+    ]
+   ],
+   "closeness": 0.0028,
+   "R": true,
+   "R_strict": true,
+   "R_hq_yes": true,
+   "mechanical_yes": false,
+   "near": true
+  },
+  {
+   "id": "HO12",
+   "issuer": "Tesco",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "GHG",
+     0.1333
+    ]
+   ],
+   "closeness": 0.1333,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "HO13",
+   "issuer": "Huhtamaki",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "S12",
+     2.2258
+    ]
+   ],
+   "closeness": 2.2258,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "HO14",
+   "issuer": "GLP J-REIT",
+   "kpi_class": "other",
+   "margins": [
+    [
+     "SPT",
+     0.1075
+    ]
+   ],
+   "closeness": 0.1075,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "HO15",
+   "issuer": "Shui On Land",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT",
+     1.0518
+    ]
+   ],
+   "closeness": 1.0518,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "HO16",
+   "issuer": "Graanul Invest",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT",
+     0.0191
+    ]
+   ],
+   "closeness": 0.0191,
+   "R": true,
+   "R_strict": false,
+   "R_hq_yes": true,
+   "mechanical_yes": false,
+   "near": true
+  },
+  {
+   "id": "HO17",
+   "issuer": "ASTM S.p.A.",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "S12",
+     5.3159
+    ]
+   ],
+   "closeness": 5.3159,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "NF01",
+   "issuer": "Hulic",
+   "kpi_class": "other",
+   "margins": [
+    [
+     "SPT1",
+     0.737
+    ]
+   ],
+   "closeness": 0.737,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "NF04",
+   "issuer": "Takamatsu Construction Group",
+   "kpi_class": "other",
+   "margins": [
+    [
+     "SPT",
+     0.0655
+    ]
+   ],
+   "closeness": 0.0655,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": true
+  },
+  {
+   "id": "NF11",
+   "issuer": "TDK",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT1",
+     0.5571
+    ],
+    [
+     "SPT3",
+     0.274
+    ]
+   ],
+   "closeness": 0.274,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "NF14",
+   "issuer": "Obayashi",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT1",
+     0.3889
+    ],
+    [
+     "SPT2",
+     1.76
+    ]
+   ],
+   "closeness": 0.3889,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "NF18",
+   "issuer": "Okamura",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT1",
+     0.3728
+    ]
+   ],
+   "closeness": 0.3728,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "NF33",
+   "issuer": "Orient Corporation (Orico)",
+   "kpi_class": "other",
+   "margins": [
+    [
+     "SPT",
+     -0.4664
+    ]
+   ],
+   "closeness": 0.4664,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "NF40",
+   "issuer": "Orient Corporation (Orico)",
+   "kpi_class": "other",
+   "margins": [
+    [
+     "SPT",
+     -0.4664
+    ]
+   ],
+   "closeness": 0.4664,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "F202",
+   "issuer": "H&M (H & M Hennes & Mauritz)",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "KPI1",
+     0.0667
+    ],
+    [
+     "KPI2",
+     0.7608
+    ],
+    [
+     "KPI3",
+     0.524
+    ]
+   ],
+   "closeness": 0.0667,
+   "R": true,
+   "R_strict": true,
+   "R_hq_yes": true,
+   "mechanical_yes": true,
+   "near": true
+  },
+  {
+   "id": "F203",
+   "issuer": "Fomento Economico Mexicano (FEMSA)",
+   "kpi_class": "other",
+   "margins": [
+    [
+     "SPT1.1",
+     0.2708
+    ],
+    [
+     "SPT2.1",
+     0.0031
+    ]
+   ],
+   "closeness": 0.0031,
+   "R": true,
+   "R_strict": true,
+   "R_hq_yes": true,
+   "mechanical_yes": false,
+   "near": true
+  },
+  {
+   "id": "F204",
+   "issuer": "Teva Pharmaceutical Finance II BV (Teva)",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT1",
+     0.56
+    ],
+    [
+     "SPT2",
+     0.1067
+    ],
+    [
+     "SPT3",
+     4.4032
+    ]
+   ],
+   "closeness": 0.1067,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "F205",
+   "issuer": "Pernod Ricard",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "GHG",
+     0.6037
+    ],
+    [
+     "WATER",
+     0.1789
+    ]
+   ],
+   "closeness": 0.1789,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "F206",
+   "issuer": "Wallenius Wilhelmsen ASA",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT",
+     0.0538
+    ]
+   ],
+   "closeness": 0.0538,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": true
+  },
+  {
+   "id": "F207",
+   "issuer": "Eramet",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT1",
+     -0.3162
+    ],
+    [
+     "SPT2",
+     0.0746
+    ]
+   ],
+   "closeness": 0.0746,
+   "R": true,
+   "R_strict": true,
+   "R_hq_yes": true,
+   "mechanical_yes": true,
+   "near": true
+  },
+  {
+   "id": "E05",
+   "issuer": "Constellium SE",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT1",
+     0.0732
+    ]
+   ],
+   "closeness": 0.0732,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": true
+  },
+  {
+   "id": "E17",
+   "issuer": "Worley Limited",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT",
+     0.4576
+    ]
+   ],
+   "closeness": 0.4576,
+   "R": true,
+   "R_strict": false,
+   "R_hq_yes": true,
+   "mechanical_yes": false,
+   "near": false
+  },
+  {
+   "id": "E24",
+   "issuer": "Orbia Advance Corporation",
+   "kpi_class": "GHG",
+   "margins": [
+    [
+     "SPT2025",
+     0.6801
+    ]
+   ],
+   "closeness": 0.6801,
+   "R": false,
+   "R_strict": false,
+   "R_hq_yes": false,
+   "mechanical_yes": false,
+   "near": false
+  }
+ ]
+}

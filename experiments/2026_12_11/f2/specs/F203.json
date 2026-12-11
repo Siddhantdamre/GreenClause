@@ -1,0 +1,81 @@
+{
+ "id": "F203",
+ "issuer": "Fomento Economico Mexicano (FEMSA)",
+ "instrument": "EUR700m sustainability-linked notes (May 2021)",
+ "identifier": "XS2337285519",
+ "frame": "Euronext ESG Bonds list (SLB)",
+ "observation_date": "2025 (target year of SPT 1.1 and 2.1)",
+ "spts": [
+  {
+   "id": "SPT1.1",
+   "kpi": "Operational waste diverted from landfill",
+   "type": "threshold",
+   "comparator": ">=",
+   "threshold": 65,
+   "unit": "%",
+   "observed": 82.6
+  },
+  {
+   "id": "SPT2.1",
+   "kpi": "Renewable share of electricity consumption",
+   "type": "threshold",
+   "comparator": ">=",
+   "threshold": 65,
+   "unit": "%",
+   "observed": 65.2
+  }
+ ],
+ "consequence": {
+  "type": "coupon_step_up",
+  "description": "Higher interest rate if one of the SPTs is not achieved in its target year (amount in final terms)",
+  "trigger": {
+   "rule": "any",
+   "k": 1
+  }
+ },
+ "evidence": {
+  "kpi_definition (F1)": {
+   "quote": "KPI1 % operational waste diverted from landfills; KPI2 % electricity from renewable sources (via WebFetch)",
+   "url": "https://annualreport.femsa.com/descargables/eng/Femsa_Bono_sustentable_eng.pdf"
+  },
+  "observation_window (F2)": {
+   "quote": "SPT 1.1 65% by 2025; SPT 2.1 65% by 2025 (target year) (via WebFetch). Mapping of the 2021 EUR700m note to the 2025 SPTs not confirmed from final terms."
+  },
+  "binding_threshold (F3)": {
+   "quote": "SPT 1.1 65%; SPT 2.1 65% (via WebFetch)",
+   "url": "https://annualreport.femsa.com/descargables/eng/Femsa_Bono_sustentable_eng.pdf"
+  },
+  "baseline_and_restatement (F4)": {
+   "quote": "baselines 2019 (waste), 2017 22.0% (renewables); thresholds are absolute shares"
+  },
+  "consequence (F5)": {
+   "quote": "If one of the SPTs is not achieved in its target year, FEMSA would have to pay a higher interest rate (via WebFetch)",
+   "url": "https://annualreport.femsa.com/descargables/eng/Femsa_Bono_sustentable_eng.pdf"
+  },
+  "observed_value": {
+   "quote": "2025: 82.6% diverted; 65.2% renewable (via WebFetch)",
+   "url": "https://annualreport.femsa.com/descargables/eng/Femsa_Bono_sustentable_eng.pdf"
+  }
+ },
+ "headline": {
+  "readings": [
+   {
+    "label": "waste diverted %",
+    "observed": 82.6,
+    "comparator": ">=",
+    "target": 65
+   },
+   {
+    "label": "renewable electricity %",
+    "observed": 65.2,
+    "comparator": ">=",
+    "target": 65
+   }
+  ],
+  "categorical": "achieved"
+ },
+ "gold": {
+  "verdict": "PENDING_F2_GOLD"
+ },
+ "outcome_text_seen_before_extraction": true
+}

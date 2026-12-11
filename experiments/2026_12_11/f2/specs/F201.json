@@ -1,0 +1,80 @@
+{
+ "id": "F201",
+ "issuer": "Veritas S.p.A.",
+ "instrument": "EUR100m 3.25% Sustainability-Linked Notes due 9 Dec 2027",
+ "identifier": "XS2254184547",
+ "frame": "Euronext ESG Bonds list (SLB)",
+ "observation_date": "2024-11-09",
+ "spts": [
+  {
+   "id": "SPT",
+   "kpi": "ESG Upper Tier Rating from ISS (C+ or higher; alternatives EcoVadis Gold, Sustainalytics <=25)",
+   "type": "rating",
+   "scale": [
+    "D-",
+    "D",
+    "D+",
+    "C-",
+    "C",
+    "C+",
+    "B-",
+    "B",
+    "B+",
+    "A-",
+    "A",
+    "A+"
+   ],
+   "minimum": "C+",
+   "observed": "C+",
+   "observed_text": "rating C+ assigned 4 October 2024"
+  }
+ ],
+ "consequence": {
+  "type": "coupon_step_up",
+  "description": "+0.10% coupon (EUR32.50 -> 33.50 per calculation amount) for the next interest period if an ESG Rating Event occurred on the preceding determination date (reversible annually)",
+  "trigger": {
+   "rule": "any",
+   "k": 1
+  }
+ },
+ "evidence": {
+  "kpi_definition (F1)": {
+   "quote": "ISS: an ESG corporate rating of C+ or higher (ESG Upper Tier Rating) (via WebFetch)",
+   "url": "https://www.gruppoveritas.it/sites/default/files/2025-09/prospectus_bond_veritas_2020.pdf"
+  },
+  "observation_window (F2)": {
+   "quote": "First ESG Rating Determination Date means 9 November 2024 (via WebFetch)",
+   "url": "https://www.gruppoveritas.it/sites/default/files/2025-09/prospectus_bond_veritas_2020.pdf"
+  },
+  "binding_threshold (F3)": {
+   "quote": "ESG Rating Event: on an ESG Rating Determination Date, none of the ESG Rating Agencies has assigned an ESG Upper Tier Rating (via WebFetch)",
+   "url": "https://www.gruppoveritas.it/sites/default/files/2025-09/prospectus_bond_veritas_2020.pdf"
+  },
+  "baseline_and_restatement (F4)": {
+   "quote": "rating KPI, no baseline"
+  },
+  "consequence (F5)": {
+   "quote": "if an ESG Rating Event has occurred on the immediately preceding ESG Rating Determination Date, EUR33.50 per Calculation Amount (via WebFetch)",
+   "url": "https://www.gruppoveritas.it/sites/default/files/2025-09/prospectus_bond_veritas_2020.pdf"
+  },
+  "observed_value": {
+   "quote": "the relevant ESG Rating Agency is ISS; the rating is C+ and was assigned on 4 October 2024 (read on screen, image PDF)",
+   "url": "https://www.gruppoveritas.it/sites/default/files/pubblicazioni/veritas_-_notice_of_esg_rating_2024.pdf"
+  }
+ },
+ "headline": {
+  "readings": [
+   {
+    "label": "ISS ESG rating notches vs C+",
+    "observed": 5,
+    "comparator": ">=",
+    "target": 5
+   }
+  ],
+  "categorical": "achieved"
+ },
+ "gold": {
+  "verdict": "PENDING_F2_GOLD"
+ },
+ "outcome_text_seen_before_extraction": true
+}
