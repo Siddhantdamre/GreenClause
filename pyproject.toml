@@ -7,7 +7,7 @@ name = "greenclause"
 version = "0.1.0"
 description = "Contract-bound verification of sustainability-linked bond covenants, with clause-cited evidence"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]

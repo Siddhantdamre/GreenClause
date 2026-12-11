@@ -29,7 +29,7 @@ The two headline errors are the two mechanisms the method was built for:
 
 ## Quick start
 
-Python 3.9+, standard library only.
+Python 3.10+, standard library only.
 
 ```bash
 git clone https://github.com/Siddhantdamre/greenclause && cd greenclause
