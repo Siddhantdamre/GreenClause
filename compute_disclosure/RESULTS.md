@@ -1,5 +1,7 @@
 # Results: compute-disclosure pilot (11 Dec 2026)
 
+> **Amended later on 11 Dec, before study 2's data were added.** This pilot relied on the consultation draft, which counts active parameters. The final guidelines, C(2025) 7719, define P as total parameters for dense models and say nothing about MoE. The claim below that guidance resolves the MoE flips is therefore withdrawn, and H1/H2 stand as an open guidance gap. See `PREREG_STUDY2.md` and `RESULTS_STUDY2.md`.
+
 Pre-registration: `PREREG.md` (committed before any model was entered).
 Data: `disclosures.json`, 11 models, every input quoted from a primary
 source. Reproduce: `python3 checker.py` and `python3 -m unittest test_checker`.
