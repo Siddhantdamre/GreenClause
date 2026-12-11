@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "greenclause"
+version = "0.1.0"
+description = "Contract-bound verification of sustainability-linked bond covenants, with clause-cited evidence"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "jsonschema"]
+
+[project.scripts]
+greenclause = "greenclause.cli:main"
+
+[tool.setuptools]
+packages = ["greenclause"]
+
+[tool.setuptools.package-data]
+greenclause = ["instrument.schema.json"]
