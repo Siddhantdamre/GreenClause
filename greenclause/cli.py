@@ -8,6 +8,7 @@ import sys
 from . import data
 from .checker import check
 from .headline import headline_verdict
+from .money import price
 from .reproduce import run
 from .schema import validate
 
@@ -47,6 +48,12 @@ def main(argv=None) -> int:
     c.add_argument("--json", action="store_true")
     r = sub.add_parser("reproduce", help="reproduce the paper's 26-instrument outcome-blind result")
     r.add_argument("--json", action="store_true")
+    pr = sub.add_parser("price", help="verdict as money: cash owed, payee, range, headline error")
+    pr.add_argument("target")
+    pr.add_argument("--discount", type=float, default=0.03)
+    pr.add_argument("--json", action="store_true")
+    pf = sub.add_parser("portfolio", help="every bundled bond: verdict, payee, cash owed or at stake, headline error")
+    pf.add_argument("--json", action="store_true")
     v = sub.add_parser("validate", help="validate a spec file against the instrument schema")
     v.add_argument("path")
     a = p.parse_args(argv)
@@ -79,6 +86,57 @@ def main(argv=None) -> int:
               f"Wilson 95% {res['headline_differ_wilson']}")
         print(f"Agreement with the paper's recorded arm verdicts: checker vs field-instructed arm "
               f"{res['matches_paper_B']}/{res['n']}, headline vs headline arm {res['matches_paper_H']}/{res['n']}")
+        return 0
+    if a.cmd == "price":
+        spec = data.with_economics(data.load_spec(a.target) if a.target.endswith(".json") else data.find(a.target))
+        p = price(spec, a.discount)
+        if a.json:
+            print(json.dumps(p.to_dict(), indent=2, ensure_ascii=False))
+            return 0
+        c = p.cash
+        print(f"\n{spec['id']}  {spec['issuer']}  ({spec.get('instrument', '')})")
+        print(f"verdict: {p.verdict}   headline reading: {p.headline}")
+        print(f"consequence: {c['basis'] or spec['consequence']['description']}  -> paid to {c['payee']}")
+        if c["per_100"] is not None:
+            print(f"if triggered: {c['per_100']:.4f} per 100 face"
+                  + (f", {c['currency']} {c['total']:,.0f} in total" if c["total"] is not None else "")
+                  + (f"; PV at {a.discount:.0%}: {c['pv_per_100']:.4f} per 100" if c["pv_per_100"] is not None else ""))
+        elif c["per_100_per_year"] is not None:
+            print(f"if triggered: {c['per_100_per_year']} per 100 face per year (term not known)")
+        if c["if_called_per_100"] is not None:
+            print(f"if called at the first call date: {c['if_called_per_100']:.4f} per 100")
+        lo, hi = p.owed_total if p.owed_total[1] is not None else p.owed_per_100
+        unit = c["currency"] if p.owed_total[1] is not None else "per 100"
+        if hi is None:
+            print("owed: not computable from the terms on file")
+        elif lo == hi:
+            print(f"owed under the contract: {unit} {lo:,.2f}")
+        else:
+            print(f"owed under the contract: between {unit} {lo:,.2f} and {hi:,.2f} ({p.note})")
+        if p.headline_error_total:
+            print(f"headline reading misassigns: {c['currency']} {p.headline_error_total:,.0f}")
+        elif p.headline_error_total_per_year:
+            print(f"headline reading misassigns: {c['currency']} {p.headline_error_total_per_year:,.0f} a year")
+        if c["missing"]:
+            print(f"missing to settle the money: {', '.join(c['missing'])}")
+        return 0
+    if a.cmd == "portfolio":
+        rows = []
+        for s0 in data.outcome_blind() + data.case_series():
+            p = price(data.with_economics(s0))
+            rows.append(p)
+        if a.json:
+            print(json.dumps([r.to_dict() for r in rows], indent=2, ensure_ascii=False))
+            return 0
+        print(f"{'id':5} {'verdict':22} {'headline':10} {'payee':12} {'owed':>22} {'headline error':>18}")
+        for p in rows:
+            cur = p.cash["currency"]
+            lo, hi = p.owed_total
+            owed = "?" if hi is None else (f"{cur} {lo:,.0f}" if lo == hi else f"{cur} {lo:,.0f}-{hi:,.0f}")
+            he = (f"{cur} {p.headline_error_total:,.0f}" if p.headline_error_total
+                  else f"{cur} {p.headline_error_total_per_year:,.0f}/yr" if p.headline_error_total_per_year else "")
+            print(f"{p.instrument_id:5} {p.verdict:22} {p.headline:10} {p.cash['payee']:12} {owed:>22} {he:>18}")
+        print("'?' = cash terms not yet on file (data/economics.json); the verdict still stands.")
         return 0
     if a.cmd == "validate":
         errs = validate(data.load_spec(a.path))

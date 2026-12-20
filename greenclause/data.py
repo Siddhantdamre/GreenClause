@@ -26,3 +26,17 @@ def find(instrument_id: str) -> dict:
         if p.name.split("_")[0].upper() == instrument_id.upper():
             return load_spec(p)
     raise KeyError(instrument_id)
+
+
+def economics() -> dict:
+    """Cash terms of each instrument's consequence (data/economics.json), keyed by id."""
+    with open(ROOT / "economics.json", encoding="utf-8") as f:
+        return {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+
+
+def with_economics(spec: dict) -> dict:
+    """The spec with its ``economics`` block filled from data/economics.json when it has none."""
+    if spec.get("economics"):
+        return spec
+    e = economics().get(spec["id"])
+    return {**spec, "economics": e} if e else spec

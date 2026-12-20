@@ -27,6 +27,22 @@ The two headline errors are the two mechanisms the method was built for:
 
 > Scope: these are the paper's numbers, reproduced by the checker from specs encoded from the field-instructed extraction arm. They are a consistency check on a case series, not a measured market rate or a claim about automated extraction. See [Limits](#limits).
 
+## What the verdict is worth: money, payee, and what an outsider cannot check
+
+`python -m greenclause price <id>` turns a verdict into cash: what the consequence pays per 100 of face and in total, when, to whom (bondholders or a third party), its present value, and, when the public record cannot settle the verdict, the range from nothing to the full amount, with the missing inputs named. `python -m greenclause portfolio` does it for every bundled bond. Cash terms live in `data/economics.json`, each field with its quote and source.
+
+A preregistered study ([experiments/2026_12_20_money/REPORT.md](experiments/2026_12_20_money/REPORT.md)) asked the buyer's question on the Euronext SLB list:
+
+| | Result |
+|---|---|
+| Due EUR nominal an outsider could not verify within the search budget | **EUR 10.6bn of 14.5bn, 73.0%** (bootstrap 95% CI 51.9–93.1%) |
+| Same, counting bonds | 29 of 37, 78.4% (Wilson 62.8–88.6%); larger bonds are not more verifiable (p = 0.58) |
+| Annual contingent coupon on the unverifiable bonds | about EUR 26m at the pool's median 0.25% step-up (EUR 11–40m across 0.10–0.375%) |
+| Judged bonds whose consequence goes to a third party, not bondholders | 5 of 38, all in the Japan MoE frame |
+| Headline-reading error, priced | ANA: a JPY 60m donation the contract does not owe; Shui On: a USD 1.0m/yr step-up not triggered |
+
+The CI is wide and one venue's list is not the market; the threats are in the report.
+
 ## Quick start
 
 Python 3.10+, standard library only.
@@ -36,6 +52,8 @@ git clone https://github.com/Siddhantdamre/greenclause && cd greenclause
 python -m greenclause reproduce          # the 26-bond table above
 python -m greenclause check NF05         # ANA: verdict with clause-cited evidence chain
 python -m greenclause check CS07 --baseline original   # Nokian what-if: baseline version flips SPT2
+python -m greenclause price NF05         # the same verdict in money: JPY 60m the headline reading misassigns
+python -m greenclause portfolio          # every bundled bond: verdict, payee, cash owed
 python -m greenclause list
 python -m pytest -q                      # or: python -m unittest discover tests
 ```
