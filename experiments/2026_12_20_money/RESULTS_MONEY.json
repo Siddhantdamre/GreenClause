@@ -1,0 +1,363 @@
+{
+ "experiment": "EXP-2026-12-20-MONEY",
+ "prereg_sha256": "b519c7d7f4fbba49ce22f3f65d1094f5d2ae3dc9789bd8358b549b835c54dd9f",
+ "A": {
+  "primary": {
+   "count": {
+    "n": 37,
+    "not_judgeable": 29,
+    "S_n": 78.4,
+    "wilson95": [
+     62.8,
+     88.6
+    ]
+   },
+   "money_EUR_only": {
+    "n": 27,
+    "n_unverifiable": 21,
+    "nominal_total_eur_mm": 14465.0,
+    "nominal_unverifiable_eur_mm": 10565.0,
+    "S_w": 73.0,
+    "S_w_ci95": [
+     51.9,
+     93.1
+    ],
+    "log_nominal_diff_judgeable_minus_not": 0.28,
+    "perm_p": 0.5825
+   },
+   "money_S2_all_ccy": {
+    "n": 34,
+    "n_unverifiable": 27,
+    "nominal_total_eur_mm": 15139.3,
+    "nominal_unverifiable_eur_mm": 11133.0,
+    "S_w": 73.5,
+    "S_w_ci95": [
+     53.1,
+     92.4
+    ],
+    "log_nominal_diff_judgeable_minus_not": 0.386,
+    "perm_p": 0.4145
+   },
+   "dropped_no_nominal": [
+    "F202",
+    "Reno de Medici (RDM) 2029 notes",
+    "twma"
+   ]
+  },
+  "S1_all_not_determined": {
+   "count": {
+    "n": 46,
+    "not_judgeable": 38,
+    "S_n": 82.6,
+    "wilson95": [
+     69.3,
+     90.9
+    ]
+   },
+   "money_EUR_only": {
+    "n": 32,
+    "n_unverifiable": 26,
+    "nominal_total_eur_mm": 16412.0,
+    "nominal_unverifiable_eur_mm": 12512.0,
+    "S_w": 76.2,
+    "S_w_ci95": [
+     56.4,
+     93.7
+    ],
+    "log_nominal_diff_judgeable_minus_not": 0.36,
+    "perm_p": 0.432
+   },
+   "money_S2_all_ccy": {
+    "n": 43,
+    "n_unverifiable": 36,
+    "nominal_total_eur_mm": 19478.3,
+    "nominal_unverifiable_eur_mm": 15472.0,
+    "S_w": 79.4,
+    "S_w_ci95": [
+     62.0,
+     94.5
+    ],
+    "log_nominal_diff_judgeable_minus_not": 0.33,
+    "perm_p": 0.4547
+   },
+   "dropped_no_nominal": [
+    "F202",
+    "Reno de Medici (RDM) 2029 notes",
+    "twma"
+   ]
+  },
+  "H12": {
+   "S_n": 78.4,
+   "S_w": 73.0,
+   "bar": 63.4,
+   "falsified": false
+  },
+  "headline_sentence_allowed": true,
+  "M2_annual_contingent_coupon_EUR_mm": {
+   "rates_parsed": {
+    "HO01": 0.125,
+    "HO02": 0.125,
+    "HO04": 0.1,
+    "HO05": 0.125,
+    "HO10": 0.25,
+    "HO12": 0.375,
+    "HO13": 0.375,
+    "HO15": 0.25,
+    "NF01": 0.1,
+    "CS07": 0.375,
+    "F201": 0.1,
+    "F205": 0.25,
+    "F207": 0.25
+   },
+   "r_median": 0.25,
+   "r_min": 0.1,
+   "r_max": 0.375,
+   "nominal_eur_mm": 10565.0,
+   "at_median": 26.41,
+   "at_min": 10.56,
+   "at_max": 39.62
+  }
+ },
+ "B": {
+  "n_pool": 38,
+  "payee_ids": {
+   "bondholders": [
+    "HO01",
+    "HO02",
+    "HO03",
+    "HO04",
+    "HO05",
+    "HO06",
+    "HO10",
+    "HO11",
+    "HO12",
+    "HO13",
+    "HO14",
+    "HO15",
+    "HO17",
+    "NF01",
+    "NF04",
+    "NF16",
+    "NF18",
+    "CS07",
+    "F201",
+    "F202",
+    "F203",
+    "F204",
+    "F205",
+    "F207",
+    "E05",
+    "E17",
+    "E24",
+    "N02"
+   ],
+   "other": [
+    "HO07",
+    "HO08",
+    "HO16",
+    "F206"
+   ],
+   "third party": [
+    "NF05",
+    "NF10",
+    "NF11",
+    "NF33",
+    "NF40"
+   ],
+   "either": [
+    "NF14"
+   ]
+  },
+  "M3_all": {
+   "n": 38,
+   "bondholders": 28,
+   "bondholders_wilson": [
+    58.0,
+    85.0
+   ],
+   "third_party": 5,
+   "third_party_wilson": [
+    5.8,
+    27.3
+   ]
+  },
+  "M3_japan_moe": {
+   "n": 10,
+   "bondholders": 4,
+   "bondholders_wilson": [
+    16.8,
+    68.7
+   ],
+   "third_party": 5,
+   "third_party_wilson": [
+    23.7,
+    76.3
+   ]
+  },
+  "M3_other_frames": {
+   "n": 28,
+   "bondholders": 24,
+   "bondholders_wilson": [
+    68.5,
+    94.3
+   ],
+   "third_party": 0,
+   "third_party_wilson": [
+    -0.0,
+    12.1
+   ]
+  },
+  "M4_breaches": [
+   {
+    "id": "HO01",
+    "issuer": "Legrand",
+    "checker": "CONSEQUENCE_TRIGGERED",
+    "gold": "BREACH",
+    "payee": "bondholders",
+    "currency": "EUR",
+    "per_100": 0.5,
+    "total": 3500000.0,
+    "pv_per_100_at": {
+     "0.0": 0.5,
+     "0.03": 0.478572,
+     "0.06": 0.459118
+    },
+    "basis": "0.125% p.a. from 2025-05-29 to 2029-05-29, 1x a year",
+    "missing": []
+   },
+   {
+    "id": "HO02",
+    "issuer": "London & Quadrant Housing Trust",
+    "checker": "CONSEQUENCE_TRIGGERED",
+    "gold": "BREACH",
+    "payee": "bondholders",
+    "currency": "GBP",
+    "per_100": 0.937329,
+    "total": 2811987.0,
+    "pv_per_100_at": {
+     "0.0": 0.937329,
+     "0.03": 0.841123,
+     "0.06": 0.760143
+    },
+    "basis": "0.125% p.a. from 2024-09-30 to 2032-03-31, 1x a year",
+    "missing": []
+   },
+   {
+    "id": "HO03",
+    "issuer": "BEWI ASA",
+    "checker": "CONSEQUENCE_TRIGGERED",
+    "gold": "BREACH",
+    "payee": "bondholders",
+    "currency": "EUR",
+    "per_100": 0.75,
+    "total": 1200000.0,
+    "pv_per_100_at": {
+     "0.0": 0.75,
+     "0.03": 0.75,
+     "0.06": 0.75
+    },
+    "basis": "one-off 0.75% of face on 2026-09-03",
+    "missing": []
+   },
+   {
+    "id": "HO11",
+    "issuer": "L'Oreal",
+    "checker": "CONSEQUENCE_TRIGGERED",
+    "gold": "BREACH",
+    "payee": "bondholders",
+    "currency": "EUR",
+    "per_100": 0.25,
+    "total": 3125000.0,
+    "pv_per_100_at": {
+     "0.0": 0.25,
+     "0.03": 0.25,
+     "0.06": 0.25
+    },
+    "basis": "one-off 0.25% of face on 2026-06-29",
+    "missing": []
+   },
+   {
+    "id": "NF33",
+    "issuer": "Orient Corporation (Orico)",
+    "checker": "CONSEQUENCE_TRIGGERED",
+    "gold": "BREACH",
+    "payee": "third party",
+    "currency": "JPY",
+    "per_100": 0.1,
+    "total": 10000000.0,
+    "pv_per_100_at": {
+     "0.0": 0.1,
+     "0.03": 0.1,
+     "0.06": 0.1
+    },
+    "basis": "0.1% of issue x 1 year(s) from 2025-09-29, paid to a third party",
+    "missing": []
+   },
+   {
+    "id": "NF40",
+    "issuer": "Orient Corporation (Orico)",
+    "checker": "CONSEQUENCE_TRIGGERED",
+    "gold": "BREACH",
+    "payee": "third party",
+    "currency": "JPY",
+    "per_100": 0.1,
+    "total": 20000000.0,
+    "pv_per_100_at": {
+     "0.0": 0.1,
+     "0.03": 0.1,
+     "0.06": 0.1
+    },
+    "basis": "0.1% of issue x 1 year(s) from 2025-09-29, paid to a third party",
+    "missing": []
+   },
+   {
+    "id": "F207",
+    "issuer": "Eramet",
+    "checker": "CONSEQUENCE_TRIGGERED",
+    "gold": "PENDING_F2_GOLD",
+    "payee": "bondholders",
+    "currency": "EUR",
+    "per_100": 0.5,
+    "total": 2500000.0,
+    "pv_per_100_at": {
+     "0.0": 0.5,
+     "0.03": 0.492704,
+     "0.06": 0.485821
+    },
+    "basis": "0.25% p.a. from 2026-05-22 to 2028-05-22, 1x a year",
+    "missing": []
+   }
+  ],
+  "M5_headline_errors": [
+   {
+    "id": "NF05",
+    "issuer": "ANA Holdings",
+    "checker": "MISSED_NO_CONSEQUENCE",
+    "headline": "BREACH",
+    "payee": "third party",
+    "currency": "JPY",
+    "headline_error_total": 60000000.0,
+    "headline_error_per_100": 0.3,
+    "headline_error_total_per_year": null,
+    "missing": [
+     "donation_date"
+    ]
+   },
+   {
+    "id": "HO15",
+    "issuer": "Shui On Land",
+    "checker": "MET",
+    "headline": "BREACH",
+    "payee": "bondholders",
+    "currency": "USD",
+    "headline_error_total": null,
+    "headline_error_per_100": null,
+    "headline_error_total_per_year": 1000000.0,
+    "missing": [
+     "step_up_start",
+     "maturity"
+    ]
+   }
+  ]
+ }
+}
