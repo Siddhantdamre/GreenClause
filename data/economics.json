@@ -1,0 +1,85 @@
+{
+  "_about": "Cash terms of the consequence, per instrument id. Collected 2026-12-20 under EXP-2026-12-20-MONEY (PREREG sha256 b519c7d7...), at most 3 fetches per bond. Kept apart from the specs so the frozen spec hashes do not change. A field not found within budget is absent, never guessed.",
+  "HO01": {
+    "currency": "EUR", "notional": 700000000, "coupon_pct": 3.5, "frequency": 1,
+    "maturity": "2029-05-29", "step_up_pct": 0.125, "step_up_start": "2025-05-29",
+    "sources": {
+      "notional, coupon, maturity": {"quote": "EUR700,000,000 3.500 per cent. Sustainability-Linked Bonds due 29 May 2029 (cover); interest payable annually in arrear on 29 May in each year, commencing on 29 May 2024 (Condition 3(a))", "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2023/autres/Prospectus_Sustainability-Linked-Bond_2029_1685440891.pdf"},
+      "step_up": {"quote": "the applicable Interest Rate shall be equal to the Original Interest Rate plus 0.125 per cent. per annum (Condition 3(b)(i)); applies from the Interest Period following the one containing the Target Observation Date (31 December 2024), the period 29 May 2024 - 29 May 2025 contains the TOD, so the stepped rate accrues from 29 May 2025 (four interest periods, first stepped payment 29 May 2026)", "url": "https://www.legrand.com/sites/default/files/Documents_PDF_Legrand/Finance/2023/autres/Prospectus_Sustainability-Linked-Bond_2029_1685440891.pdf"}
+    }
+  },
+  "HO02": {
+    "currency": "GBP", "notional": 300000000, "coupon_pct": 2.0,
+    "maturity": "2032-03-31", "step_up_pct": 0.125, "step_up_start": "2024-09-30",
+    "sources": {
+      "notional, maturity, coupon": {"quote": "The GBP300m SLB will mature on 31st March 2032 ... giving a coupon of 2.00%", "url": "https://www.lqgroup.org.uk/-/media/files/investor-updates/lq-slb-update-march-24.pdf"},
+      "step_up": {"quote": "increasing from 2.00% to 2.125% from 30th September 2024 until maturity", "url": "https://www.lqgroup.org.uk/-/media/files/investor-updates/lq-slb-update-march-24.pdf"}
+    },
+    "notes": ["Payment frequency not stated in the source; the engine assumes annual. The total owed does not depend on it."]
+  },
+  "HO03": {
+    "currency": "EUR", "notional": 160000000, "maturity": "2026-09-03",
+    "premium_pct": 0.75, "premium_date": "2026-09-03",
+    "sources": {
+      "notional": {"quote": "The Total Nominal Amount as at the First Issue Date is EUR 160,000,000 (framework up to EUR 250,000,000)", "url": "https://www.bewi.com/wp-content/uploads/2021/09/Terms-and-Conditions.pdf"},
+      "maturity": {"quote": "Maturity Date means 3 September 2026", "url": "https://www.bewi.com/wp-content/uploads/2021/09/Terms-and-Conditions.pdf"},
+      "premium": {"quote": "in any other case, 100.75 per cent. of the Nominal Amount together with accrued but unpaid Interest (Clause 9.1.1); call prices +0.75% if the SPT is missed", "url": "https://www.bewi.com/wp-content/uploads/2021/09/Terms-and-Conditions.pdf"}
+    },
+    "notes": ["Notional is the first-issue amount; later taps up to EUR 250m, if any, were not checked."]
+  },
+  "HO11": {
+    "currency": "EUR", "notional": 1250000000, "coupon_pct": 0.875, "maturity": "2026-06-29",
+    "premium_date": "2026-06-29",
+    "premium_pct_by_missed": {"1": 0.125, "2": 0.25, "3": 0.375},
+    "sources": {
+      "notional, maturity": {"quote": "EUR1,250,000,000 0.875 per cent. Sustainability-Linked Bonds due 29 June 2026; Premium Payment Date means the 2026 Bonds Maturity Date", "url": "https://www.loreal-finance.com/system/files/2022-03/L%27Or%C3%A9al%20-%20Prospectus%20%28final%20with%20approval%29%2810229383257.1%29_2.pdf"},
+      "premium": {"quote": "0.375 per cent. of the principal amount for each 2026 Bond if the Issuer has (i) met none [of the SPTs]; 0.250% if one met; 0.125% if two met (Condition 5, via WebFetch summary)", "url": "https://www.loreal-finance.com/system/files/2022-03/L%27Or%C3%A9al%20-%20Prospectus%20%28final%20with%20approval%29%2810229383257.1%29_2.pdf"}
+    }
+  },
+  "NF33": {
+    "currency": "JPY", "notional": 10000000000, "donation_pct": 0.1, "donation_years": 1, "donation_date": "2025-09-29",
+    "sources": {
+      "notional": {"quote": "第33回無担保社債 発行額 100億円 発行年限 5年", "url": "https://www.orico.co.jp/company/sustainability/esginfo/23/"},
+      "donation": {"quote": "寄付総額 3,000万円（サステナビリティ・リンク・ボンド発行総額300億円×0.1％）; 実施日 2025年9月29日 (33rd and 35th bonds together)", "url": "https://www.orico.co.jp/company/sustainability/esginfo/23/"}
+    }
+  },
+  "NF40": {
+    "currency": "JPY", "notional": 20000000000, "donation_pct": 0.1, "donation_years": 1, "donation_date": "2025-09-29",
+    "sources": {
+      "notional": {"quote": "Orient Corporation (Orico) 35th unsecured bond (2nd SLB) 2023-07, JPY20bn (spec instrument field); total SLB issue JPY30bn with the 33rd bond's JPY10bn", "url": "https://www.orico.co.jp/company/sustainability/esginfo/23/"},
+      "donation": {"quote": "寄付総額 3,000万円（サステナビリティ・リンク・ボンド発行総額300億円×0.1％）; 実施日 2025年9月29日", "url": "https://www.orico.co.jp/company/sustainability/esginfo/23/"}
+    }
+  },
+  "F207": {
+    "currency": "EUR", "notional": 500000000, "coupon_pct": 7.0, "frequency": 1,
+    "maturity": "2028-05-22", "step_up_pct": 0.25, "step_up_start": "2026-05-22",
+    "sources": {
+      "notional, coupon, maturity": {"quote": "EUR500m 7.000% Sustainability-Linked Bonds due 22 May 2028 (spec instrument field)", "url": "https://www.eramet.com/wp-content/uploads/2026/04/2026-04-22-Eramet-PR-Notice-to-bondholders.pdf"},
+      "step_up": {"quote": "Original Rate increases by 0.250% per annum ... 7.250% from and including 22 May 2026", "url": "https://www.eramet.com/wp-content/uploads/2026/04/2026-04-22-Eramet-PR-Notice-to-bondholders.pdf"}
+    },
+    "notes": ["Annual coupon assumed (French-law EUR bond, rate quoted per annum from an anniversary date)."]
+  },
+  "F205": {
+    "currency": "EUR", "notional": 600000000, "coupon_pct": 3.25, "frequency": 1,
+    "maturity": "2028-11-02", "step_up_pct": 0.25, "step_up_start": "2025-11-02",
+    "sources": {
+      "terms": {"quote": "EUR600m 3.250% Sustainability-Linked Notes due 2 Nov 2028; +0.25% p.a. on interest payment dates 2 Nov 2026, 2027 and maturity if a Sustainability Trigger Event occurs", "url": "https://www.pernod-ricard.com:443/sites/default/files/inline-files/FR001400DOV0.pdf"}
+    }
+  },
+  "NF05": {
+    "currency": "JPY", "notional": 20000000000, "donation_pct": 0.1, "donation_years": 3,
+    "sources": {
+      "notional": {"quote": "ANA Holdings 42nd bond (SLB) 2021-06, JPY20bn (spec instrument field)", "url": "https://www.ana.co.jp/group/csr/basic_approach/linkedbonds/"},
+      "donation": {"quote": "2項目以上が未達成の場合 ... 社債発行額の0.1% × 3年 (FY2024-2026) を寄付", "url": "https://www.ana.co.jp/group/csr/basic_approach/linkedbonds/"}
+    },
+    "notes": ["Donation dates within FY2024-2026 not stated, so no present value is computed."]
+  },
+  "HO15": {
+    "currency": "USD", "notional": 400000000, "coupon_pct": 5.5, "step_up_pct": 0.25,
+    "sources": {
+      "notional, coupon": {"quote": "Shui On Development $400 million sustainability-linked bonds offering (Davis Polk deal page title); Shui On 5.500% 06/26 (USD) XS2358225477 (BondbloX listing title). Search-result titles only, pages not opened within budget.", "url": "https://www.davispolk.com/experience/shui-development-400-million-sustainability-linked-bonds-offering"},
+      "step_up": {"quote": "a step-up of 0.25% in coupon payments to the investor ... from the first day of the next interest period immediately following the target observation date until maturity of the bond", "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/shui-on-land-sustainability-linked-bond-framework-second-party-opinion.pdf"}
+    },
+    "notes": ["Maturity day and step-up start date not confirmed within budget, so only cash per year is computed. A listing title gives June 2026 as maturity."]
+  }
+}
