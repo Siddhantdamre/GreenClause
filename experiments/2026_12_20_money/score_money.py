@@ -26,7 +26,8 @@ frame = {}
 for line in (F2 / "frame_raw.txt").read_text().splitlines():
     if line and not line.startswith("#"):
         iss, isin, d, nom, ccy, typ, venue = line.split("|")
-        frame[isin] = (iss, float(nom.replace(" ", "").replace(",", ".")), ccy)
+        nom = nom.replace(" ", "").replace("\u202f", "").replace(",", ".")
+        frame[isin] = (iss, float(nom) if nom else None, ccy)
 
 last = {}
 for line in (F2 / "collection_log.jsonl").read_text().splitlines():
@@ -53,7 +54,7 @@ for key, r in last.items():
         continue
     nom = frame.get(isin)
     bonds.append(dict(key=key, isin=isin, judgeable=judgeable, likely_future="likely FUTURE" in note,
-                      nominal=nom[1] if nom else None, ccy=nom[2] if nom else None))
+                      nominal=nom[1] if nom and nom[1] is not None else None, ccy=nom[2] if nom else None))
 
 
 def money_share(rows, fx_all):
