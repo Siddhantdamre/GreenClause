@@ -94,5 +94,18 @@ class Invariants(unittest.TestCase):
         self.assertEqual(payee("mandatory_redemption"), "other")
 
 
+class Cli(unittest.TestCase):
+    def test_price_and_portfolio_run(self):
+        import contextlib, io
+        from greenclause.cli import main
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(main(["price", "NF05"]), 0)
+            self.assertEqual(main(["portfolio"]), 0)
+        out = buf.getvalue()
+        self.assertIn("headline reading misassigns: JPY 60,000,000", out)
+        self.assertIn("EUR 3,500,000", out)
+
+
 if __name__ == "__main__":
     unittest.main()
