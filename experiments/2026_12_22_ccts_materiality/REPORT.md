@@ -127,5 +127,25 @@ work doing this. That is not proof that none exists.
 - The foreign rules were read through a web reader, not from the original files.
 - Tonnes use baseline-year output.
 
+## Similar tools
+
+Searched on 22 December 2026, after the checker was built. Close relatives exist:
+
+- [Ekodama's soil-carbon calculator](https://www.ekodama.pro/insights/soil-carbon-detection-limits)
+  is the closest. It compares a claimed gain with the minimum detectable
+  difference and gives the years or samples needed to clear it.
+- [US EPA Tech Note 7](https://www.epa.gov/sites/default/files/2016-05/documents/tech_notes_7_dec_2013_mdc.pdf)
+  sets out "minimum detectable change" for water monitoring, and asks whether a
+  plan can detect the change expected. It gives formulas, not a tool.
+- [Seqana's calculator](https://www.seqana.com/resources/mdd-sample-size-calculator)
+  gives the soil samples needed for a chosen detectable difference.
+- Energy-savings software reports the uncertainty of savings
+  ([nmecr](https://rdrr.io/github/kW-Labs/nmecr/man/calculate_savings_and_uncertainty.html), seen in search results only).
+
+All of these start from sampling or model noise. None found starts from the
+error an audit rule allows, or works across fields. So the checker is a new
+combination of known parts, not a new kind of calculator. The search was in
+English, through a search engine, and could have missed tools.
+
 A public checker built from this rule is in `promise_check/index.html`. The test
 of that rule outside carbon markets is in `REPORT_3_other_domains.md`.
