@@ -95,6 +95,7 @@ class Autopilot:
         assert day == len(self.days), "days must arrive in order"
         self.days.append(dict(day=day, cost=cost, co2=co2, discomfort=discomfort, temp=temp, dew=dew, sun=sun,
                               type=daytype(weekday, holiday), on=self.plan[day], tripped=tripped))
+        self.ledger.add("day", **{k: v for k, v in self.days[-1].items()})
         if day % SEASON_DAYS == SEASON_DAYS - 1: self._judge()
 
     def _effect(self, rows, key, on, level=0.95):
