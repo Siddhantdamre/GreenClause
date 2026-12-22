@@ -5,7 +5,8 @@ Each season (13 weeks):
   prove  10 weeks  the chosen package runs 5 days in 7; 2 random days a week go back
                    to the old settings, so there is always a fair comparison
 Every knob on the list is a known energy-saving measure, so a knob stays unless the
-trial points against it. Trying picks. Proving uses new days only, so a lucky pick cannot prove itself.
+trial points against it. Trying picks. While proving, a weekly comfort
+check can drop a change but never add one. Proving uses new days only, so a lucky pick cannot prove itself.
 The bill adds up every proving season, good or bad, and charges for the low end of
 the range. If the low end is not above zero, there is no bill. A season in which
 comfort was not protected is never charged for.
@@ -98,7 +99,9 @@ class Autopilot:
         self.days.append(dict(day=day, cost=cost, co2=co2, discomfort=discomfort, temp=temp, dew=dew, sun=sun,
                               type=daytype(weekday, holiday), on=self.plan[day], tripped=tripped))
         self.ledger.add("day", **{k: v for k, v in self.days[-1].items()})
-        if day % SEASON_DAYS == SEASON_DAYS - 1: self._judge()
+        d = day % SEASON_DAYS
+        if d == SEASON_DAYS - 1: self._judge()
+        elif d >= TRY_DAYS + 6 and (d - TRY_DAYS) % 7 == 6: self._guard()
 
     def _expected(self, rows, key):
         i = rows[0]["day"]; lead = self.days[i - 1:i] if i else []      # the day before, for the building's thermal memory
@@ -110,6 +113,33 @@ class Autopilot:
 
     def _arr(self, rows, key): return np.array([r[key] for r in rows])
 
+    def _comfort(self, rows) -> np.ndarray:
+        """Extra discomfort from each knob, in points. A building shut at weekends has only 15
+        occupied days in a trial, so the model is small: level, outdoor temperature, one term per knob."""
+        occ = [r for r in rows if r["discomfort"] is not None]
+        if len(occ) < len(self.knobs) + 4: return np.full(len(self.knobs), np.inf)     # cannot tell: do not touch
+        t = self._arr(occ, "temp")
+        X = np.column_stack([np.ones(len(occ)), t - t.mean(), self._arr(occ, "on")])
+        return np.linalg.lstsq(X, self._arr(occ, "discomfort"), rcond=None)[0][2:]
+
+    def _guard(self):
+        """Once a week while proving: if days on the new settings are less comfortable than the
+        limit allows, drop the change that looked most uncomfortable, from tomorrow on."""
+        s = self.seasons[-1]; rows = self.days[s["start"] + TRY_DAYS:]
+        now = next((r["on"] for r in reversed(rows) if any(r["on"])), None)
+        since = s.get("guard_from", 0)                      # judge the package that is running, not the one before it
+        occ = [r for r in rows[since:] if r["discomfort"] is not None]
+        new = [r["discomfort"] for r in occ if any(r["on"])]
+        old = [r["discomfort"] for r in rows if r["discomfort"] is not None and not any(r["on"])]
+        if now is None or len(new) < 3 or len(old) < 2: return
+        extra = float(np.mean(new) - np.mean(old))
+        if extra <= self.limits.comfort_points: return
+        harm = {i: s["trial"][i]["discomfort"] for i, v in enumerate(now) if v}
+        i = max(harm, key=harm.get); start = len(self.days)
+        for d in range(start, len(self.plan)): self.plan[d] = [0 if j == i else v for j, v in enumerate(self.plan[d])]
+        s["guard_from"] = len(rows); s.setdefault("dropped", []).append(self.knobs[i].kind)
+        self.ledger.add("comfort", season=s["season"], from_day=start, dropped=self.knobs[i].kind, extra=extra)
+
     def _pick(self):
         s = self.seasons[-1]; rows = self.days[s["start"]:s["start"] + TRY_DAYS]
         k = len(self.knobs); pkg = [0] * k; report = []
@@ -117,16 +147,18 @@ class Autopilot:
             on = self._arr(rows, "on")
             base = self._arr(rows, "cost").mean()
             c, g = self._effect(rows, "cost", on), self._effect(rows, "co2", on)
-            occ = [r for r in rows if r["discomfort"] is not None]
-            q = fit(self._arr(occ, "discomfort"), self._arr(occ, "on"), self._arr(occ, "temp"),
-                    self._arr(occ, "type")) if len(occ) >= k + 12 else None
+            q = self._comfort(rows)
             for i, kn in enumerate(self.knobs):
                 saves = c["effect"][i] < self.limits.drop_se * c["se"][i] and g["effect"][i] < self.limits.drop_se * g["se"][i]
-                comfy = q is None or q["effect"][i] <= self.limits.comfort_points / 2
-                pkg[i] = int(saves and comfy)
+                pkg[i] = int(saves)
                 report.append(dict(knob=kn.kind, cost_pct=100 * c["effect"][i] / base, se_pct=100 * c["se"][i] / base,
-                                   discomfort=None if q is None else float(q["effect"][i]), picked=pkg[i],
-                                   why="picked" if pkg[i] else "comfort" if saves else "seems to add cost or carbon"))
+                                   discomfort=float(q[i]), picked=pkg[i],
+                                   why="picked" if pkg[i] else "seems to add cost or carbon"))
+            # Small harms add up, so the whole package has to fit in half the comfort limit.
+            # The most uncomfortable change goes first.
+            while sum(max(q[i], 0.0) for i in range(k) if pkg[i]) > self.limits.comfort_points / 2:
+                i = max((i for i in range(k) if pkg[i]), key=lambda i: q[i])
+                pkg[i] = 0; report[i].update(picked=0, why="comfort")
         s.update(package=pkg, trial=report)
         self.ledger.add("pick", season=s["season"], package=pkg, trial=report)
 

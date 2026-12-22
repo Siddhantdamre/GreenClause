@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evenkeel"
-version = "0.2.0"
+version = "0.3.0"
 description = "Finds, tries, proves and keeps energy savings in large buildings"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "scipy>=1.11"]

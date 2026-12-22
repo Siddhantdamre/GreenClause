@@ -111,3 +111,26 @@ def test_a_season_that_hurt_comfort_is_not_billed():
     p, _ = building([-60, -30, 0], 1); full = p.statement()["billable"]
     p.seasons[1]["result"]["status"] = "saves, but comfort not protected"; s = p.statement()
     assert s["billable"] < full * 0.85 and s["seasons"] == 4
+
+def run_shut_at_weekends(discomfort):
+    """Seven knobs and only 15 occupied days per trial, like an office or a school."""
+    r = random.Random(4); p = Autopilot([Knob(k) for k in ("zone_cooling_setpoint", "zone_heating_setpoint", "setback",
+        "supply_air_temp", "chilled_water_temp", "hot_water_temp", "fan_schedule")], 4)
+    for d in range(SEASON_DAYS):
+        on = p.settings(d); wk = d % 7; T = 15 + r.gauss(0, 3)
+        bad = 2 + discomfort(d, on) + r.gauss(0, .3)
+        c = 1000 - 30 * sum(on) + r.gauss(0, 5)
+        p.record(d, cost=c, co2=c, discomfort=bad if wk < 5 else None, temp=T, weekday=wk)
+    return p
+
+def test_comfort_is_checked_when_the_building_shuts_at_weekends():
+    p = run_shut_at_weekends(lambda d, on: 6 * on[1])
+    s = p.seasons[0]
+    assert s["package"][1] == 0 and s["trial"][1]["why"] == "comfort" and sum(s["package"]) >= 4
+
+def test_weekly_guard_drops_a_change_that_turns_uncomfortable_later():
+    p = run_shut_at_weekends(lambda d, on: (0.4 if d < TRY_DAYS else 9) * on[2])    # looks nearly harmless in the trial
+    s = p.seasons[0]
+    assert s["package"][2] == 1 and "setback" in s["dropped"]
+    assert not any(x["on"][2] for x in p.days[-28:]) and p.ledger.verify()
+    assert any(e["kind"] == "comfort" for e in p.ledger.entries)
