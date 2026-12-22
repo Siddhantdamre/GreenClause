@@ -14,3 +14,10 @@
 4. Textile 2026-27 targets were missing from the first run of H2 (1 of 32). They
    were then added from the official January gazette, giving 11 of 208. The
    verdict did not change.
+5. G.S.R. 794(E) was later read on the official gazette site. It prints 0.3658 for
+   TXTOE095DN where January printed 0.2409. The later value is now used
+   (`data/sept2026_t2_corrections.txt`). Held-out 2026-27 required cut moves from
+   1.925 to 1.897 Mt; no count, share or verdict changed. It also prints output
+   28118 for TXTOE064RJ against 28117 in January; this was left as it is.
+6. W1 was first reported as 4 of 4. Completing the frame gives 4 of 6. CORSIA is
+   kept apart because it has no yearly tightening; with it the count is 5 of 7.

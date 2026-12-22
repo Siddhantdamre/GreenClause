@@ -1,0 +1,12 @@
+programme,type,tightening_pct_min,tightening_pct_max,tolerance_pct_max,tolerance_pct_min,note
+India CCTS,intensity,0.86,0.86,2,2,median first-year cut
+Canada OBPS,intensity,0,2,5,2,2% tolerance from 500 kt
+Alberta TIER,intensity,2,2,5,2,2% tolerance from 500 kt
+EU ETS,cap,4.3,4.3,5,2,cap rate; product benchmarks fall 0.3 to 2.5
+UK ETS,cap,9.2,9.2,5,2,average 2026 to 2030 from about 77.4 Mt to about 49 Mt; yearly table not found
+California,cap,5.3,11.2,5,5,2026 to 2027 budget: 254.0 to 240.6 Mt in the 2019 table; about 225.6 after the 2026 amendments (secondary source)
+CORSIA,offset baseline,0,0,5,2,baseline fixed at 85% of 2019 so the measure does not really apply; tolerance from UK SI 2021/534
+Australia Safeguard,intensity,4.9,4.9,,,audit determination gives no percentage
+China ETS,intensity,0.1,1.0,,,power benchmarks 2025 to 2026; tolerance not found
+Korea ETS,cap,,,,,neither number found in readable public text
+New Zealand ETS,cap,,,,,industrial allocation falls 1 point a year but no cap rate or tolerance was confirmed

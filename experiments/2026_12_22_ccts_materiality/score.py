@@ -43,6 +43,9 @@ def load():
     if p.exists():
         t2 = dict(l.strip().split("|") for l in open(p))
         for x in held: x["t2"] = float(t2[x["code"]])
+    fix = dict(l.strip().split("|") for l in open(D/"sept2026_t2_corrections.txt") if not l.startswith("#"))
+    for x in held:
+        if x["code"] in fix: x["t2"] = float(fix[x["code"]])
     ref = [l.strip().split("|") for l in open(D/"refinery_2026_27_in_force.txt") if not l.startswith("#")]
     out = {x["code"]: x["output"] for x in held}
     ref = [dict(code=a, output=out[a], base=float(b), t2=float(c)) for a, b, c in ref]

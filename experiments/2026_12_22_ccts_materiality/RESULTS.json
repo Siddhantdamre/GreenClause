@@ -105,9 +105,9 @@
   ],
   "no_cut_required": 2,
   "median_cut_pct": 4.97,
-  "required_cut_Mt": 1.925,
+  "required_cut_Mt": 1.897,
   "tolerance_Mt": 0.776,
-  "tolerance_over_cut": 0.4,
+  "tolerance_over_cut": 0.41,
   "do_nothing_false_pass_pct_sd1": 1.0
  },
  "first_schedule_2026_27": {
@@ -135,7 +135,7 @@
   ],
   "no_cut_required": 11,
   "median_cut_pct": 3.92,
-  "required_cut_Mt": 14.01,
+  "required_cut_Mt": 13.982,
   "tolerance_Mt": 7.951,
   "tolerance_over_cut": 0.57,
   "do_nothing_false_pass_pct_sd1": 1.6
@@ -150,7 +150,7 @@
   ],
   "no_cut_required": 2,
   "median_cut_pct": 6.85,
-  "required_cut_Mt": 1.196,
+  "required_cut_Mt": 1.168,
   "tolerance_Mt": 0.365,
   "tolerance_over_cut": 0.31,
   "do_nothing_false_pass_pct_sd1": 1.2
