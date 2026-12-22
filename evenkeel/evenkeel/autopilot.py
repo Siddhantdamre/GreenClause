@@ -7,7 +7,8 @@ Each season (13 weeks):
 Every knob on the list is a known energy-saving measure, so a knob stays unless the
 trial points against it. Trying picks. Proving uses new days only, so a lucky pick cannot prove itself.
 The bill adds up every proving season, good or bad, and charges for the low end of
-the range. If the low end is not above zero, there is no bill.
+the range. If the low end is not above zero, there is no bill. A season in which
+comfort was not protected is never charged for.
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ from .stats import History, fit, total
 
 TRY_DAYS, SEASON_DAYS = 21, 91
 OFF_DAYS_PER_WEEK = 2
+UNCOMFORTABLE = "saves, but comfort not protected"
 
 
 @dataclass
@@ -98,11 +100,12 @@ class Autopilot:
         self.ledger.add("day", **{k: v for k, v in self.days[-1].items()})
         if day % SEASON_DAYS == SEASON_DAYS - 1: self._judge()
 
+    def _expected(self, rows, key):
+        i = rows[0]["day"]; lead = self.days[i - 1:i] if i else []      # the day before, for the building's thermal memory
+        return self.models[key].predict(lead + rows)[len(lead):]
+
     def _effect(self, rows, key, on, level=0.95):
-        exp = None
-        if key in self.models:      # the day before is needed for the building's thermal memory
-            i = rows[0]["day"]; lead = self.days[i - 1:i] if i else []
-            exp = self.models[key].predict(lead + rows)[len(lead):]
+        exp = self._expected(rows, key) if key in self.models else None
         return fit(self._arr(rows, key), on, self._arr(rows, "temp"), self._arr(rows, "type"), level, exp)
 
     def _arr(self, rows, key): return np.array([r[key] for r in rows])
@@ -138,7 +141,11 @@ class Autopilot:
             # setting gets its own term and the saving counts both.
             before = self.days[rows[0]["day"] - 1]["on"]
             first = sum(b for b, p in zip(before, s["package"]) if p) / sum(s["package"])
-            prev = np.r_[first, on[:-1]]; both = np.column_stack([on, prev]); w = [n, prev.sum()]
+            prev = np.r_[first, on[:-1]]
+            # A change saves more on some days than others, so the saving may vary with temperature and
+            # with expected use. Centring on the days it ran makes the first term their average.
+            vary = [t] + ([self._expected(rows, "cost")] if self.models else [])
+            both = np.column_stack([on, prev] + [on * (v - (v * on).sum() / n) for v in vary]); w = [n, prev.sum()] + [0] * len(vary)
             c, cse, clo, chi = total(self._effect(rows, "cost", both), w, self.limits.level)
             g, gse, _, _ = total(self._effect(rows, "co2", both), w, self.limits.level)
             saved, low, high = -c, -chi, -clo
@@ -146,7 +153,7 @@ class Autopilot:
             q = fit([rows[i]["discomfort"] for i in oi], on[oi], t[oi], dt[oi], 0.90)
             old = self._arr(rows, "cost").sum() + saved
             proven = low > 0; comfy = q["hi"][0] <= self.limits.comfort_points
-            status = ("proven" if comfy else "saves, but comfort not protected") if proven else \
+            status = ("proven" if comfy else UNCOMFORTABLE) if proven else \
                      "costs more" if high < 0 else "not proven"
             out = dict(status=status, days_on=n, saved=saved, low=low, high=high, old_cost=old,
                        saved_pct=100 * saved / old, se=cse,
@@ -161,8 +168,11 @@ class Autopilot:
         z = NormalDist().inv_cdf(0.5 + self.limits.level / 2)
         saved, se = sum(x["saved"] for x in r), sum(x["se"] ** 2 for x in r) ** 0.5
         co2, cse = sum(x["co2_saved"] for x in r), sum(x["co2_se"] ** 2 for x in r) ** 0.5
+        # The bill leaves out savings from any season in which comfort was not protected.
+        paid = [x for x in r if x["status"] != UNCOMFORTABLE]
+        bill = sum(x["saved"] for x in paid) - z * sum(x["se"] ** 2 for x in paid) ** 0.5
         low = saved - z * se; days = sum(x["days_on"] for x in r)
         old = sum(x["old_cost"] for x in r if x["days_on"])
         return dict(seasons=len(r), season_verdicts=[x["status"] for x in r], days_on=days, saved=saved, low=low, high=saved + z * se,
-                    old_cost=old, saved_pct=100 * saved / old if old else 0.0, billable=max(low, 0.0), proven=bool(low > 0),
+                    old_cost=old, saved_pct=100 * saved / old if old else 0.0, billable=max(bill, 0.0), proven=bool(low > 0),
                     co2_saved=co2, co2_low=co2 - z * cse, spent=sum(d["cost"] for d in self.days), ledger_ok=self.ledger.verify())

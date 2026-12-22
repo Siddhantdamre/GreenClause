@@ -7,7 +7,7 @@ import os
 import tempfile
 
 from .autopilot import Autopilot, daytype
-from .knobs import discover
+from .knobs import discover, write_value
 
 NEED = ("cost", "co2", "temp", "weekday")
 
@@ -55,15 +55,14 @@ class Site:
         return self.plan()
 
 
-async def apply_plan(site: Site, port) -> list[tuple]:
-    """Write today's settings; anything not in the plan goes back to the building."""
-    out = []; on = {p for c in site.plan()["change"] for p in c["points"]}
+async def apply_plan(site: Site, port, occupied: bool = True) -> list[tuple]:
+    """Write the settings for now; call it every hour. Points not in the plan go back to the building."""
+    out = []; on = site.pilot.settings(site.today)
+    active = {p for k, o in zip(site.knobs, on) if o for p in k.points}
     try:
-        for k in site.knobs:
-            if k.kind == "fan_schedule": continue        # needs the building's schedule object; set by the operator for now
-            for p in k.points:
-                if p in on: out.append((p, *await port.hold(p, k.apply)))
-                elif p in port.held: await port.release(p)
+        for p in sorted({p for k in site.knobs for p in k.points}):
+            if p in active: out.append((p, *await port.hold(p, lambda v, p=p: write_value(site.knobs, on, p, v, occupied))))
+            elif p in port.held: await port.release(p)
     except Exception:
         await port.release_all(); raise
     return out

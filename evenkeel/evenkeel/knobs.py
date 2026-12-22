@@ -26,13 +26,14 @@ def _words(p: dict) -> str:
 
 # kind -> (step, unit, label, limits on the value actually written)
 CATALOGUE = {
-    "zone_cooling_setpoint": (+1.0, "degC", "Cool occupied rooms to 1 degree warmer", (20.0, 25.5)),
-    "zone_heating_setpoint": (-1.0, "degC", "Heat occupied rooms to 1 degree cooler", (19.5, 24.0)),
-    "supply_air_temp": (+2.0, "degC", "Send out air 2 degrees warmer", (10.0, 18.0)),
+    "zone_cooling_setpoint": (+1.5, "degC", "Cool occupied rooms to 1.5 degrees warmer", (20.0, 25.5)),
+    "zone_heating_setpoint": (-1.5, "degC", "Heat occupied rooms to 1.5 degrees cooler", (19.5, 24.0)),
+    "setback": (0.0, "degC", "Let temperatures drift while nobody is in", (16.0, 28.0)),
+    "supply_air_temp": (+3.0, "degC", "Send out air 3 degrees warmer", (10.0, 18.0)),
     "chilled_water_temp": (+2.0, "degC", "Make chilled water 2 degrees warmer", (5.0, 12.0)),
     "hot_water_temp": (-12.0, "degC", "Make heating water 12 degrees cooler", (55.0, 90.0)),
     "condenser_water_temp": (-3.0, "degC", "Let cooling towers run 3 degrees colder", (18.0, 32.0)),
-    "fan_schedule": (-1.0, "h", "Start the fans 1 hour later", (0.0, 1.0)),
+    "fan_schedule": (0.0, "on/off", "Run fans only when people are in, plus one hour before", (0.0, 1.0)),
 }
 
 
@@ -46,17 +47,42 @@ class Knob:
     @property
     def label(self): return CATALOGUE[self.kind][2]
 
-    def apply(self, base: float) -> float:
-        """Value to write when the knob is on, given what the building would do anyway."""
+    def apply(self, base: float, occupied: bool = True, kind: str | None = None) -> float:
+        """Value to write when the knob is on, given what the building would do anyway.
+
+        occupied: people are in now or within the hour. kind: for setback, which setpoint this is.
+        """
         lo, hi = CATALOGUE[self.kind][3]
-        if self.kind == "fan_schedule":
-            raise ValueError("fan schedules are shifted in time, not offset")
+        if self.kind == "fan_schedule": return base if occupied else 0.0
+        if self.kind == "setback":
+            if occupied: return base
+            return max(base, hi) if kind == "zone_cooling_setpoint" else min(base, lo)
         # Unoccupied setbacks are already at or beyond the target: leave them alone.
         if self.kind == "zone_cooling_setpoint" and base >= hi: return base
         if self.kind == "zone_heating_setpoint" and base <= lo: return base
         v = base + self.step
         # Clamp only in the direction of travel, and never move the wrong way.
         return max(base, min(v, hi)) if self.step > 0 else min(base, max(v, lo))
+
+
+def write_value(knobs: list[Knob], on: list[int], point: str, base: float, occupied: bool) -> float:
+    """What to write to one point today, with every active knob that touches it applied in turn."""
+    kind = next((k.kind for k in knobs if point in k.points and k.kind != "setback"), None)
+    v = base
+    for k, o in zip(knobs, on):
+        if o and point in k.points: v = k.apply(v, occupied, kind)
+    return v
+
+
+def busy_hours(history: list[dict]) -> dict:
+    """For each day type, the hours when people are normally in, plus one hour before (from last year)."""
+    out = {}
+    top = max((max(d["people"]) for d in history), default=0)
+    for t in ("week", "sat", "sun"):
+        rows = [d["people"] for d in history if d["type"] == t]
+        used = [bool(top and rows and sum(r[h] for r in rows) / len(rows) > 0.05 * top) for h in range(24)]
+        out[t] = [used[h] or (h < 23 and used[h + 1]) for h in range(24)]
+    return out
 
 
 def discover(points: list[dict]) -> tuple[list[Knob], list[dict]]:
@@ -77,4 +103,6 @@ def discover(points: list[dict]) -> tuple[list[Knob], list[dict]]:
         else:
             k = found.setdefault(p["kind"], Knob(p["kind"]))
             if p["name"] not in k.points: k.points.append(p["name"])
+    both = [p for k in ("zone_cooling_setpoint", "zone_heating_setpoint") if k in found for p in found[k].points]
+    if both: found["setback"] = Knob("setback", both)
     return [found[k] for k in CATALOGUE if k in found], refused

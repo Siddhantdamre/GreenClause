@@ -11,10 +11,9 @@ import os
 import random
 import re
 import tempfile
-from collections import deque
 
 from .autopilot import Autopilot, daytype
-from .knobs import Knob, discover
+from .knobs import Knob, busy_hours, discover, write_value
 
 PRICE = {"elec": 0.13, "gas": 0.040}       # USD per kWh; round US commercial figures, change per site
 CARBON = {"elec": 0.37, "gas": 0.181}      # kg CO2 per kWh
@@ -111,11 +110,23 @@ def prepare(idf, epw, out):
     return dict(knobs=knobs, refused=refused, schedules=names, loads=sorted(loads & set(names)), zones=zones)
 
 
-def run(idf, epw, controller, change=None, workdir=None):
+def neglected_values(objs) -> dict:
+    """What each schedule would hold if someone had switched off its timer: occupied values day and night."""
+    out = {}
+    for o in objs:
+        if o[0].lower() == "schedule:compact":
+            v = [float(o[i + 1]) for i, f in enumerate(o[:-1]) if re.match(r"until", f, re.I) and re.match(r"^-?[\d.]+$", o[i + 1])]
+            if v: out[o[1].lower()] = v
+    return out
+
+
+def run(idf, epw, controller, change=None, workdir=None, neglect=False, hours=None):
     """Simulate one year. controller(day) -> on/off list; controller may also have .record.
 
     change: (day, factor) multiplies people, lights and equipment from that day on,
     like a tenant moving in or out. Returns the daily log.
+    neglect: fans and room setpoints run at daytime values around the clock, a common fault.
+    hours: busy_hours() table, needed by the knobs that act when the building is empty.
     """
     from pyenergyplus.api import EnergyPlusAPI
     tmp = tempfile.TemporaryDirectory(dir=workdir); w = tmp.name
@@ -123,7 +134,12 @@ def run(idf, epw, controller, change=None, workdir=None):
     if hasattr(controller, "begin"): controller.begin(knobs)
     api = EnergyPlusAPI(); st = api.state_manager.new_state(); ex, rt = api.exchange, api.runtime
     rt.set_console_output_status(st, False)
-    kn_of = {p.lower(): i for i, k in enumerate(knobs) for p in k.points}
+    kind_of = {p.lower(): k.kind for k in knobs for p in k.points if k.kind != "setback"}
+    point = {p.lower(): p for k in knobs for p in k.points}; vals = neglected_values(parse(idf))
+    stuck = {}
+    for low, kind in kind_of.items() if neglect else ():
+        if low in vals and kind in ("fan_schedule", "zone_heating_setpoint"): stuck[low] = max(vals[low])
+        elif low in vals and kind == "zone_cooling_setpoint": stuck[low] = min(vals[low])
     for low, (n, _) in info["schedules"].items(): ex.request_variable(st, "Schedule Value", n + "__base")
     for v in SITE: ex.request_variable(st, v, "Environment")
     for z in info["zones"]:
@@ -136,7 +152,7 @@ def run(idf, epw, controller, change=None, workdir=None):
         for low, (n, typ) in info["schedules"].items():
             a = ex.get_actuator_handle(s, typ, "Schedule Value", n); b = ex.get_variable_handle(s, "Schedule Value", n + "__base")
             if a < 0 or b < 0: raise RuntimeError(f"no handle for {n}")
-            H["act"].append((low, a, b, deque(maxlen=60)))
+            H["act"].append((low, a, b))
         H["t"], H["dew"], H["sun"] = (ex.get_variable_handle(s, v, "Environment") for v in SITE)
         H["z"] = []
         for z in info["zones"]:
@@ -158,15 +174,14 @@ def run(idf, epw, controller, change=None, workdir=None):
         if "act" not in H: setup(s)
         d = ex.day_of_year(s) - 1
         if cur["day"] != d:
-            cur.update(day=d, on=controller(d), e=0.0, g=0.0, t=[], dew=0.0, sun=0.0, bad=0.0, occ=0.0, wd=(ex.day_of_week(s) + 5) % 7, trip=False,
+            cur.update(day=d, on=controller(d), e=0.0, g=0.0, t=[], dew=0.0, sun=0.0, bad=0.0, occ=0.0, wd=(ex.day_of_week(s) + 5) % 7, trip=False, ppl=[],
                        hol=ex.holiday_index(s) in (1, 2) or ex.day_of_week(s) == 8)
             assert len(cur["on"]) == len(knobs)
-        n1h = H["n"]
-        for low, a, b, hist in H["act"]:
-            v = ex.get_variable_value(s, b); hist.append(v); i = kn_of.get(low)
-            if i is not None and cur["on"][i] and not cur["trip"]:
-                v = (0.0 if v > 0 and len(hist) > n1h and min(list(hist)[-n1h - 1:]) <= 0 else v) if knobs[i].kind == "fan_schedule" \
-                    else knobs[i].apply(v)
+        t = daytype(cur["wd"], cur["hol"]); busy = hours is None or hours[t][min(ex.hour(s), 23)]
+        for low, a, b in H["act"]:
+            v = stuck.get(low, None)
+            if v is None: v = ex.get_variable_value(s, b)
+            if low in point and any(cur["on"]) and not cur["trip"]: v = write_value(knobs, cur["on"], point[low], v, busy)
             if change and low in info["loads"] and d >= change[0]: v *= change[1]
             ex.set_actuator_value(s, a, v)
 
@@ -177,7 +192,7 @@ def run(idf, epw, controller, change=None, workdir=None):
         cur["t"].append(ex.get_variable_value(s, H["t"]))
         cur["dew"] += ex.get_variable_value(s, H["dew"]); cur["sun"] += ex.get_variable_value(s, H["sun"])
         if len(cur["t"]) % H["n"] == 0:      # rooms are read once an hour, as building systems usually log them
-            worst = 0
+            worst = 0; cur["ppl"].append(sum(ex.get_variable_value(s, b) for _, b in H["z"]))
             for a, b in H["z"]:
                 if ex.get_variable_value(s, b) > 0.05:
                     T = ex.get_variable_value(s, a); cur["occ"] += 1
@@ -189,7 +204,7 @@ def run(idf, epw, controller, change=None, workdir=None):
             r = dict(day=cur["day"], weekday=cur["wd"], on=list(cur["on"]), elec=cur["e"], gas=cur["g"],
                      cost=cur["e"] * PRICE["elec"] + cur["g"] * PRICE["gas"], co2=cur["e"] * CARBON["elec"] + cur["g"] * CARBON["gas"],
                      temp=sum(cur["t"]) / len(cur["t"]), dew=cur["dew"] / len(cur["t"]), sun=cur["sun"] / len(cur["t"]),
-                     holiday=cur["hol"], discomfort=100 * cur["bad"] / cur["occ"] if cur["occ"] else None,
+                     holiday=cur["hol"], people=cur["ppl"], discomfort=100 * cur["bad"] / cur["occ"] if cur["occ"] else None,
                      tripped=cur["trip"])
             r["type"] = daytype(r["weekday"], r["holiday"])
             log.append(r)

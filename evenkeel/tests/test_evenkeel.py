@@ -2,7 +2,7 @@ import copy, json, math, random
 import numpy as np
 import pytest
 from evenkeel.autopilot import Autopilot, SEASON_DAYS, TRY_DAYS, daytype
-from evenkeel.knobs import Knob, discover
+from evenkeel.knobs import Knob, busy_hours, discover, write_value
 from evenkeel.ledger import Ledger
 from evenkeel.stats import History, fit, total
 
@@ -82,16 +82,32 @@ def test_protected_points_are_refused():
            dict(name="CLGSETP_SCH_BathCorrMechKitchen", kind="zone_cooling_setpoint", serves=""),
            dict(name="HVACOperationSchd", kind="fan_schedule", serves="VAV_1 Availability Manager"),
            dict(name="CLGSETP", kind="zone_cooling_setpoint", serves="Office_1")]
-    k, r = discover(pts); assert [x.kind for x in k] == ["zone_cooling_setpoint", "fan_schedule"] and k[0].points == ["CLGSETP"] and len(r) == 2
+    k, r = discover(pts); assert [x.kind for x in k] == ["zone_cooling_setpoint", "setback", "fan_schedule"] and k[0].points == ["CLGSETP"] and len(r) == 2
 
 def test_clinical_rooms_block_central_plant():
     pts = [dict(name="CLG", kind="zone_cooling_setpoint", serves="ICU_Flr_2"), dict(name="CW", kind="chilled_water_temp", serves="CoolSys1"),
            dict(name="ADMIN", kind="zone_cooling_setpoint", serves="Lobby")]
-    k, r = discover(pts); assert [x.points for x in k] == [["ADMIN"]]
+    k, r = discover(pts); assert [x.points for x in k] == [["ADMIN"], ["ADMIN"]]
 
 def test_points_run_by_another_program_are_left_alone():
     k, r = discover([dict(name="CLG", kind="zone_cooling_setpoint", serves="Office", driven=True)]); assert not k and "another program" in r[0]["reason"]
 
 def test_steps_stay_in_limits_and_never_go_the_wrong_way():
     c, h, sa = Knob("zone_cooling_setpoint"), Knob("zone_heating_setpoint"), Knob("supply_air_temp")
-    assert c.apply(24) == 25 and c.apply(26.7) == 26.7 and h.apply(21) == 20 and h.apply(15.6) == 15.6 and sa.apply(17) == 18 and sa.apply(19) == 19
+    assert c.apply(24) == 25.5 and c.apply(26.7) == 26.7 and h.apply(21) == 19.5 and h.apply(15.6) == 15.6 and sa.apply(17) == 18 and sa.apply(19) == 19
+
+def test_empty_building_rules():
+    k = [Knob("zone_cooling_setpoint", ["C"]), Knob("zone_heating_setpoint", ["H"]), Knob("setback", ["C", "H"]), Knob("fan_schedule", ["F"])]
+    on = [1, 1, 1, 1]; w = lambda p, b, occ: write_value(k, on, p, b, occ)
+    assert (w("C", 24, True), w("C", 24, False), w("H", 21, True), w("H", 21, False)) == (25.5, 28.0, 19.5, 16.0)
+    assert (w("F", 1, True), w("F", 1, False)) == (1, 0) and write_value(k, [0] * 4, "C", 24, False) == 24
+    assert w("H", 15.6, False) == 15.6 and w("C", 30, False) == 30      # already further back: leave it
+
+def test_busy_hours_starts_an_hour_early():
+    day = [0] * 8 + [10] * 10 + [0] * 6; h = busy_hours([dict(type="week", people=day), dict(type="sun", people=[0] * 24)])
+    assert h["week"] == [False] * 7 + [True] * 11 + [False] * 6 and not any(h["sun"])
+
+def test_a_season_that_hurt_comfort_is_not_billed():
+    p, _ = building([-60, -30, 0], 1); full = p.statement()["billable"]
+    p.seasons[1]["result"]["status"] = "saves, but comfort not protected"; s = p.statement()
+    assert s["billable"] < full * 0.85 and s["seasons"] == 4

@@ -56,10 +56,13 @@ def test_bacnet_against_a_real_protocol_stack(tmp_path):
         try:
             for d in range(8):
                 on = {p for c in site.plan()["change"] for p in c["points"]}; await apply_plan(site, port); seen |= on
-                assert await port.read("CLG") == pytest.approx(25.0 if "CLG" in on else 24.0)
-                assert await port.read("SAT") == pytest.approx(14.8 if "SAT" in on else 12.8, abs=1e-4)
+                cool = any(c["kind"] == "zone_cooling_setpoint" for c in site.plan()["change"])      # setback does nothing while occupied
+                assert await port.read("CLG") == pytest.approx(25.5 if cool else 24.0)
+                assert await port.read("SAT") == pytest.approx(15.8 if "SAT" in on else 12.8, abs=1e-4)
                 site.finish_day(**row(d, r))
             assert seen == {"CLG", "SAT"}
+            await apply_plan(site, port, occupied=False)
+            if any(c["kind"] == "setback" for c in site.plan()["change"]): assert await port.read("CLG") == 28.0
             await port.hold("CLG", lambda v: v + 1); await port.hold("CLG", lambda v: v + 1); assert await port.read("CLG") == 25.0     # does not creep
             with pytest.raises(PermissionError): await port.hold("DHW", lambda v: v - 5)
             from bacpypes3.pdu import Address; from bacpypes3.primitivedata import ObjectIdentifier

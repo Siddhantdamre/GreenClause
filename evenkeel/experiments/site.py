@@ -1,23 +1,29 @@
 """One building, one climate, one scenario: the four runs every score is built from.
 
-usage: site.py MODEL WEATHER.epw SCENARIO(stable|change) SEED OUT.json
+neglected = the change scenario in a building whose timers were switched off: fans and
+room setpoints run at daytime values around the clock.
+
+usage: site.py MODEL WEATHER.epw SCENARIO(stable|change|neglected) SEED OUT.json
 """
 import json, os, random, sys, tempfile, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import numpy as np
 from evenkeel import sim
 from evenkeel.autopilot import SEASON_DAYS, TRY_DAYS
+from evenkeel.knobs import busy_hours
 from evenkeel.stats import History
 
 idf, epw, scen, seed, out = sys.argv[1:6]; seed = int(seed); t0 = time.time()
 tmp = tempfile.mkdtemp(); r = random.Random(f"{os.path.basename(idf)}{os.path.basename(epw)}{seed}")
 wx2 = sim.second_year(epw, os.path.join(tmp, "y2.epw"), seed)
 # Change event: on a random day, people, lights and equipment move by 10 to 30 %, up or down.
-change = (r.randint(60, 300), 1 + r.choice([-1, 1]) * r.uniform(0.10, 0.30)) if scen == "change" else None
-y1 = sim.run(idf, epw, sim.Fixed(0))["days"]                       # last year, old settings: everyone may use it
-old = sim.run(idf, wx2, sim.Fixed(0), change)["days"]              # this year untouched: the truth, shown to nobody
-allon = sim.run(idf, wx2, sim.Fixed(1), change)                    # this year, every change made at once
-P = sim.Piloted(seed, history=y1); auto = sim.run(idf, wx2, P, change)["days"]
+change = (r.randint(60, 300), 1 + r.choice([-1, 1]) * r.uniform(0.10, 0.30)) if scen != "stable" else None
+bad = scen == "neglected"
+y1 = sim.run(idf, epw, sim.Fixed(0), neglect=bad)["days"]          # last year, old settings: everyone may use it
+hrs = busy_hours(y1)
+old = sim.run(idf, wx2, sim.Fixed(0), change, neglect=bad)["days"]              # this year untouched: the truth, shown to nobody
+allon = sim.run(idf, wx2, sim.Fixed(1), change, neglect=bad, hours=hrs)                    # this year, every change made at once
+P = sim.Piloted(seed, history=y1); auto = sim.run(idf, wx2, P, change, neglect=bad, hours=hrs)["days"]
 tot = lambda d, k: float(sum(x[k] for x in d))
 def comfort(d):
     v = [x["discomfort"] for x in d if x["discomfort"] is not None]; return float(np.mean(v))
