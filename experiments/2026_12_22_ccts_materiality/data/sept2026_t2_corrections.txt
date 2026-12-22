@@ -1,0 +1,3 @@
+# 2026-27 targets that G.S.R. 794(E) (Sept 2026) prints differently from the January 2026 gazette
+# source: https://egazette.gov.in/WriteReadData/2026/276352.pdf (January printed 0.2409)
+TXTOE095DN|0.3658
