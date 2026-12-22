@@ -1,4 +1,4 @@
-"""Score version 2's held-out runs against PREREG_2.md. usage: score2.py RUNS_DIR OUT.json"""
+"""Score held-out runs against PREREG_2.md or PREREG_3.md. usage: score2.py RUNS_DIR OUT.json [2|3]"""
 import glob, json, os, sys
 import numpy as np
 rng = np.random.default_rng(20261223)
@@ -22,8 +22,9 @@ for sc in ("change", "neglected"):
         year_median=med("ek_year"), year_lo=float(np.percentile(bm, 2.5)), year_hi=float(np.percentile(bm, 97.5)), year_min=A("ek_year").min(), year_max=A("ek_year").max(), co2_median=med("ek_co2"),
         comfort_ok=int((A("ek_comfort") <= 2).sum()), comfort_median=med("ek_comfort"), comfort_worst=A("ek_comfort").max(), allon_median=med("ba_true"), allon_comfort_ok=int((A("ba_comfort") <= 2).sum()), allon_comfort_median=med("ba_comfort"))
 a, b = out["change"], out["neglected"]
-out["verdicts"] = {"1 claims": bool(a["diff_hi"] < 0 and b["diff_hi"] < 0), "2 no overbilling": a["overbilled"] + b["overbilled"] <= 4, "3 neglected >= 8 %": b["year_median"] >= 8,
-                   "4 well run >= 2 %": a["year_median"] >= 2, "5 comfort": a["comfort_ok"] + b["comfort_ok"] >= 43}
+most_over, least_comfy = {"2": (4, 43), "3": (3, 27)}[sys.argv[3] if len(sys.argv) > 3 else "2"]
+out["verdicts"] = {"1 claims": bool(a["diff_hi"] < 0 and b["diff_hi"] < 0), "2 no overbilling": a["overbilled"] + b["overbilled"] <= most_over, "3 neglected >= 8 %": b["year_median"] >= 8,
+                   "4 well run >= 2 %": a["year_median"] >= 2, "5 comfort": a["comfort_ok"] + b["comfort_ok"] >= least_comfy}
 out["ledgers_ok"] = sum(r["ledger_ok"] for r in rows); out["rows"] = rows
 json.dump(out, open(sys.argv[2], "w"), indent=1)
 for r in rows: print(f"{r['site']} {r['model'][7:24]:17} {r['weather'][:12]:12} {r['scenario']:9} | EK {r['ek_claim']:5.1f} [{r['ek_low']:5.1f},{r['ek_high']:5.1f}] true {r['ek_true']:5.1f} bill {r['ek_bill']:4.1f} year {r['ek_year']:5.1f} comf {r['comfort_old']:.1f}{r['ek_comfort']:+.1f} | BA {r['ba_claim']:6.1f} true {r['ba_true']:5.1f} comf {r['ba_comfort']:+.1f}")
