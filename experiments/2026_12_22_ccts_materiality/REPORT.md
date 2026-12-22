@@ -99,6 +99,10 @@ Jonas and Nilsson 2007, doi:10.1007/s11267-006-9113-7, cited from that report an
 not opened). [Dineen, Lupton and Allen 2026](https://www.emerald.com/sampj/article/17/7/26/1357587/Firms-largely-ignore-uncertainty-when-disclosing)
 note that small yearly cuts claimed by firms may sit inside unreported uncertainty.
 
+**In energy efficiency it is already a working rule.** The IPMVP protocol asks for
+savings of at least twice their standard error
+([NSW guide, section 1.2.6](https://www.energy.nsw.gov.au/sites/default/files/2023-09/Measurement_and_Verification_Guide_Module2_Aug_2023.pdf)).
+
 **What appears to be new** is the use of the *legal audit tolerance* instead of
 scientific uncertainty, plant by plant, in a market with binding targets, plus a
 tool that gives the figure a plant must report. The searches found no earlier
@@ -122,3 +126,6 @@ work doing this. That is not proof that none exists.
   textile 2026-27 target (TXTOE095DN, 0.2409 to 0.3658); no share changed.
 - The foreign rules were read through a web reader, not from the original files.
 - Tonnes use baseline-year output.
+
+A public checker built from this rule is in `promise_check/index.html`. The test
+of that rule outside carbon markets is in `REPORT_3_other_domains.md`.

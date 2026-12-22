@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Can this promise be proven?</title>
+<meta name="claude:search" content="A calculator that tests whether a measured promise, such as an emissions cut, could ever be proven. Enter the starting figure, the promised change and the error the audit allows. It says whether someone who changed nothing could still pass, and what would fix it. White page with a red headline tab, a live number line and worked examples from carbon, water, food and shipping rules.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#f1f4f5);--mute:light-dark(#4d5a61,#a9b8bf);--red:light-dark(#c8100b,#ff7a70);--tab:#e3120b;--slate:light-dark(#2e6f8e,#7cc0de);--pane:light-dark(#e3ecf0,#1b2930);--field:light-dark(#fff,#10191e);--rule:light-dark(#7d8c94,#61747d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.top{padding-top:0}.tab{width:56px;height:18px;background:var(--tab);margin-bottom:22px}
+h1,h2,.say{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(25px,3vw,34px);margin-bottom:14px}
+h3{font-size:17px;margin:0 0 4px}p{max-width:68ch;margin:0 0 12px}.lead{font-size:17px;margin:12px 0 22px}
+.pane{background:var(--pane)}a{color:var(--slate)}small,.hint{color:var(--mute);font-size:14px;line-height:1.4}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--pane)}
+.form,.out{padding:clamp(16px,2.5vw,30px)}.out{border-left:1px solid var(--rule)}
+label{display:block;font-weight:600;font-size:15px}label .hint{font-weight:400;display:block}
+.f{margin-bottom:14px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);min-height:44px}
+input[type=number],input[type=text],select{width:100%;background:var(--field);border:1px solid var(--rule);border-radius:2px;padding:8px 10px;margin-top:5px}
+input[type=range]{width:100%;accent-color:var(--slate)}
+button{background:var(--field);border:1px solid var(--rule);border-radius:2px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.say{font-size:clamp(26px,3.4vw,40px)}.no{color:var(--red)}.yes{color:var(--slate)}
+svg{display:block;width:100%;height:150px;margin:16px 0 6px}svg text{font:14px Inter,system-ui,sans-serif;fill:var(--ink)}
+.fix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:14px 0;border-top:1px solid var(--rule);padding-top:14px}
+.fix b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:25px;line-height:1.15}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:6px 24px;padding:15px 0;border-top:1px solid var(--rule);align-items:center}
+.bar{height:14px;background:var(--slate);margin:2px 0}.bar.err{background:var(--tab)}
+.bars{font-size:14px;line-height:1.35}.v{font-weight:600}
+@media(max-width:820px){.tool,.cols,.row{grid-template-columns:minmax(0,1fr)}.out{border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:480px){.fix{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style></head><body>
+<div class="band top"><div class="in"><div class="tab"></div>
+<h1>Can this promise be proven?</h1>
+<p class="lead">Every audit allows some error. If the promised change is smaller than that error, someone who changed nothing can still pass. Enter any measured promise to see which kind it is.</p>
+<div class="picks" id="picks" role="group" aria-label="Examples"></div>
+<div class="tool">
+<form class="form" id="form">
+<div class="f two"><label for="dir">The promise is to<select id="dir"><option value="down">cut a figure</option><option value="up">raise a figure</option></select></label>
+<label for="unit">Unit<input type="text" id="unit" maxlength="24"></label></div>
+<div class="f two"><label for="start">Starting figure<input type="number" id="start" step="any" min="0"></label>
+<label for="change">Promised change, %<input type="number" id="change" step="any" min="0"></label></div>
+<div class="f two"><label for="years">Years to get there<input type="number" id="years" step="any" min="0"></label>
+<label for="err">Error the audit allows, ±%<input type="number" id="err" step="any" min="0"></label></div>
+<div class="f"><label for="err0">Error in the starting figure, ±%<span class="hint">Use 0 if the rules fix it by law.</span><input type="number" id="err0" step="any" min="0"></label></div>
+<div class="f"><label for="rep">How much of the error is the same every year? <span id="repv"></span><span class="hint">The same meter reading 3% high both times cancels out. Leave at 0% if you don’t know.</span><input type="range" id="rep" min="0" max="100" step="5"></label></div>
+</form>
+<div class="out" aria-live="polite">
+<div class="say" id="say"></div><p id="why" style="margin-top:10px"></p>
+<svg id="line" role="img" aria-label="Number line"></svg>
+<div id="fixes"></div>
+<p id="full"></p><p class="hint" id="note"></p>
+<button type="button" id="copy">Copy this result</button>
+</div></div></div></div>
+
+<div class="band pane"><div class="in"><h2>Who would use it</h2><div class="cols">
+<div><h3>People writing a target</h3><p>Regulators and companies can check, before a target is signed, that meeting it will mean something. If it won’t, the fixes show how far to move.</p></div>
+<div><h3>People paying for a result</h3><p>Lenders, funders and buyers can ask for a tighter audit, or a check over more years, before money depends on the answer.</p></div>
+<div><h3>People judging a claim</h3><p>Auditors, journalists and citizens can tell “the target was met” apart from “something changed”.</p></div></div></div></div>
+
+<div class="band"><div class="in"><h2>Six carbon markets: four have the gap, two don’t</h2>
+<p>One year’s promised change against the largest error the audit allows. When the red bar is as long or longer, a plant that did nothing could pass.</p>
+<div id="world"></div>
+<p class="hint" style="margin-top:14px">Eleven markets were chosen in advance. Australia, China, Korea and New Zealand are missing a public number, and aviation’s CORSIA has no yearly tightening. The largest plants in Canada, Alberta and the EU face a 2% limit, which narrows or closes the gap. The UK rate is an average for 2026 to 2030. In markets that cap total emissions, an error costs money in proportion and does not flip a pass to a fail.</p>
+<p class="hint">Sources: <a href="https://beeindia.gov.in/WriteReadData/RTF1984/RTF-PDF-d9cc8e301df47417_1776057016.pdf">India</a> (section 6, clauses 12 and 18), <a href="https://gazette.gc.ca/rp-pr/p2/2023/2023-11-22/html/sor-dors240-eng.html">Canada</a>, <a href="https://www.ieta.org/uploads/wp-content/2025/09/IETA-Business-brief-Alberta-19Sept.pdf">Alberta rate</a> and <a href="https://open.alberta.ca/dataset/26b45734-4765-41cf-965c-ec945a6e4581/resource/c7aebb2e-b865-4f25-9b09-764f486169f1/download/epa-tier-standard-validation-verification-and-audit-version-5-2.pdf">error</a>, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52025DC0735">EU rate</a>, <a href="https://www.legislation.gov.uk/eur/2018/2067/article/23/data.pdf">EU and UK error</a>, California regulation 17 CCR 95102 and its budget table.</p></div></div>
+
+<div class="band pane"><div class="in"><h2>Outside carbon, it works only with a second question</h2>
+<p>Six other promises were fixed in advance and then looked up. The sums could be done for four. In two of those the plain answer misleads, because the error cancels or averages out. That is why the checker asks how much of the error repeats.</p>
+<div id="other"></div></div></div>
+
+<div class="band"><div class="in"><h2>What it cannot tell you</h2><div class="cols">
+<div><h3>Whether anyone cheated</h3><p>It shows what the rules would let through, in the worst case. Real errors are usually smaller, and auditors should have known errors corrected.</p></div>
+<div><h3>Promises without two numbers</h3><p>It needs a starting figure and a stated error. “Net zero one day” has neither. A yes-or-no promise, such as opening a plant, needs no such check.</p></div>
+<div><h3>Whether the target is good</h3><p>A provable target can still be too weak, or met by moving the problem elsewhere.</p></div></div>
+<h2 style="margin-top:34px">Where the idea comes from</h2>
+<p>The principle is not new. Energy engineers already expect savings to be <a href="https://www.energy.nsw.gov.au/sites/default/files/2023-09/Measurement_and_Verification_Guide_Module2_Aug_2023.pdf">at least twice their standard error</a>. Climate scientists compared <a href="https://rcin.org.pl/ibsys//Content/109533/PDF/RB-2009-34.pdf">countries’ Kyoto cuts with inventory uncertainty</a> in the 2000s. This page applies the same test to the error that audit rules allow, for any measured promise. The India figures come from a count of 262 plants checked against the official gazette.</p></div></div>
+
+<script id="core">
+function check(p){
+  const keep=1-p.repeats/100,m=p.err/100*keep,m0=p.err0/100*keep,c=p.change/100,s=p.start,down=p.dir==='down';
+  if(!(s>0&&c>0&&p.years>0&&m>=0&&m<1&&m0>=0&&m0<1)||(down&&c>=1))return null;
+  const target=down?s*(1-c):s*(1+c), idle=down?s*(1-m0)/(1+m):s*(1+m0)/(1-m);
+  const need=down?1-idle/s:idle/s-1, provable=down?target<idle-1e-12*s:target>idle+1e-12*s;
+  const maxM=down?s*(1-m0)/target-1:1-s*(1+m0)/target, report=down?target*(1-m0)/(1+m):target*(1+m0)/(1-m);
+  const pace=c/p.years;let n=Math.floor(need/pace+1e-9)+1;if(down&&n*pace>=1)n=null;
+  return{provable,target,idle,need:100*need,maxErr:keep<=0?null:100*maxM/keep,years:n,report};
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),F=['dir','unit','start','change','years','err','err0','rep'];
+const E=[
+ ['India, first year',['down','t CO2 per t',1,.86,1,2,0,0],'The middle plant of 262 with a 2025-26 target. The starting figure is fixed by law.'],
+ ['India, two years',['down','t CO2 per t',1,3.92,2,2,0,0],'The middle plant of 488 with a 2026-27 target. Judging two years closes most of the gap.'],
+ ['UK carbon cap',['down','Mt CO2',77.4,9.2,1,5,0,0],'Average yearly fall in the cap from 2026 to 2030.'],
+ ['Water leaks, England',['down','million litres a day',2621,1.8,1,8,8,0],'The yearly fall needed to halve leakage by 2050. Regulator guidance puts leakage estimates at ±8 to 12%. The method is the same each year, so try raising the last slider.'],
+ ['Sugar in one food',['down','g per 100 g',25,5,1,20,0,0],'The first-year goal of England’s sugar programme, against the error EU guidance allows on a label.'],
+ ['Fuel for ships, EU',['down','g CO2 per MJ',91.16,2,1,5,0,100],'A ship burning one fuel: an error in litres does not change emissions per unit of energy, so it cancels. Set the last slider to 0% to see the misleading answer.'],
+ ['Clean power share',['up','% of supply',40,10,3,3,3,0],'A made-up example of a promise to raise a figure.']];
+let note='',cur=0,last='';
+const n=(x,d)=>{const a=Math.abs(x);d=d??(a>=1000?0:a>=100?1:a>=10?2:a>=1?3:4);return x.toLocaleString('en',{maximumFractionDigits:d})};
+const above=x=>n((Math.floor(x*100+1e-9)+1)/100,2),below=x=>n((Math.ceil(x*100-1e-9)-1)/100,2);
+$('picks').innerHTML=E.map((e,i)=>`<button type="button" id="ex${i}">${e[0]}</button>`).join('');
+const read=()=>({dir:$('dir').value,start:+$('start').value,change:+$('change').value,years:+$('years').value,err:+$('err').value,err0:+$('err0').value,repeats:+$('rep').value});
+function put(i){E[i][1].forEach((v,k)=>$(F[k]).value=v);cur=i;note=E[i][2];draw()}
+function line(p,r){
+  const W=$('line').clientWidth||320,down=p.dir==='down',a=down?r.idle:p.start,b=down?p.start:r.idle;
+  let lo=Math.min(a,r.target),hi=Math.max(b,r.target),g=(hi-lo)||p.start*.02;lo-=g*.12;hi+=g*.12;
+  const X=v=>10+(v-lo)/(hi-lo)*(W-20),t=X(r.target),col=r.provable?'var(--slate)':'var(--tab)';
+  const lab=(x,y,s)=>{const w=s.length*7.6;return `<text x="${Math.max(4,Math.min(W-w-4,x-w/2))}" y="${y}">${s}</text>`};
+  $('line').innerHTML=`<rect x="${X(a)}" y="58" width="${Math.max(2,X(b)-X(a))}" height="34" fill="var(--rule)" opacity=".55"/>
+  <line x1="10" x2="${W-10}" y1="92" y2="92" stroke="var(--ink)"/><line x1="${t}" x2="${t}" y1="30" y2="100" stroke="${col}" stroke-width="5"/>
+  ${lab(t,20,'Target '+n(r.target))}${lab(X(p.start),114,'Start '+n(p.start))}${lab((X(a)+X(b))/2,140,'Grey: what a do-nothing report could show')}`;
+  $('line').setAttribute('aria-label',`Target ${n(r.target)}. A do-nothing report could show anything from ${n(a)} to ${n(b)}.`);
+}
+function draw(){
+  const p=read(),r=check(p),u=$('unit').value.trim(),un=u?' '+u:'';$('repv').textContent=p.repeats+'%';
+  E.forEach((e,i)=>$('ex'+i).setAttribute('aria-pressed',i===cur));$('note').textContent=note;
+  const bad=!r;$('line').style.display=bad?'none':'';$('copy').hidden=bad;
+  if(bad){$('say').className='say';$('say').textContent='Check the numbers.';$('why').textContent='The starting figure, change and years must be above zero. Errors must be under 100%, and so must a cut.';$('fixes').innerHTML='';$('full').textContent='';return}
+  const down=p.dir==='down',verb=down?'cut':'rise';
+  $('say').className='say '+(r.provable?'yes':'no');
+  $('say').textContent=r.provable?'Yes. Meeting it proves something changed.':'No. Doing nothing could still pass.';
+  $('why').textContent=r.provable
+   ?`With no change at all, the ${down?'lowest':'highest'} figure the audit could let through is ${n(r.idle)}${un}. The target of ${n(r.target)} is beyond that.`
+   :`With no change at all, the audit could let through a figure as ${down?'low':'high'} as ${n(r.idle)}${un}. That already meets the target of ${n(r.target)}.`;
+  const e=r.maxErr;
+  $('fixes').innerHTML=r.provable?'':`<h3>Any one of these would fix it</h3><div class="fix"><div>Promise more<b>${above(r.need)}% or more</b><small>${verb} instead of ${n(p.change)}%</small></div><div>Audit more tightly<b>${e===null?'any':e>.01?'±'+below(e)+'% or less':'not enough'}</b><small>${e>.01||e===null?'instead of ±'+n(p.err)+'%':'the starting figure’s own error is too large'}</small></div><div>Judge a longer period<b>${r.years?r.years+' years':'no length works'}</b><small>${r.years?'at the same yearly pace':'at this pace'}</small></div></div>`;
+  $('full').textContent=`To prove the whole target was met, and not just that something changed, the report must show ${n(r.report)}${un} or ${down?'lower':'higher'}.`;
+  line(p,r);
+  last=`${$('say').textContent}\nPromise: ${verb} of ${n(p.change)}% from ${n(p.start)}${un} over ${n(p.years)} year(s). Audit error allowed: ±${n(p.err)}%. Error in starting figure: ±${n(p.err0)}%. Share of error that repeats: ${p.repeats}%.\n${$('why').textContent}\n`+(r.provable?'':`Fixes: ${verb} of ${above(r.need)}% or more; `+(e>.01?`audit error of ±${below(e)}% or less; `:'')+(r.years?`or judge ${r.years} years.`:'')+'\n')+$('full').textContent;
+}
+const W=[['India CCTS','0.86% median first-year cut',.86,2,'Gap'],['Canada federal','0 to 2% a year',2,5,'Gap'],['Alberta TIER','2% a year',2,5,'Gap'],['EU ETS','cap falls 4.3% a year',4.3,5,'Gap for small and mid-size plants'],['California','budget falls 5.3%, or about 11% after 2026 changes',5.3,5,'No gap'],['UK ETS','cap falls about 9% a year',9.2,5,'No gap']];
+$('world').innerHTML=W.map(w=>`<div class="row"><div><h3>${w[0]}</h3><small>${w[1]}</small></div><div class="bars"><div class="bar" style="width:${w[2]*8.5}%"></div>Promised ${w[2]}%<div class="bar err" style="width:${w[3]*8.5}%"></div>Error allowed ${w[3]}%</div><div class="v ${w[4][0]==='G'?'no':'yes'}">${w[4]}</div></div>`).join('');
+const O=[
+ ['Water leaks, England','1.8% a year is needed; estimates are ±8 to 12%.','One year proves nothing. Halving by 2050 would.','<a href="https://www.gov.uk/government/publications/water-resources-2025-2026-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2025-to-2026-analysis-of-the-water-industrys-annual-water-resources-performance">target</a>, <a href="https://www.ofwat.gov.uk/wp-content/uploads/2018/03/Reporting-guidance-leakage.pdf">error</a>'],
+ ['Sugar in food, England','5% in year one, 20% in all; labels may be 20% out.','For one product, year one proves nothing. Across thousands of products errors average out, so the national figure is safer.','<a href="https://health.ec.europa.eu/document/download/e1afc002-55e3-4ed4-925e-e7c45b673681_en">target</a>, <a href="https://food.ec.europa.eu/system/files/2016-10/labelling_nutrition-vitamins_minerals-guidance_tolerances_1212_en.pdf">error</a>'],
+ ['Ship fuel, EU','2% from 2025, 6% from 2030; audit limit 5%.','Looks unprovable, but errors in fuel quantity largely cancel in a per-unit figure.','<a href="https://gesetze.legal/eu/vo_eu_2023_1805/4">target</a>, <a href="https://transport.ec.europa.eu/document/download/3b32fff7-c4c0-482c-8882-1ff8bf43648d_en?filename=Guidance_on_verification_for_the_FuelEU_Maritime_Regulation.pdf">error</a>'],
+ ['Global Methane Pledge','30% by 2030; a cautious estimate puts global error at −55% to +93%.','Not provable from totals alone, though part of the error repeats each year.','<a href="https://www.globalmethanepledge.org/">target</a>, <a href="https://acp.copernicus.org/articles/21/5655/2021/acp-21-5655-2021.html">error</a>'],
+ ['Building energy savings','No single target; the rule is about savings in general.','Already solved: the field expects savings to exceed their error.','<a href="https://www.nrel.gov/docs/fy02osti/31505.pdf">guideline</a>'],
+ ['Sustainability-linked bonds','Emission cuts of 7 to 60% in the bonds checked.','No audit error is stated. A 7% cut needs an error under about 7.5%.','project data']];
+$('other').innerHTML=O.map(o=>`<div class="row"><h3>${o[0]}</h3><div>${o[1]}</div><div>${o[2]} <small>(${o[3]})</small></div></div>`).join('');
+E.forEach((e,i)=>$('ex'+i).onclick=()=>put(i));
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',e=>{if(e.target.id!=='unit'&&e.isTrusted){cur=-1;note=''}draw()});
+$('copy').onclick=async()=>{let t='Copied';try{await navigator.clipboard.writeText(last)}catch{t='Copying was blocked'}$('copy').textContent=t;setTimeout(()=>$('copy').textContent='Copy this result',1800)};
+put(0);const ro=new ResizeObserver(draw);ro.observe($('form'));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
