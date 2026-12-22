@@ -96,19 +96,19 @@
   "do_nothing_false_pass_pct_sd1": 17.8
  },
  "H2_heldout_2026_27": {
-  "n": 32,
-  "inside": 1,
-  "share_pct": 3.1,
+  "n": 208,
+  "inside": 11,
+  "share_pct": 5.3,
   "wilson95": [
-   0.6,
-   15.7
+   3.0,
+   9.2
   ],
-  "no_cut_required": 0,
-  "median_cut_pct": 3.55,
-  "required_cut_Mt": 0.72,
-  "tolerance_Mt": 0.406,
-  "tolerance_over_cut": 0.56,
-  "do_nothing_false_pass_pct_sd1": 0.3
+  "no_cut_required": 2,
+  "median_cut_pct": 4.97,
+  "required_cut_Mt": 1.925,
+  "tolerance_Mt": 0.776,
+  "tolerance_over_cut": 0.4,
+  "do_nothing_false_pass_pct_sd1": 1.0
  },
  "first_schedule_2026_27": {
   "n": 280,
@@ -125,20 +125,35 @@
   "tolerance_over_cut": 0.59,
   "do_nothing_false_pass_pct_sd1": 2.1
  },
- "ALL_final_with_2026_27_excl_textiles": {
-  "n": 312,
-  "inside": 26,
-  "share_pct": 8.3,
+ "ALL_final_2026_27": {
+  "n": 488,
+  "inside": 36,
+  "share_pct": 7.4,
   "wilson95": [
-   5.8,
-   11.9
+   5.4,
+   10.0
   ],
-  "no_cut_required": 9,
-  "median_cut_pct": 3.39,
-  "required_cut_Mt": 12.805,
-  "tolerance_Mt": 7.581,
-  "tolerance_over_cut": 0.59,
-  "do_nothing_false_pass_pct_sd1": 1.9
+  "no_cut_required": 11,
+  "median_cut_pct": 3.92,
+  "required_cut_Mt": 14.01,
+  "tolerance_Mt": 7.951,
+  "tolerance_over_cut": 0.57,
+  "do_nothing_false_pass_pct_sd1": 1.6
+ },
+ "textiles_2026_27": {
+  "n": 173,
+  "inside": 10,
+  "share_pct": 5.8,
+  "wilson95": [
+   3.2,
+   10.3
+  ],
+  "no_cut_required": 2,
+  "median_cut_pct": 6.85,
+  "required_cut_Mt": 1.196,
+  "tolerance_Mt": 0.365,
+  "tolerance_over_cut": 0.31,
+  "do_nothing_false_pass_pct_sd1": 1.2
  },
  "steel_draft_2026_27": {
   "n": 255,

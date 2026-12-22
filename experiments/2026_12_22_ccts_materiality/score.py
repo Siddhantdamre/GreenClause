@@ -39,6 +39,10 @@ def load():
         p = l.strip().split("|")
         held.append(dict(code=p[0], output=float(p[1]), base=float(p[2]),
                          t1=None if p[3] == "-" else float(p[3]), t2=float(p[4]) if len(p) > 4 else None))
+    p = D/"jan2026_t2_official.txt"      # written by check_gazette.py
+    if p.exists():
+        t2 = dict(l.strip().split("|") for l in open(p))
+        for x in held: x["t2"] = float(t2[x["code"]])
     ref = [l.strip().split("|") for l in open(D/"refinery_2026_27_in_force.txt") if not l.startswith("#")]
     out = {x["code"]: x["output"] for x in held}
     ref = [dict(code=a, output=out[a], base=float(b), t2=float(c)) for a, b, c in ref]
@@ -51,6 +55,7 @@ def main():
     # G.S.R. 794(E), Sept 2026, removed the 2025-26 target for refineries and textiles
     held_force = [x for x in held if x["code"][:3] not in ("REF", "TXT")]
     force = seen + held_force
+    textile = [x for x in held if x["code"].startswith("TXT")]
     res = {
       "rows": {"first_schedule": len(seen), "jan2026": len(held), "expected_jan2026": 208},
       "anomalies_target_above_base": [x["code"] for s in (seen, held, ref, steel) for x in s
@@ -60,9 +65,10 @@ def main():
       "exploratory_first_schedule_2025_26": summary(seen, "t1"),
       "ALL_in_force_2025_26": summary(force, "t1"),
       "sensitivity_m1": summary(force, "t1", .01), "sensitivity_m5": summary(force, "t1", .05),
-      "H2_heldout_2026_27": summary(held_force+ref, "t2"),
+      "H2_heldout_2026_27": summary(held_force+ref+textile, "t2"),
       "first_schedule_2026_27": summary(seen, "t2"),
-      "ALL_final_with_2026_27_excl_textiles": summary(force+ref, "t2"),
+      "ALL_final_2026_27": summary(force+ref+textile, "t2"),
+      "textiles_2026_27": summary(textile, "t2"),
       "steel_draft_2026_27": summary(steel, "t2"),
       "by_sector_2025_26_in_force": {s: summary([x for x in force if x["code"].startswith(s)], "t1")
                                      for s in ("ALM", "CMT", "CGU", "CNA", "PNP", "PC")}}

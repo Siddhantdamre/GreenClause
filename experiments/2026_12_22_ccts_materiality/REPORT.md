@@ -9,7 +9,9 @@
 India's first legally binding carbon targets are mostly smaller than the error
 the official audit is allowed to pass. A plant's verifier may give a clean
 opinion when misstatements stay within 2% of reported emissions
-([BEE procedure, section 6 clause 12](https://beeindia.gov.in/sites/default/files/Detailed%20Procedure%20for%20Compliance%20Mechanism.pdf)).
+([BEE procedure v1.0, section 6 clause 12](https://beeindia.gov.in/WriteReadData/RTF1984/RTF-PDF-d9cc8e301df47417_1776057016.pdf), page 30).
+Clause 18 then says that with a positive opinion the Bureau "shall deem" all
+compliance requirements met.
 The median cut required for 2025-26 is 0.86%.
 
 - **232 of the 262 plants with a 2025-26 target (89%)** could have cut nothing
@@ -22,7 +24,7 @@ The median cut required for 2025-26 is 0.86%.
 ## The fix, tested on the same data
 
 Judge the two-year cut instead of the first-year cut. By 2026-27 the share of
-plants inside the tolerance falls to **8% (26 of 312)**, and to 0 of 255 in the
+plants inside the tolerance falls to **7% (36 of 488)**, and to 0 of 255 in the
 draft steel schedule. The alternative is a tighter audit: a tolerance near 0.5%
 would put 95% of plants outside it in year one.
 
@@ -58,7 +60,7 @@ applied to any country's scheme, a company target or a sustainability-linked bon
 | Test | Result | Verdict |
 |---|---|---|
 | H1: over half of unseen plants inside the tolerance | 14 of 14 in force (CI 78 to 100%); 173 of 175 as first notified | Supported, but a weak test |
-| H2: under 25% inside by 2026-27 | 1 of 32 (3%, CI 0.6 to 15.7%); textiles missing | Supported |
+| H2: under 25% inside by 2026-27 | 11 of 208 (5%, CI 3.0 to 9.2%) | Supported; this is the strong held-out test |
 | H3: tolerance exceeds the required cut in tonnes | 0.41 Mt against 0.10 Mt, unseen in-force plants | Supported |
 | W1: at least half of programmes affected | 4 of 4 with both numbers; 7 incomplete | Supported, not blind |
 
@@ -80,9 +82,16 @@ a target, not a prediction.
 - The tolerance is what an auditor may accept, not how wrong reports are. Known
   errors should be corrected even when small, and an error shared with the
   baseline can cancel.
-- The January table and the refinery targets came from secondary sites. They
-  need checking against the official gazette.
-- Several rules were read through a web reader, not from the original files.
+- Section 7 clause 3 gives the Bureau an optional second check, which must find
+  that errors do not affect the result achieved. Where it is used, it closes the
+  gap for that plant. It starts only on a complaint or by the Bureau's choice.
+- All 488 baselines and 2025-26 targets were checked against the official gazette
+  files. One differs, by a decimal point misprinted in the gazette
+  (TXTOE127MH, .94244 for 9.4244); it has no 2025-26 target in force.
+- The September 2026 notification, G.S.R. 794(E), was not opened. The removal of
+  2025-26 targets and the refinery 2026-27 targets come from secondary sites, and
+  the textile 2026-27 targets are the January ones.
+- The foreign rules were read through a web reader, not from the original files.
 - No earlier publication of this comparison turned up in the searches. That is
   not proof that none exists.
 - Tonnes use baseline-year output.
