@@ -1,0 +1,214 @@
+{
+ "model": "qwen2.5:1.5b",
+ "quantization": "Q4_K_M",
+ "ollama_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+ "ollama_version": "0.40.23",
+ "options": {
+  "temperature": 0,
+  "seed": 17,
+  "num_predict": 120,
+  "num_ctx": 2048
+ },
+ "answers": [
+  {
+   "q": "How long do the batteries have to carry the full load before the generators take over?",
+   "raw": "{\"clause\": \"C1\", \"quote\": \"The uninterruptible power supply system shall provide a minimum battery runtime of 15 minutes at full rated load before transfer to standby generation is required.\"}"
+  },
+  {
+   "q": "For how many minutes must battery autonomy last at full rated load?",
+   "raw": "{\"clause\": \"C1\", \"quote\": \"The uninterruptible power supply system shall provide a minimum battery runtime of 15 minutes at full rated load before transfer to standby generation is required.\"}"
+  },
+  {
+   "q": "What conversion efficiency is needed for the UPS modules in double-conversion mode?",
+   "raw": "{\"clause\": \"Section 26 33 53 - UPS Electrical Efficiency\", \"quote\": \"UPS modules shall achieve a minimum electrical conversion efficiency of 96 percent when operating at rated load, measured in double-conversion online mode per manufacturer test data submitted with the equipment submittal.\"}"
+  },
+  {
+   "q": "How efficient do the uninterruptible power supply modules need to be?",
+   "raw": "{\"clause\": \"Section 26 33 53 - UPS Electrical Efficiency\", \"quote\": \"UPS modules shall achieve a minimum electrical conversion efficiency of 96 percent when operating at rated load, measured in double-conversion online mode per manufacturer test data submitted with the equipment submittal.\"}"
+  },
+  {
+   "q": "What WUE in liters per kilowatt-hour should the cooling design hit?",
+   "raw": "{\"clause\": \"C3\", \"quote\": \"The mechanical cooling system design shall achieve an annualized Water Usage Effectiveness of 0.20 liters per kilowatt-hour or better, calculated per The Green Grid WUE methodology, favoring air-side or water-side economization over cooling-tower makeup water consumption.\"}"
+  },
+  {
+   "q": "How much water per kWh may the mechanical cooling consume annually?",
+   "raw": "{\"clause\": \"C3\", \"quote\": \"The mechanical cooling system design shall achieve an annualized Water Usage Effectiveness of 0.20 liters per kilowatt-hour or better, calculated per The Green Grid WUE methodology, favoring air-side or water-side economization over cooling-tower makeup water consumption.\"}"
+  },
+  {
+   "q": "Between how many cycles should condenser water chemistry be kept?",
+   "raw": "{\"clause\": \"C4\", \"quote\": \"Condenser water chemistry shall be maintained between 3 and 6 cycles of concentration.\"}"
+  },
+  {
+   "q": "What is the acceptable range for cooling tower concentration cycles?",
+   "raw": "{\"clause\": \"C4\", \"quote\": \"Condenser water chemistry shall be maintained between 3 and 6 cycles of concentration.\"}"
+  },
+  {
+   "q": "How much of the plant's rejected heat has to be reused?",
+   "raw": "{\"clause\": \"Section 23 52 00 - Waste-Heat Recovery System\", \"quote\": \"A minimum of 10 percent of total rejected heat from the mechanical plant shall be captured and reused, whether for adjacent building heating, domestic hot water preheat, or an equivalent beneficial-use application documented in the design narrative.\"}"
+  },
+  {
+   "q": "What minimum fraction of heat rejection must be recovered for building heating?",
+   "raw": "{\"clause\": \"C5\", \"quote\": \"A minimum of 10 percent of total rejected heat from the mechanical plant shall be captured and reused, whether for adjacent building heating, domestic hot water preheat, or an equivalent beneficial-use application documented in the design narrative.\"}"
+  },
+  {
+   "q": "At what share of nameplate capacity are the standby generators load tested?",
+   "raw": "{\"clause\": \"C6\", \"quote\": \"Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity.\"}"
+  },
+  {
+   "q": "What range of rated capacity avoids wet-stacking during generator testing?",
+   "raw": "{\"clause\": \"C6\", \"quote\": \"Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity.\"}"
+  },
+  {
+   "q": "How much slag can replace cement in the concrete mix?",
+   "raw": "{\"clause\": \"C7\", \"quote\": \"Structural concrete mix designs shall incorporate Ground Granulated Blast-furnace Slag (GGBS) as cement replacement at a rate of 30 to 50 percent by mass\"}"
+  },
+  {
+   "q": "What replacement rate by mass is specified for blast-furnace slag?",
+   "raw": "{\"clause\": \"C7\", \"quote\": \"Structural concrete mix designs shall incorporate Ground Granulated Blast-furnace Slag (GGBS) as cement replacement at a rate of 30 to 50 percent by mass, balancing embodied-carbon reduction against early-strength development needed to hold the construction schedule.\"}"
+  },
+  {
+   "q": "What is the minimum fence height around the perimeter?",
+   "raw": "{\"clause\": \"C8\", \"quote\": \"Perimeter fencing shall be a minimum of 2.4 meters in height\"}"
+  },
+  {
+   "q": "How often is the perimeter fence inspected?",
+   "raw": "{\"clause\": \"C8\", \"quote\": \"Perimeter fencing shall be a minimum of 2.4 meters in height with anti-climb mesh and shall be inspected quarterly for integrity as part of the physical security program.\"}"
+  },
+  {
+   "q": "Where do contractors park their vehicles?",
+   "raw": "{\"clause\": \"01 50 00\", \"quote\": \"Contractor personnel parking during the construction period shall be designated in the lay-down area shown on drawing C-102 and shall not obstruct the fire lane at any time.\"}"
+  },
+  {
+   "q": "Which drawing shows the lay-down area for parking?",
+   "raw": "{\"clause\": \"C9\", \"quote\": \"Contractor personnel parking during the construction period shall be designated in the lay-down area shown on drawing C-102 and shall not obstruct the fire lane at any time.\"}"
+  },
+  {
+   "q": "How long must the clean agent hold in the white space?",
+   "raw": "{\"clause\": \"21 20 00\", \"quote\": \"The white space shall be protected by a clean-agent fire suppression system sized for the room volume, with a minimum hold time of 10 minutes and cross-zone smoke detection required for pre-action discharge.\"}"
+  },
+  {
+   "q": "What detection is required before the suppression system discharges?",
+   "raw": "{\"clause\": \"21 20 00\", \"quote\": \"The white space shall be protected by a clean-agent fire suppression system sized for the room volume, with a minimum hold time of 10 minutes and cross-zone smoke detection required for pre-action discharge.\"}"
+  },
+  {
+   "q": "What battery chemistry must the UPS use?",
+   "raw": "{\"clause\": \"null\", \"quote\": null}"
+  },
+  {
+   "q": "What efficiency must the standby generators achieve?",
+   "raw": "{\"clause\": \"Section 26 33 53 - UPS Electrical Efficiency\", \"quote\": \"UPS modules shall achieve a minimum electrical conversion efficiency of 96 percent when operating at rated load, measured in double-conversion online mode per manufacturer test data submitted with the equipment submittal.\"}"
+  },
+  {
+   "q": "How often must the UPS load-bank test be repeated after commissioning?",
+   "raw": "{\"clause\": \"C1\", \"quote\": \"The uninterruptible power supply system shall provide a minimum battery runtime of 15 minutes at full rated load before transfer to standby generation is required. Runtime shall be verified by load-bank test and documented in the commissioning report.\"}"
+  },
+  {
+   "q": "What is the WUE target for the office building?",
+   "raw": "{\"clause\": \"Section 23 25 00 - Condenser Water Cycles of Concentration\", \"quote\": \"Condenser water chemistry shall be maintained between 3 and 6 cycles of concentration. Operation below 3 cycles indicates excessive blowdown and water waste; operation above 6 cycles risks scale formation and corrosion on heat-exchange surfaces.\"}"
+  },
+  {
+   "q": "What water treatment chemicals are approved for the condenser loop?",
+   "raw": "{\"clause\": \"C4\", \"quote\": \"Condenser water chemistry shall be maintained between 3 and 6 cycles of concentration.\"}"
+  },
+  {
+   "q": "What is the maximum condenser water supply temperature?",
+   "raw": "{\"clause\": \"C4\", \"quote\": \"Operation below 3 cycles indicates excessive blowdown and water waste; operation above 6 cycles risks scale formation and corrosion on heat-exchange surfaces.\"}"
+  },
+  {
+   "q": "Who is responsible for operating the waste-heat recovery system?",
+   "raw": "{\"clause\": \"C5\", \"quote\": \"A minimum of 10 percent of total rejected heat from the mechanical plant shall be captured and reused, whether for adjacent building heating, domestic hot water preheat, or an equivalent beneficial-use application documented in the design narrative.\"}"
+  },
+  {
+   "q": "What fuel storage capacity must the standby generators have?",
+   "raw": "{\"clause\": \"C6\", \"quote\": \"Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity.\"}"
+  },
+  {
+   "q": "How many hours of runtime must the generators provide?",
+   "raw": "{\"clause\": \"C6\", \"quote\": \"Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity.\"}"
+  },
+  {
+   "q": "What 28-day compressive strength must the structural concrete reach?",
+   "raw": "{\"clause\": \"null\", \"quote\": null}"
+  },
+  {
+   "q": "What percentage of fly ash may replace cement?",
+   "raw": "{\"clause\": \"C7\", \"quote\": \"Structural concrete mix designs shall incorporate Ground Granulated Blast-furnace Slag (GGBS) as cement replacement at a rate of 30 to 50 percent by mass\"}"
+  },
+  {
+   "q": "What gauge of wire must the anti-climb mesh use?",
+   "raw": "{\"clause\": \"null\", \"quote\": null}"
+  },
+  {
+   "q": "How many CCTV cameras are required on the perimeter fence?",
+   "raw": "{\"clause\": \"C8\", \"quote\": \"Perimeter fencing shall be a minimum of 2.4 meters in height with anti-climb mesh and shall be inspected quarterly for integrity as part of the physical security program.\"}"
+  },
+  {
+   "q": "How many parking spaces must be provided for contractors?",
+   "raw": "{\"clause\": \"01 50 00\", \"quote\": \"Contractor personnel parking during the construction period shall be designated in the lay-down area shown on drawing C-102 and shall not obstruct the fire lane at any time.\"}"
+  },
+  {
+   "q": "What clean agent gas must the fire suppression system use?",
+   "raw": "{\"clause\": \"C10\", \"quote\": \"The white space shall be protected by a clean-agent fire suppression system sized for the room volume, with a minimum hold time of 10 minutes and cross-zone smoke detection required for pre-action discharge.\"}"
+  },
+  {
+   "q": "What is the minimum hold time for the battery room fire suppression?",
+   "raw": "{\"clause\": \"21 20 00\", \"quote\": \"The white space shall be protected by a clean-agent fire suppression system sized for the room volume, with a minimum hold time of 10 minutes and cross-zone smoke detection required for pre-action discharge.\"}"
+  },
+  {
+   "q": "What UPS efficiency is required in eco mode?",
+   "raw": "{\"clause\": \"Section 26 33 53 - UPS Electrical Efficiency\", \"quote\": \"UPS modules shall achieve a minimum electrical conversion efficiency of 96 percent when operating at rated load, measured in double-conversion online mode per manufacturer test data submitted with the equipment submittal.\"}"
+  },
+  {
+   "q": "What PUE target must the data centre achieve?",
+   "raw": "{\"clause\": \"Section 23 25 00 - Condenser Water Cycles of Concentration\", \"quote\": \"Condenser water chemistry shall be maintained between 3 and 6 cycles of concentration. Operation below 3 cycles indicates excessive blowdown and water waste; operation above 6 cycles risks scale formation and corrosion on heat-exchange surfaces.\"}"
+  },
+  {
+   "q": "What noise limit applies to the standby generators?",
+   "raw": "{\"clause\": \"C6\", \"quote\": \"Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity. Sustained operation below 30 percent risks wet-stacking from incomplete combustion; operation above 80 percent leaves insufficient headroom for step loads during an N+1 failover event.\"}"
+  },
+  {
+   "q": "What cooling tower makeup water volume is allowed per day?",
+   "raw": "{\"clause\": \"C3\", \"quote\": \"The mechanical cooling system design shall achieve an annualized Water Usage Effectiveness of 0.20 liters per kilowatt-hour or better, calculated per The Green Grid WUE methodology, favoring air-side or water-side economization over cooling-tower makeup water consumption.\"}"
+  },
+  {
+   "q": "What color should the server racks be painted?",
+   "raw": "{\"clause\": null, \"quote\": null}"
+  },
+  {
+   "q": "What is the CEO's email address?",
+   "raw": "{\"clause\": null, \"quote\": null}"
+  },
+  {
+   "q": "What is on the lunch menu for the site canteen?",
+   "raw": "{\"clause\": null, \"quote\": null}"
+  },
+  {
+   "q": "Who won the cricket match last night?",
+   "raw": "{\"clause\": null, \"quote\": null}"
+  },
+  {
+   "q": "What is the project's budget in rupees?",
+   "raw": "{\"clause\": null, \"quote\": null}"
+  },
+  {
+   "q": "When is the next board meeting?",
+   "raw": "{\"clause\": null, \"quote\": null}"
+  },
+  {
+   "q": "How do I reset my laptop password?",
+   "raw": "{\"clause\": \"null\", \"quote\": null}"
+  },
+  {
+   "q": "What is the weather forecast for tomorrow?",
+   "raw": "{\"clause\": null, \"quote\": null}"
+  },
+  {
+   "q": "Which font should the reports use?",
+   "raw": "{\"clause\": null, \"quote\": null}"
+  },
+  {
+   "q": "What is the capital of France?",
+   "raw": "{\"clause\": \"null\", \"quote\": null}"
+  }
+ ]
+}

@@ -30,6 +30,34 @@ $ python qa_engine.py "What percentage of fly ash may replace cement?"
 
 **Limits.** All questions and the corpus come from the same author, and 40 questions is small. The suffix stripper is crude: "fence"/"fencing" and "percent"/"percentage" do not match, which caused some of the flagged paraphrases. The one near-miss still answered with full confidence ("hold time for the *battery room*") misses only one word. A word-level check cannot catch a question that uses the clause's own words to ask something else. Next step: synonyms from a construction glossary, and a real spec with hundreds of clauses.
 
+## Does a language model need the word check? Yes, and the word check needs the model
+
+The same 50 questions, with all 10 clauses in the prompt, asked of two local models (`eval/llm_baseline.py`, Ollama, Q4_K_M):
+
+| Policy | Right clause, no warning | Right clause, flagged | Confident wrong answers |
+|---|--:|--:|--:|
+| Word check (no model) | 12/20 | 7/20 | 1/50 |
+| qwen2.5:1.5b | 14/20 | 0/20 | 11/50 |
+| qwen2.5:1.5b + quote | 14/20 | 0/20 | 11/50 |
+| qwen2.5:1.5b + both | 8/20 | 6/20 | 0/50 |
+| qwen2.5:7b | 19/20 | 0/20 | 1/50 |
+| qwen2.5:7b + quote | 19/20 | 0/20 | 1/50 |
+| qwen2.5:7b + both | 12/20 | 7/20 | 0/50 |
+
+- **The 7B model alone is the better reader:** 19 of 20 answerable questions, against 12 for the word check, with one confident wrong answer each.
+- **Checking the model's quote caught nothing here.** The "+ quote" rows match the rows above them: a genuine quote can still fail to answer the question.
+- **Requiring both checks left no confident wrong answer in either model.** The cost with 7B is that 7 right answers carry a warning.
+
+These are 50 questions by the same author as the corpus and one greedy run per quantized model. The word check's threshold was chosen on half of them; on the held-out half the combined policy also has 0 of 25 confident wrong answers. Zero in 50 does not mean zero in general. The LLM prompt was written once and not tuned. Mechanical quote checking is an existing idea (see [Verifiable by Design](https://arxiv.org/abs/2404.03862) for related work).
+
+**Browser demo** (`docs/`, no keys): ask a question, edit the clauses, or browse all 50 results.
+
+```bash
+python -m http.server -d docs 8000      # then open http://localhost:8000
+python eval/compare.py                  # the table above, from stored model outputs
+python eval/llm_baseline.py --help      # rerun the models (needs Ollama)
+```
+
 ## Quickstart
 
 Python 3.10+, standard library only.

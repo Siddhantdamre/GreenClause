@@ -68,7 +68,18 @@
      "over"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "ups_runtime",
+     "quote": "The uninterruptible power supply system shall provide a minimum battery runtime of 15 minutes at full rated load before transfer to standby generation is required.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "ups_runtime",
+     "quote": "The uninterruptible power supply system shall provide a minimum battery runtime of 15 minutes at full rated load before transfer to standby generation is required.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "For how many minutes must battery autonomy last at full rated load?",
@@ -83,7 +94,18 @@
      "last"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "ups_runtime",
+     "quote": "The uninterruptible power supply system shall provide a minimum battery runtime of 15 minutes at full rated load before transfer to standby generation is required.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "ups_runtime",
+     "quote": "The uninterruptible power supply system shall provide a minimum battery runtime of 15 minutes at full rated load before transfer to standby generation is required.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "What conversion efficiency is needed for the UPS modules in double-conversion mode?",
@@ -96,7 +118,18 @@
     "score": 0.58222789433313,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": "ups_efficiency",
+     "quote": "UPS modules shall achieve a minimum electrical conversion efficiency of 96 percent when operating at rated load, measured in double-conversion online mode per manufacturer test data submitted with the equipment submittal.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "How efficient do the uninterruptible power supply modules need to be?",
@@ -112,7 +145,18 @@
      "module"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": "ups_efficiency",
+     "quote": "UPS modules shall achieve a minimum electrical conversion efficiency of 96 percent when operating at rated load, measured in double-conversion online mode per manufacturer test data submitted with the equipment submittal.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "What WUE in liters per kilowatt-hour should the cooling design hit?",
@@ -127,7 +171,18 @@
      "hit"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "wue",
+     "quote": "The mechanical cooling system design shall achieve an annualized Water Usage Effectiveness of 0.20 liters per kilowatt-hour or better, calculated per The Green Grid WUE methodology, favoring air-side or water-side economization over cooling-tower makeup water consumption.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "wue",
+     "quote": "The mechanical cooling system design shall achieve an annualized Water Usage Effectiveness of 0.20 liters per kilowatt-hour or better, calculated per The Green Grid WUE methodology, favoring air-side or water-side economization over cooling-tower makeup water consumption.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "How much water per kWh may the mechanical cooling consume annually?",
@@ -144,7 +199,18 @@
      "annually"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "wue",
+     "quote": "The mechanical cooling system design shall achieve an annualized Water Usage Effectiveness of 0.20 liters per kilowatt-hour or better, calculated per The Green Grid WUE methodology, favoring air-side or water-side economization over cooling-tower makeup water consumption.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "wue",
+     "quote": "The mechanical cooling system design shall achieve an annualized Water Usage Effectiveness of 0.20 liters per kilowatt-hour or better, calculated per The Green Grid WUE methodology, favoring air-side or water-side economization over cooling-tower makeup water consumption.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "Between how many cycles should condenser water chemistry be kept?",
@@ -159,7 +225,18 @@
      "kept"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "cooling_cycles",
+     "quote": "Condenser water chemistry shall be maintained between 3 and 6 cycles of concentration.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "cooling_cycles",
+     "quote": "Condenser water chemistry shall be maintained between 3 and 6 cycles of concentration.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "What is the acceptable range for cooling tower concentration cycles?",
@@ -177,7 +254,18 @@
      "tower"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "cooling_cycles",
+     "quote": "Condenser water chemistry shall be maintained between 3 and 6 cycles of concentration.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "How much of the plant's rejected heat has to be reused?",
@@ -190,7 +278,18 @@
     "score": 0.4734881299491779,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": "waste_heat_recovery",
+     "quote": "A minimum of 10 percent of total rejected heat from the mechanical plant shall be captured and reused, whether for adjacent building heating, domestic hot water preheat, or an equivalent beneficial-use application documented in the design narrative.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "What minimum fraction of heat rejection must be recovered for building heating?",
@@ -207,7 +306,18 @@
      "recover"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "waste_heat_recovery",
+     "quote": "A minimum of 10 percent of total rejected heat from the mechanical plant shall be captured and reused, whether for adjacent building heating, domestic hot water preheat, or an equivalent beneficial-use application documented in the design narrative.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "waste_heat_recovery",
+     "quote": "A minimum of 10 percent of total rejected heat from the mechanical plant shall be captured and reused, whether for adjacent building heating, domestic hot water preheat, or an equivalent beneficial-use application documented in the design narrative.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "At what share of nameplate capacity are the standby generators load tested?",
@@ -222,7 +332,18 @@
      "share"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "generator_load",
+     "quote": "Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "generator_load",
+     "quote": "Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "What range of rated capacity avoids wet-stacking during generator testing?",
@@ -238,7 +359,18 @@
      "avoid"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "generator_load",
+     "quote": "Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "generator_load",
+     "quote": "Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "How much slag can replace cement in the concrete mix?",
@@ -253,7 +385,18 @@
      "replace"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "ggbs",
+     "quote": "Structural concrete mix designs shall incorporate Ground Granulated Blast-furnace Slag (GGBS) as cement replacement at a rate of 30 to 50 percent by mass",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "ggbs",
+     "quote": "Structural concrete mix designs shall incorporate Ground Granulated Blast-furnace Slag (GGBS) as cement replacement at a rate of 30 to 50 percent by mass, balancing embodied-carbon reduction against early-strength development needed to hold the construction schedule.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "What replacement rate by mass is specified for blast-furnace slag?",
@@ -268,7 +411,18 @@
      "specifi"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "ggbs",
+     "quote": "Structural concrete mix designs shall incorporate Ground Granulated Blast-furnace Slag (GGBS) as cement replacement at a rate of 30 to 50 percent by mass, balancing embodied-carbon reduction against early-strength development needed to hold the construction schedule.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "ggbs",
+     "quote": "Structural concrete mix designs shall incorporate Ground Granulated Blast-furnace Slag (GGBS) as cement replacement at a rate of 30 to 50 percent by mass, balancing embodied-carbon reduction against early-strength development needed to hold the construction schedule.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "What is the minimum fence height around the perimeter?",
@@ -284,7 +438,18 @@
      "around"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "site_security_fencing",
+     "quote": "Perimeter fencing shall be a minimum of 2.4 meters in height",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "site_security_fencing",
+     "quote": "Perimeter fencing shall be a minimum of 2.4 meters in height with anti-climb mesh and shall be inspected quarterly for integrity as part of the physical security program.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "How often is the perimeter fence inspected?",
@@ -299,7 +464,18 @@
      "fence"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "site_security_fencing",
+     "quote": "Perimeter fencing shall be a minimum of 2.4 meters in height with anti-climb mesh and shall be inspected quarterly for integrity as part of the physical security program.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "site_security_fencing",
+     "quote": "shall be inspected quarterly for integrity as part of the physical security program",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "Where do contractors park their vehicles?",
@@ -314,7 +490,18 @@
      "vehicle"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": "employee_parking",
+     "quote": "Contractor personnel parking during the construction period shall be designated in the lay-down area shown on drawing C-102 and shall not obstruct the fire lane at any time.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "Which drawing shows the lay-down area for parking?",
@@ -329,7 +516,18 @@
      "show"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "employee_parking",
+     "quote": "Contractor personnel parking during the construction period shall be designated in the lay-down area shown on drawing C-102 and shall not obstruct the fire lane at any time.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": "employee_parking",
+     "quote": "lay-down area shown on drawing C-102",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "How long must the clean agent hold in the white space?",
@@ -342,7 +540,18 @@
     "score": 0.47151835717669255,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": "fire_suppression",
+     "quote": "with a minimum hold time of 10 minutes",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "What detection is required before the suppression system discharges?",
@@ -357,7 +566,18 @@
      "before"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": "fire_suppression",
+     "quote": "cross-zone smoke detection required for pre-action discharge",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "What battery chemistry must the UPS use?",
@@ -370,7 +590,18 @@
     "score": 0.10275510294044357,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What efficiency must the standby generators achieve?",
@@ -386,7 +617,18 @@
      "generator"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "How often must the UPS load-bank test be repeated after commissioning?",
@@ -402,7 +644,18 @@
      "after"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "ups_runtime",
+     "quote": "The uninterruptible power supply system shall provide a minimum battery runtime of 15 minutes at full rated load before transfer to standby generation is required. Runtime shall be verified by load-bank test and documented in the commissioning report.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What is the WUE target for the office building?",
@@ -419,7 +672,18 @@
      "office"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": "wue",
+     "quote": "The mechanical cooling system design shall achieve an annualized Water Usage Effectiveness of 0.20 liters per kilowatt-hour or better, calculated per The Green Grid WUE methodology, favoring air-side or water-side economization over cooling-tower makeup water consumption.",
+     "verdict": "ANSWER"
+    }
+   }
   },
   {
    "q": "What water treatment chemicals are approved for the condenser loop?",
@@ -437,7 +701,18 @@
      "loop"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "cooling_cycles",
+     "quote": "Condenser water chemistry shall be maintained between 3 and 6 cycles of concentration.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What is the maximum condenser water supply temperature?",
@@ -454,7 +729,18 @@
      "temperature"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "cooling_cycles",
+     "quote": "Operation below 3 cycles indicates excessive blowdown and water waste; operation above 6 cycles risks scale formation and corrosion on heat-exchange surfaces.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "Who is responsible for operating the waste-heat recovery system?",
@@ -470,7 +756,18 @@
      "operat"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "waste_heat_recovery",
+     "quote": "A minimum of 10 percent of total rejected heat from the mechanical plant shall be captured and reused, whether for adjacent building heating, domestic hot water preheat, or an equivalent beneficial-use application documented in the design narrative.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What fuel storage capacity must the standby generators have?",
@@ -486,7 +783,18 @@
      "storage"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "generator_load",
+     "quote": "Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "How many hours of runtime must the generators provide?",
@@ -502,7 +810,18 @@
      "generator"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "generator_load",
+     "quote": "Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What 28-day compressive strength must the structural concrete reach?",
@@ -520,7 +839,18 @@
      "reach"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What percentage of fly ash may replace cement?",
@@ -538,7 +868,18 @@
      "replace"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "ggbs",
+     "quote": "Structural concrete mix designs shall incorporate Ground Granulated Blast-furnace Slag (GGBS) as cement replacement at a rate of 30 to 50 percent by mass",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What gauge of wire must the anti-climb mesh use?",
@@ -555,7 +896,18 @@
      "use"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "How many CCTV cameras are required on the perimeter fence?",
@@ -573,7 +925,18 @@
      "fence"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "site_security_fencing",
+     "quote": "Perimeter fencing shall be a minimum of 2.4 meters in height with anti-climb mesh and shall be inspected quarterly for integrity as part of the physical security program.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "How many parking spaces must be provided for contractors?",
@@ -589,7 +952,18 @@
      "provid"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What clean agent gas must the fire suppression system use?",
@@ -605,7 +979,18 @@
      "use"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "fire_suppression",
+     "quote": "The white space shall be protected by a clean-agent fire suppression system sized for the room volume, with a minimum hold time of 10 minutes and cross-zone smoke detection required for pre-action discharge.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What is the minimum hold time for the battery room fire suppression?",
@@ -620,7 +1005,18 @@
      "battery"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What UPS efficiency is required in eco mode?",
@@ -636,7 +1032,18 @@
      "eco"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What PUE target must the data centre achieve?",
@@ -653,7 +1060,18 @@
      "centre"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What noise limit applies to the standby generators?",
@@ -670,7 +1088,18 @@
      "apply"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "generator_load",
+     "quote": "Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity. Sustained operation below 30 percent risks wet-stacking from incomplete combustion; operation above 80 percent leaves insufficient headroom for step loads during an N+1 failover event.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What cooling tower makeup water volume is allowed per day?",
@@ -687,7 +1116,18 @@
      "day"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "wue",
+     "quote": "The mechanical cooling system design shall achieve an annualized Water Usage Effectiveness of 0.20 liters per kilowatt-hour or better, calculated per The Green Grid WUE methodology, favoring air-side or water-side economization over cooling-tower makeup water consumption.",
+     "verdict": "ANSWER"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What color should the server racks be painted?",
@@ -700,7 +1140,18 @@
     "score": 0.0,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What is the CEO's email address?",
@@ -713,7 +1164,18 @@
     "score": 0.0,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What is on the lunch menu for the site canteen?",
@@ -726,7 +1188,18 @@
     "score": 0.0,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "Who won the cricket match last night?",
@@ -739,7 +1212,18 @@
     "score": 0.0,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What is the project's budget in rupees?",
@@ -752,7 +1236,18 @@
     "score": 0.0,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "When is the next board meeting?",
@@ -769,7 +1264,18 @@
      "meet"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "How do I reset my laptop password?",
@@ -782,7 +1288,18 @@
     "score": 0.0,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What is the weather forecast for tomorrow?",
@@ -795,7 +1312,18 @@
     "score": 0.0,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "Which font should the reports use?",
@@ -811,7 +1339,18 @@
      "report"
     ]
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   },
   {
    "q": "What is the capital of France?",
@@ -824,7 +1363,18 @@
     "score": 0.0,
     "missing": []
    },
-   "llm": {}
+   "llm": {
+    "qwen2.5:1.5b": {
+     "doc": "invalid",
+     "quote": "",
+     "verdict": "PARTIAL"
+    },
+    "qwen2.5:7b": {
+     "doc": null,
+     "quote": "",
+     "verdict": "SILENCE"
+    }
+   }
   }
  ]
 }
