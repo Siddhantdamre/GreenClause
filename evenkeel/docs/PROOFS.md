@@ -75,3 +75,6 @@ in label-efficient prediction, and optimal holdout sizes (Haidar-Wehbe and colle
 Theorem 1 for a coin with known odds, the two matching limits in Theorem 2, the S-law, the swap-or-re-run rule, and the planner that joins them.
 The search was wide but not exhaustive. Sections 3's formulas are leading-order, not finite-sample bounds. We have no matching lower
 limit for noisy guesses.
+
+For a fixed list with no errors found, size-proportional sampling with replacement (Kaplan-Markov, Stark 2009) visits as many distinct items as our rule
+(India, half the cut, 5% ceiling: 32.1 against 31.9). Our gain is in streams with changing costs and wrong guesses.
