@@ -95,3 +95,9 @@ colleagues at UC Berkeley ([Applied Energy 2026](https://www.sciencedirect.com/s
 standard ones ([PNNL 2017](https://www.pnnl.gov/news-media/cut-us-commercial-building-energy-use-29-widespread-controls)).
 What Evenkeel adds is the closed loop: pick, try together, prove on new days, account for
 yesterday's leftover heat, hold a comfort limit, and turn that into a bill.
+
+## Can this promise be proven?
+
+`demo/promise/` is a page that plans which parts of a promise to check, draws them from a public number, and gives the most that can honestly be claimed. It opens on India's
+262 carbon-market plants (inspection outcomes there are made up; targets are real). `python3 evenkeel/promise.py CERT.json` checks a certificate without the page's code.
+Maths: `docs/PROOFS.md`. Comparison with published rules: `experiments/RESULTS_9.md`. Build: `python3 demo/promise/build.py OUT.html`; tests: `node demo/promise/test.js`.
