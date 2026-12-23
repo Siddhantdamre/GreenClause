@@ -60,7 +60,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "ups_runtime",
-    "score": 0.34964012804940936,
+    "score": 0.349640128049,
     "missing": [
      "carry",
      "generator",
@@ -89,7 +89,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "ups_runtime",
-    "score": 0.44934795658590343,
+    "score": 0.449347956586,
     "missing": [
      "last"
     ]
@@ -115,7 +115,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "ups_efficiency",
-    "score": 0.58222789433313,
+    "score": 0.582227894333,
     "missing": []
    },
    "llm": {
@@ -139,7 +139,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "ups_runtime",
-    "score": 0.2692026847333441,
+    "score": 0.269202684733,
     "missing": [
      "efficient",
      "module"
@@ -166,7 +166,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "wue",
-    "score": 0.5085232779306583,
+    "score": 0.508523277931,
     "missing": [
      "hit"
     ]
@@ -192,7 +192,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "wue",
-    "score": 0.5359988249716847,
+    "score": 0.535998824972,
     "missing": [
      "kwh",
      "consume",
@@ -220,7 +220,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "cooling_cycles",
-    "score": 0.5307578042139535,
+    "score": 0.530757804214,
     "missing": [
      "kept"
     ]
@@ -246,7 +246,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "cooling_cycles",
-    "score": 0.3214269828106756,
+    "score": 0.321426982811,
     "missing": [
      "acceptable",
      "range",
@@ -275,7 +275,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "waste_heat_recovery",
-    "score": 0.4734881299491779,
+    "score": 0.473488129949,
     "missing": []
    },
    "llm": {
@@ -299,7 +299,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "waste_heat_recovery",
-    "score": 0.42333328999810016,
+    "score": 0.423333289998,
     "missing": [
      "fraction",
      "rejection",
@@ -327,7 +327,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "generator_load",
-    "score": 0.3784739780567931,
+    "score": 0.378473978057,
     "missing": [
      "share"
     ]
@@ -353,7 +353,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "generator_load",
-    "score": 0.3730843800637056,
+    "score": 0.373084380064,
     "missing": [
      "range",
      "avoid"
@@ -380,7 +380,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "ggbs",
-    "score": 0.37690040325092117,
+    "score": 0.376900403251,
     "missing": [
      "replace"
     ]
@@ -406,7 +406,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "ggbs",
-    "score": 0.4616068359069875,
+    "score": 0.461606835907,
     "missing": [
      "specifi"
     ]
@@ -432,7 +432,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "site_security_fencing",
-    "score": 0.37929967686201316,
+    "score": 0.379299676862,
     "missing": [
      "fence",
      "around"
@@ -459,7 +459,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "site_security_fencing",
-    "score": 0.3497206548768342,
+    "score": 0.349720654877,
     "missing": [
      "fence"
     ]
@@ -485,7 +485,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "employee_parking",
-    "score": 0.3253807659396426,
+    "score": 0.32538076594,
     "missing": [
      "vehicle"
     ]
@@ -511,7 +511,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "employee_parking",
-    "score": 0.5144721635897042,
+    "score": 0.51447216359,
     "missing": [
      "show"
     ]
@@ -537,7 +537,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "fire_suppression",
-    "score": 0.47151835717669255,
+    "score": 0.471518357177,
     "missing": []
    },
    "llm": {
@@ -561,7 +561,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "fire_suppression",
-    "score": 0.40390388375911324,
+    "score": 0.403903883759,
     "missing": [
      "before"
     ]
@@ -587,7 +587,7 @@
    "engine": {
     "verdict": "SILENCE",
     "doc": null,
-    "score": 0.10275510294044357,
+    "score": 0.10275510294,
     "missing": []
    },
    "llm": {
@@ -611,7 +611,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "ups_efficiency",
-    "score": 0.18986053316093474,
+    "score": 0.189860533161,
     "missing": [
      "standby",
      "generator"
@@ -638,7 +638,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "ups_runtime",
-    "score": 0.34680523244349126,
+    "score": 0.346805232443,
     "missing": [
      "repeat",
      "after"
@@ -665,7 +665,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "waste_heat_recovery",
-    "score": 0.14531766018141878,
+    "score": 0.145317660181,
     "missing": [
      "wue",
      "target",
@@ -693,7 +693,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "cooling_cycles",
-    "score": 0.2716197714977845,
+    "score": 0.271619771498,
     "missing": [
      "treatment",
      "chemical",
@@ -722,7 +722,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "cooling_cycles",
-    "score": 0.21185026609962018,
+    "score": 0.2118502661,
     "missing": [
      "maximum",
      "supply",
@@ -750,7 +750,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "waste_heat_recovery",
-    "score": 0.1641106036067222,
+    "score": 0.164110603607,
     "missing": [
      "responsible",
      "operat"
@@ -777,7 +777,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "generator_load",
-    "score": 0.25498184628789455,
+    "score": 0.254981846288,
     "missing": [
      "fuel",
      "storage"
@@ -804,7 +804,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "ups_runtime",
-    "score": 0.3009777513946011,
+    "score": 0.300977751395,
     "missing": [
      "hour",
      "generator"
@@ -831,7 +831,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "ggbs",
-    "score": 0.32640532391189675,
+    "score": 0.326405323912,
     "missing": [
      "28",
      "day",
@@ -860,7 +860,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "ggbs",
-    "score": 0.18845020162546058,
+    "score": 0.188450201625,
     "missing": [
      "percentage",
      "fly",
@@ -889,7 +889,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "site_security_fencing",
-    "score": 0.37093476987661456,
+    "score": 0.370934769877,
     "missing": [
      "gauge",
      "wire",
@@ -917,7 +917,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "site_security_fencing",
-    "score": 0.18841136252465793,
+    "score": 0.188411362525,
     "missing": [
      "cctv",
      "camera",
@@ -946,7 +946,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "employee_parking",
-    "score": 0.2656722828893629,
+    "score": 0.265672282889,
     "missing": [
      "space",
      "provid"
@@ -973,7 +973,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "fire_suppression",
-    "score": 0.40390388375911324,
+    "score": 0.403903883759,
     "missing": [
      "gas",
      "use"
@@ -1000,7 +1000,7 @@
    "engine": {
     "verdict": "ANSWER",
     "doc": "fire_suppression",
-    "score": 0.4174532105286533,
+    "score": 0.417453210529,
     "missing": [
      "battery"
     ]
@@ -1026,7 +1026,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "ups_efficiency",
-    "score": 0.3180865753379444,
+    "score": 0.318086575338,
     "missing": [
      "requir",
      "eco"
@@ -1053,7 +1053,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "ups_efficiency",
-    "score": 0.26850334095558065,
+    "score": 0.268503340956,
     "missing": [
      "pue",
      "target",
@@ -1081,7 +1081,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "generator_load",
-    "score": 0.20282062846831717,
+    "score": 0.202820628468,
     "missing": [
      "noise",
      "limit",
@@ -1109,7 +1109,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "wue",
-    "score": 0.49265422549224736,
+    "score": 0.492654225492,
     "missing": [
      "volume",
      "allow",
@@ -1257,7 +1257,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "ups_efficiency",
-    "score": 0.20457402926405918,
+    "score": 0.204574029264,
     "missing": [
      "next",
      "board",
@@ -1333,7 +1333,7 @@
    "engine": {
     "verdict": "PARTIAL",
     "doc": "waste_heat_recovery",
-    "score": 0.14531766018141878,
+    "score": 0.145317660181,
     "missing": [
      "font",
      "report"

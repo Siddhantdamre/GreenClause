@@ -111,12 +111,13 @@ def table(split=None):
 
 
 def demo_data():
+    # 12 decimals: sum() of floats differs in the last digit between Python 3.10 and 3.12.
     llm = runs()
     rows = []
     for q, group, gold, split in questions():
         a = INDEX.query(q)
         rows.append({"q": q, "group": group, "gold": gold, "split": split,
-                     "engine": {"verdict": a.verdict, "doc": a.doc_id, "score": a.score, "missing": list(a.unsupported)},
+                     "engine": {"verdict": a.verdict, "doc": a.doc_id, "score": round(a.score, 12), "missing": list(a.unsupported)},
                      "llm": {m: dict(zip(("doc", "quote"), read_llm(raw[q]))) | {"verdict": verdicts(q, raw[q])["LLM + quote"][0]}
                              for m, raw in llm.items()}})
     return {"documents": [{"id": d.doc_id, "title": d.title, "text": d.text} for d in SPEC_DOCUMENTS], "questions": rows}
