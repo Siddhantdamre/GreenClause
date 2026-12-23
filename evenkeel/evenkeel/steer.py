@@ -1,8 +1,9 @@
 """An autopilot for software that exposes its own settings, such as a database.
 
 Nobody writes the options. The software lists them. Each kind of request gets its own settings, because
-what helps one kind hurts another (known from Bao and AutoSteer, which learn this offline). Five things
+what helps one kind hurts another (known from Bao and AutoSteer, which learn this offline). Six things
 keep it cheap and safe on live work:
+  * the costliest kinds are searched first, a few at a time, so that decisions get finished;
   * the software is first asked whether a setting would change its plan at all (AutoSteer's "query span");
   * a trial serves the request, so it costs only the difference, and it is stopped if it runs long;
   * a setting's answers are compared with the old way's before it is trusted, and at each promotion;
@@ -23,11 +24,11 @@ from .proof import Floor, plan
 
 
 class Kind:
-    def __init__(self): self.old = []; self.base = frozenset(); self.arms = {}; self.banned = set(); self.verify = False; self.mean = 0.0; self.fails = 0; self.skip = set(); self.plans = {}
+    def __init__(self): self.old = []; self.base = frozenset(); self.arms = {}; self.banned = set(); self.verify = False; self.mean = 0.0; self.fails = 0; self.skip = set(); self.plans = {}; self.seen = 0; self.done = False
 
 
 class Pilot:
-    VET, PROMOTE, LIMIT, EXPLORE, UNSURE, RISK, TWICE, HOPE = 2, 5, 1.5, 0.35, 0.4, 0.03, 0.005, 0.15
+    VET, PROMOTE, LIMIT, EXPLORE, UNSURE, RISK, TWICE, HOPE, AT_ONCE = 1, 5, 1.25, 0.6, 0.4, 0.03, 0.005, 0.15, 12
 
     def __init__(self, engine, kind, same, period: int, seed=1, warmup=0.08, alpha=0.05):
         self.e, self.kind, self.same, self.period = engine, kind, same, period
@@ -35,7 +36,7 @@ class Pilot:
         self.effect = {o: [0.0, 0.0] for o in self.options}; self.vetted = {o: 0 for o in self.options}; self.strikes = {o: 0 for o in self.options}
         self.n = 0; self.warm = int(period * warmup); self.alpha = alpha; self.floor = None; self.spent = self.known = self.lost = 0.0
         self.ledger = Ledger(); self.count = dict(old=0, new=0, trial=0, stopped=0, swap=0, check=0, harm=0, probe=0)
-        self.rate = None; self.price = None
+        self.rate = None; self.price = None; self.focus = []
 
     @staticmethod
     def _cfg(opts):
@@ -54,13 +55,14 @@ class Pilot:
 
     # ---- one request ---------------------------------------------------------------
     def __call__(self, x):
-        self.n += 1; self.seen_old = None; k = self.kinds.setdefault(self.kind(x), Kind())
+        self.n += 1; self.seen_old = None; k = self.kinds.setdefault(self.kind(x), Kind()); k.seen += 1
+        if self.n % 50 == 0: self._focus()
         if self.floor is None and self.n > self.warm: self._start()
         if self.floor is None or len(k.old) < 3: return self._old(x, k)
         o = None; usual = self.spent / self.n
         # what searching may lose: a fixed share of the period, available early, plus half of what it has already saved
         purse = self.RISK * usual * min(self.period, 4 * self.n) + 0.5 * max(0.0, self.known + self.floor.est - self.spent)
-        if self.lost < purse and self.rng.random() < self.EXPLORE * min(2.0, k.mean / usual): o = self._choose(x, k)
+        if self.lost < purse and k in self.focus and self.rng.random() < self.EXPLORE: o = self._choose(x, k)
         opts = self._with(k.base, o) if o else k.base
         if not opts: return self._old(x, k)
         must = (o and self.vetted[o] < self.VET) or (not o and k.verify)
@@ -122,16 +124,23 @@ class Pilot:
 
     def _usual(self, k): a = k.arms.get(k.base) if k.base else None; return a[1] / a[0] if a and a[0] else k.mean
 
+    def _focus(self):
+        """The costliest kinds whose search is not finished. More at once only when there are few."""
+        self.focus = sorted((k for k in self.kinds.values() if not k.done), key=lambda k: -k.seen * k.mean)[:self.AT_ONCE]
+
     def _choose(self, x, k):
         """Pick an option worth a trial. If the software can say what it would do, options that change nothing are skipped."""
         for _ in range(4):
             o = self._pick(k)
-            if o is None or not hasattr(self.e, "probe") or o in k.plans.values(): return o
+            if o is None: k.done = not self._open(k); return None
+            if not hasattr(self.e, "probe") or o in k.plans.values(): return o
             if not k.plans: f, c = self.e.probe(x, self._cfg(k.base)); self.spent += c; self.lost += c; k.plans[f] = None
             f, c = self.e.probe(x, self._cfg(self._with(k.base, o))); self.spent += c; self.lost += c; self.count["probe"] += 1
             if f is not None and f not in k.plans: k.plans[f] = o; return o
             k.skip.add(o); self.effect[o][1] += 0.5
         return None
+
+    def _open(self, k): return any(o not in k.base and o not in k.skip and self.strikes[o] < 2 and self._with(k.base, o) not in k.banned for o in self.options)
 
     def _pick(self, k):
         best, pick = 0.0, None
@@ -152,11 +161,13 @@ class Pilot:
     def _score(self, k, o, opts, c):
         y = math.log(max(c, 1e-6) / k.mean); a = k.arms.setdefault(opts, [0, 0.0, 0.0, 0.0])
         a[0] += 1; a[1] += c; a[2] += y; a[3] += y * y; e = self.effect[o]; e[0] += max(-1.0, min(1.0, y - self._now(k))); e[1] += 1
-        if a[0] < self.PROMOTE: return
-        m = a[2] / a[0]; se = math.sqrt(max(a[3] / a[0] - m * m, 1e-4) / a[0]); b = k.arms.get(k.base) if k.base else None
+        m = a[2] / a[0]
+        if m > self._now(k) - 0.02 * a[0]: k.skip.add(o); return            # not better, or too little to be worth more trials
+        if a[0] < 2: return
+        se = math.sqrt(max(a[3] / a[0] - m * m, 1e-4) / a[0]) if a[0] >= self.PROMOTE else 0.17 / math.sqrt(a[0]); b = k.arms.get(k.base) if k.base else None
         now = b[1] / b[0] if b and b[0] else k.mean
         if m + 1.5 * se < self._now(k) - 0.01 and a[1] / a[0] < 0.98 * now:
-            k.base = opts; k.verify = True; k.fails = 0; k.skip = set(); k.plans = {}; self.ledger.add("switch", request=self.n, to=sorted(opts), ratio=a[1] / a[0] / k.mean)
+            k.base = opts; k.verify = True; k.fails = 0; k.skip = set(); k.plans = {}; k.done = False; self.ledger.add("switch", request=self.n, to=sorted(opts), ratio=a[1] / a[0] / k.mean)
 
     def _still_good(self, k):
         a = k.arms[k.base]
