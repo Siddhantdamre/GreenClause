@@ -7,6 +7,8 @@ Project Delivery).
 real engineering requirement types, and answers spec questions by citing the
 exact clause or admitting it doesn't know — never a silent guess either way.
 
+**[Try the live demo](https://siddhantdamre.github.io/GreenClause/)**: ask the sample specification a question, or paste your own clauses.
+
 ## Headline: "citation or silence" failed on the questions that matter, so there is now a third verdict
 
 The original tests only asked off-topic questions ("Who won the cricket match?"), and those are easy to stay silent on. The dangerous question is the **near-miss**: on-topic, in the spec's own vocabulary, but not answered by any clause. One example is *"What percentage of fly ash may replace cement?"* when the spec only covers GGBS. On 20 such questions (`eval/stress_set.py`, written before any engine change), TF-IDF cited a clause with full confidence 19 times. No silence threshold fixes this. The top score separates right answers from near-misses with ROC AUC 0.86 only. On the dev half, the threshold that silences 9 of 10 near-misses (0.40) also silences 4 of the 9 correctly answered paraphrases.
@@ -50,7 +52,7 @@ The same 50 questions, with all 10 clauses in the prompt, asked of two local mod
 
 These are 50 questions by the same author as the corpus and one greedy run per quantized model. The word check's threshold was chosen on half of them; on the held-out half the combined policy also has 0 of 25 confident wrong answers. Zero in 50 does not mean zero in general. The LLM prompt was written once and not tuned. Mechanical quote checking is an existing idea (see [Verifiable by Design](https://arxiv.org/abs/2404.03862) for related work).
 
-**Browser demo** (`docs/`, no keys): ask a question, edit the clauses, or browse all 50 results.
+**[Browser demo](https://siddhantdamre.github.io/GreenClause/)** (`docs/`, no keys): ask a question, edit the clauses, or browse all 50 results.
 
 ```bash
 python -m http.server -d docs 8000      # then open http://localhost:8000
