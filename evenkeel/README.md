@@ -13,7 +13,33 @@ saving, and bills only for what it can prove. (Working name; no trademark check 
 
 No model API key, no digital twin of the building, no new sensors beyond meters and room temperatures.
 
-## Results
+## The live loop: the same idea for work a computer repeats
+
+`evenkeel/live.py` takes a function, a way to compare answers and any number of proposed replacements,
+from its own settings search, an engineer or an AI that writes code. It tries them on live requests, serves the
+best, goes back when a check fails, and bills on one running floor (`evenkeel/meter.py`) that covers the total of every
+change at every moment, whatever the drift. The proof is in the module's docstring.
+
+    auto = LiveAutopilot(report, harm=lambda right, got: float(right != got), proposals=[("indexed", report_index)], size=len)
+    answer = auto(request)          # use it in place of report(request)
+    auto.statement()                # proven floor, bill, harm ceiling, log check
+
+Measured, not simulated: ten real jobs on one machine, 6,000 requests a run, inputs changing part-way,
+wrong replacements mixed in.
+
+| Test | Runs | Floor ever above the truth | Median job's saving | Predictions met |
+|---|---|---|---|---|
+| [First](experiments/RESULTS_4.json), [plan](experiments/PREREG_4.md) | 50 | 0 | 48 % | 5 of 5 |
+| [After one fix](experiments/RESULTS_5.json), [plan](experiments/PREREG_5.md) | 30 | 0 | 53 % | 2 of 2 |
+
+The jobs are untuned code picked by us, so the savings say that the loop works, not what a company would save.
+It needs work that is safe to run twice. Processor time was measured, not energy. A few wrong answers can be served before
+a check catches them: about 2 in 10,000 over the nine exact jobs, 0.6 % in the worst run.
+The inequality is published work (Howard, Ramdas and colleagues 2021; Waudby-Smith and colleagues 2022).
+
+    python experiments/live/run.py "word count" 1 6000 out.json      # needs pandas pillow scikit-learn orjson zstandard
+
+## The building autopilot: results
 
 | Version | New sites / runs | Median yearly saving, timers left on | Median yearly saving, well run | Extra discomfort within 2 points | Billed above the true saving | Predictions met |
 |---|---|---|---|---|---|---|

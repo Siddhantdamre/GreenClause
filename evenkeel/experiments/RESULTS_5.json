@@ -1,0 +1,202 @@
+{
+ "runs": 30,
+ "floor_broken": 0,
+ "closest_gap_pct": -0.07372529300807094,
+ "median_job_saving": 53.442445183329056,
+ "jobs_always_proven": 8,
+ "harm_ok": 30,
+ "ba_off_5pt": 26,
+ "ba_over_5pt": 4,
+ "ba_sized_off_5pt": 22,
+ "ba_sized_over_5pt": 10,
+ "options_tried": 172,
+ "options_dropped_for_bad_answers": 48,
+ "logs_ok": 30,
+ "pooled_saving": 55.256733382169244,
+ "jobs": {
+  "closest name": {
+   "seeds": 3,
+   "saved": 35.375012681634985,
+   "saved_min": 14.762619733204074,
+   "saved_max": 46.62988508782934,
+   "floor": 24.69951504356137,
+   "proven": 3,
+   "first_proof": 966,
+   "bad_served": 0.06162464985994398,
+   "ba_err": 6.142921003647375,
+   "ba_sized_err": 12.311965194003658,
+   "ended_on": [
+    "closest_first",
+    "closest_first",
+    null
+   ]
+  },
+  "compress": {
+   "seeds": 3,
+   "saved": -0.3565549735919529,
+   "saved_min": -0.5934879724967826,
+   "saved_max": -0.15056011219110982,
+   "floor": -1.3435874991483396,
+   "proven": 0,
+   "first_proof": 1000000000,
+   "bad_served": 0.0,
+   "ba_err": 59.168808098731496,
+   "ba_sized_err": 33.409429053624166,
+   "ended_on": [
+    null,
+    null,
+    null
+   ]
+  },
+  "database report": {
+   "seeds": 3,
+   "saved": 88.23840405587137,
+   "saved_min": 87.00725549132014,
+   "saved_max": 89.61611466728164,
+   "floor": 63.25270583566011,
+   "proven": 3,
+   "first_proof": 925,
+   "bad_served": 0.0,
+   "ba_err": 19.60536348317337,
+   "ba_sized_err": 216.88311554524316,
+   "ended_on": [
+    "report_two",
+    "report_index",
+    "report_index"
+   ]
+  },
+  "file fingerprint": {
+   "seeds": 3,
+   "saved": -0.7269109517712526,
+   "saved_min": -1.0114486088592671,
+   "saved_max": -0.20719513761311142,
+   "floor": -6.679688454663573,
+   "proven": 0,
+   "first_proof": 1000000000,
+   "bad_served": 0.0,
+   "ba_err": 6.594192751337142,
+   "ba_sized_err": 2.186496443468763,
+   "ended_on": [
+    "digest_whole",
+    null,
+    "digest_whole"
+   ]
+  },
+  "json tally": {
+   "seeds": 3,
+   "saved": 31.110111061444975,
+   "saved_min": 30.747169586329875,
+   "saved_max": 31.5176090648062,
+   "floor": 21.49565281044321,
+   "proven": 3,
+   "first_proof": 1512,
+   "bad_served": 0.0,
+   "ba_err": 26.305788106354463,
+   "ba_sized_err": 23.231142929302948,
+   "ended_on": [
+    "tally_orjson",
+    "tally_orjson",
+    "tally_orjson"
+   ]
+  },
+  "model answers": {
+   "seeds": 3,
+   "saved": 66.73607069871906,
+   "saved_min": 65.3234975790959,
+   "saved_max": 67.44573869931402,
+   "floor": 58.314275051982484,
+   "proven": 3,
+   "first_proof": 508,
+   "bad_served": 4.1645658263305325,
+   "ba_err": 5.306995369593409,
+   "ba_sized_err": 5.306995369593409,
+   "ended_on": [
+    "answer_ask_if_unsure",
+    null,
+    null
+   ]
+  },
+  "monthly averages": {
+   "seeds": 3,
+   "saved": 75.17129749946913,
+   "saved_min": 74.3048445820513,
+   "saved_max": 75.89372365029097,
+   "floor": 65.24156113591268,
+   "proven": 3,
+   "first_proof": 687,
+   "bad_served": 0.0,
+   "ba_err": 40.44091451225691,
+   "ba_sized_err": 6.922930721365313,
+   "ended_on": [
+    "monthly_split",
+    "monthly_split",
+    "monthly_split"
+   ]
+  },
+  "nearest points": {
+   "seeds": 3,
+   "saved": 84.02910681039363,
+   "saved_min": 83.56484982590396,
+   "saved_max": 84.89976498477297,
+   "floor": 78.37203087273153,
+   "proven": 3,
+   "first_proof": 497,
+   "bad_served": 0.0,
+   "ba_err": 8.876798041943777,
+   "ba_sized_err": 8.876798041943777,
+   "ended_on": [
+    "near_tree",
+    "near_tree",
+    "near_tree"
+   ]
+  },
+  "thumbnail": {
+   "seeds": 3,
+   "saved": 40.148819667939044,
+   "saved_min": 38.870487609320534,
+   "saved_max": 40.87098631796284,
+   "floor": 33.12702081970329,
+   "proven": 3,
+   "first_proof": 1629,
+   "bad_served": 0.0,
+   "ba_err": 48.5890046317512,
+   "ba_sized_err": 9.967990960606906,
+   "ended_on": [
+    "progressive=False, method=BOX",
+    "progressive=False, method=BOX",
+    "method=BOX, progressive=False"
+   ]
+  },
+  "word count": {
+   "seeds": 3,
+   "saved": 79.97550515367661,
+   "saved_min": 79.52436134818139,
+   "saved_max": 80.4922391295889,
+   "floor": 65.92041063444928,
+   "proven": 3,
+   "first_proof": 610,
+   "bad_served": 0.0,
+   "ba_err": 49.79040420696126,
+   "ba_sized_err": 6.989912354418194,
+   "ended_on": [
+    "count_one",
+    "count_one",
+    "count_one"
+   ]
+  }
+ },
+ "big_savers": 23,
+ "big_savers_proven": 23,
+ "verdicts": {
+  "1 floor holds": true,
+  "2 proof kept": true
+ },
+ "long_run": {
+  "job": "json tally",
+  "requests": 59950,
+  "saved_pct": 12.221408718315079,
+  "floor_pct": 10.983626866442226,
+  "ledger_ok": true,
+  "worst_gap": -0.012377818518728542
+ }
+}
