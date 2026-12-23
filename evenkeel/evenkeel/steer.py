@@ -7,7 +7,8 @@ keep it cheap and safe on live work:
   * a trial serves the request, so it costs only the difference, and it is stopped if it runs long;
   * a setting's answers are compared with the old way's before it is trusted, and at each promotion;
   * everything lost to searching is capped at a small share of the work (RISK), so a dead end stays cheap;
-  * the proof uses the cheapest rate of re-runs for the size of the period (proof.py).
+  * the proof uses the cheapest rate of checks for the size of the period (proof.py). On most checks the old way
+    serves the request instead of being run as well; a few are run twice, to compare answers.
 
 engine needs: options() -> [(name, value)], run(x, settings, limit) -> (answer, cost, finished),
 optionally probe(x, settings) -> (fingerprint of the plan, cost)
@@ -26,14 +27,14 @@ class Kind:
 
 
 class Pilot:
-    VET, PROMOTE, LIMIT, EXPLORE, UNSURE, RISK = 2, 5, 1.5, 0.35, 0.4, 0.03
+    VET, PROMOTE, LIMIT, EXPLORE, UNSURE, RISK, TWICE, HOPE = 2, 5, 1.5, 0.35, 0.4, 0.03, 0.005, 0.15
 
     def __init__(self, engine, kind, same, period: int, seed=1, warmup=0.08, alpha=0.05):
         self.e, self.kind, self.same, self.period = engine, kind, same, period
         self.rng = random.Random(seed); self.options = engine.options(); self.kinds: dict[str, Kind] = {}
         self.effect = {o: [0.0, 0.0] for o in self.options}; self.vetted = {o: 0 for o in self.options}; self.strikes = {o: 0 for o in self.options}
         self.n = 0; self.warm = int(period * warmup); self.alpha = alpha; self.floor = None; self.spent = self.known = self.lost = 0.0
-        self.err = {g: 0.0 for g in (0.0, 0.5, 1.0)}; self.ledger = Ledger(); self.count = dict(old=0, new=0, trial=0, stopped=0, check=0, harm=0, probe=0)
+        self.ledger = Ledger(); self.count = dict(old=0, new=0, trial=0, stopped=0, swap=0, check=0, harm=0, probe=0)
         self.rate = None; self.price = None
 
     @staticmethod
@@ -46,7 +47,7 @@ class Pilot:
 
     # ---- one request ---------------------------------------------------------------
     def __call__(self, x):
-        self.n += 1; k = self.kinds.setdefault(self.kind(x), Kind())
+        self.n += 1; self.seen_old = None; k = self.kinds.setdefault(self.kind(x), Kind())
         if self.floor is None and self.n > self.warm: self._start()
         if self.floor is None or len(k.old) < 3: return self._old(x, k)
         o = None; usual = self.spent / self.n
@@ -55,21 +56,26 @@ class Pilot:
         if self.lost < purse and self.rng.random() < self.EXPLORE * min(2.0, k.mean / usual): o = self._choose(x, k)
         opts = self._with(k.base, o) if o else k.base
         if not opts: return self._old(x, k)
+        must = (o and self.vetted[o] < self.VET) or (not o and k.verify)
+        guess = k.mean; swap = min(1.0, self.rate * guess); p = 1.0 if must else min(1.0, swap + self.TWICE)   # guess and chance fixed first
+        coin = self.rng.random()
+        if not must and coin < swap:                                       # the old way serves this one instead
+            out, c0, good = self.e.run(x, {}, None); self.count["swap"] += 1; self.spent += c0; self.floor.add(guess, p, c0); self._saw(k, c0)
+            if not good: raise RuntimeError(out)
+            return out
+        check = must or coin < p
         lim = self.LIMIT * self._usual(k) + 0.002 if o else None
         out, c, ok = self.e.run(x, self._cfg(opts), lim); self.count["trial" if o else "new"] += 1
         if not ok:                                                         # too slow or broken: the old way answers
             self.count["stopped"] += 1; right, c0, good = self.e.run(x, {}, None)
-            self.spent += c + c0; self.floor.add(0, 1, c0); self._saw(k, c0)
-            if o and c < 0.5 * lim: self.strikes[o] = 2                    # it failed rather than ran long: not usable here
+            self.spent += c + c0; self.floor.add(guess, p, c0 if check else None); self._saw(k, c0)
+            if o and good and c < 0.5 * lim: self.strikes[o] = 2                    # it failed rather than ran long: not usable here
             if o: self.lost += c; self._score(k, o, opts, max(c, lim) * 1.5)
             else:
-                k.fails += 1
+                k.fails += good
                 if k.fails > 1: k.base = frozenset()
             if not good: raise RuntimeError(right)
             return right
-        guess, all_g = self._guess(k, opts, c)
-        must = (o and self.vetted[o] < self.VET) or (not o and k.verify)
-        p = 1.0 if must else min(1.0, self.rate * guess); check = must or self.rng.random() < p       # the coin comes after the work and the guess
         self.spent += c
         if o: self.lost += c - self._usual(k); self._score(k, o, opts, c)
         else: a = k.arms[opts]; a[0] += 1; a[1] += c; a[2] += math.log(c / k.mean); a[3] += math.log(c / k.mean) ** 2
@@ -77,7 +83,6 @@ class Pilot:
         right, c0, good = self.e.run(x, {}, None); self.count["check"] += 1
         self.spent += c0; self.floor.add(guess, p, c0); self._saw(k, c0)
         if must: self.lost += c0
-        for g, m in all_g.items(): self.err[g] = 0.99 * self.err[g] + math.log(c0 / m) ** 2
         harm = self.same(right, out) if good else 0.0
         if harm:
             self.count["harm"] += 1; k.banned.add(opts)
@@ -92,11 +97,11 @@ class Pilot:
         out, c, ok = self.e.run(x, {}, None); self.count["old"] += 1; self.spent += c
         if self.floor is None: self.known += c
         else: self.floor.add(0, 1, c)
-        self._saw(k, c); 
+        self._saw(k, c)
         if not ok: raise RuntimeError(out)
         return out
 
-    def _saw(self, k, c): k.old = (k.old + [c])[-40:]; k.mean = sum(k.old) / len(k.old)
+    def _saw(self, k, c): self.seen_old = c; k.old = (k.old + [c])[-40:]; k.mean = sum(k.old) / len(k.old)
 
     def _start(self):
         """Set the rate of checks once, from the warm-up: how much work, how big, how predictable."""
@@ -105,14 +110,8 @@ class Pilot:
             for i, v in enumerate(k.old):
                 rest = k.old[:i] + k.old[i + 1:]
                 if rest: m = sum(rest) / len(rest); c.append(m); r.append((v - m) ** 2 / m)
-        n = len(c); self.rate, self.price, aim = plan(self.UNSURE * (self.period - self.n), sum(c) / n, sum(x * x for x in c) / n, sum(r) / n, self.alpha)
+        n = len(c); self.rate, self.price, aim = plan(self.UNSURE * (self.period - self.n), sum(c) / n, sum(x * x for x in c) / n, sum(r) / n, self.alpha, self.HOPE)
         self.floor = Floor(1 / self.rate, self.alpha, aim); self.ledger.add("start", options=len(self.options), rate=self.rate, price=self.price)
-
-    # ---- guessing the old cost: the kind's usual cost, nudged by how this request compared with its siblings ----
-    def _guess(self, k, opts, c):
-        a = k.arms.get(opts); rel = c / (a[1] / a[0]) if a and a[0] >= 3 else 1.0
-        g = {e: k.mean * min(3.0, max(1 / 3, rel ** e)) for e in self.err}
-        return g[min(self.err, key=self.err.get)], g
 
     def _usual(self, k): a = k.arms.get(k.base) if k.base else None; return a[1] / a[0] if a else k.mean
 
@@ -127,7 +126,6 @@ class Pilot:
             k.skip.add(o); self.effect[o][1] += 0.5
         return None
 
-    # ---- choosing ------------------------------------------------------------------------------------------------
     def _pick(self, k):
         best, pick = 0.0, None
         for o in self.options:

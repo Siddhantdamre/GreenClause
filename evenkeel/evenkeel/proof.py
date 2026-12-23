@@ -8,8 +8,18 @@ Whatever the method, if n re-runs have all come back as expected, it is still po
 the requests would have cost nothing, as long as (1-d)^n > alpha. An honest floor must allow for that,
 so it sits about T*log(1/alpha)/n below the truth, and the total loss is at least
     n + T*log(1/alpha)/n  >=  2*sqrt(T*log(1/alpha)),
-a share 2*sqrt(log(1/alpha)/T) of the spend. When the old cost can't be guessed better than to a relative
-error s, telling two averages apart adds a second limit, about 3*(z*s/2)^(2/3) * T^(-1/3).
+a share 2*sqrt(log(1/alpha)/T) of the spend (up to lower-order terms, for a floor that is nearly always that high).
+
+Swap, don't repeat. A re-run costs a whole request. If the old way serves the request *instead*, which is an
+ordinary random holdout, a check costs only the saving it gives up. With a saving of share S the limit becomes
+    2*sqrt(S*log(1/alpha)/T),
+so a saving can be proven once T is past about 4*log(1/alpha)/S requests, or 12/S at 95%. It also covers work
+that must not be done twice. The coin must then come before the work, and answers are not compared, so a few
+re-runs are kept for that.
+
+When the old cost can't be guessed better than to a relative
+error s, telling two averages apart adds a second limit, about 3*S^(1/3)*(z*s/2)^(2/3) * T^(-1/3)
+(S = 1 for re-runs).
 Both shares go to zero as work grows. A fixed share of checks, which is what we used before, never does.
 
 The plan below checks a request with chance proportional to its guessed cost, which keeps every single
@@ -51,19 +61,20 @@ class Floor:
         return max(0.0, self.est - hi)
 
 
-def plan(requests: float, mean: float, mean_sq: float, noise: float, alpha: float = 0.05) -> tuple[float, float, int]:
+def plan(requests: float, mean: float, mean_sq: float, noise: float, alpha: float = 0.05, check_cost: float = 1.0) -> tuple[float, float, int]:
     """Best rate r, to check with chance r*guess, the expected price of proof as a share of old spend, and the aim.
-    mean, mean_sq: of the guesses. noise: mean of (old - guess)^2 / guess."""
+    mean, mean_sq: of the guesses. noise: mean of (old - guess)^2 / guess.
+    check_cost: 1 for a re-run, the expected share saved for a swap."""
     best = (1 / mean, math.inf, 0)
     for i in range(241):
         r = 10 ** (-5 + i / 48) / mean; f = Floor(1 / r, alpha); sq = requests * noise / r
         gap, aim = min(((f.need - math.log(AIM) + v * sq) / k, j) for j, (k, v) in enumerate(zip(f.k, f.v)))
-        cost = r * requests * mean_sq + gap
+        cost = check_cost * r * requests * mean_sq + gap
         if cost < best[1]: best = (r, cost, aim)
     return best[0], best[1] / (requests * mean), best[2]
 
 
-def limit(requests: float, noise: float = 0.0, alpha: float = 0.05) -> float:
-    """The share of spend that no method built on random re-runs can get below (equal-sized requests)."""
+def limit(requests: float, noise: float = 0.0, alpha: float = 0.05, check_cost: float = 1.0) -> float:
+    """The share of spend that no method built on random checks can get below (equal-sized requests)."""
     z = 1.6449 if alpha == 0.05 else math.sqrt(2 * math.log(1 / alpha))
-    return max(2 * math.sqrt(math.log(1 / alpha) / requests), 3 * (z * noise / 2) ** (2 / 3) * requests ** (-1 / 3))
+    return max(2 * math.sqrt(check_cost * math.log(1 / alpha) / requests), 3 * check_cost ** (1 / 3) * (z * noise / 2) ** (2 / 3) * requests ** (-1 / 3))
