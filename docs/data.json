@@ -1,0 +1,830 @@
+{
+ "documents": [
+  {
+   "id": "ups_runtime",
+   "title": "Section 26 33 53 - UPS Battery Autonomy",
+   "text": "The uninterruptible power supply system shall provide a minimum battery runtime of 15 minutes at full rated load before transfer to standby generation is required. Runtime shall be verified by load-bank test and documented in the commissioning report."
+  },
+  {
+   "id": "ups_efficiency",
+   "title": "Section 26 33 53 - UPS Electrical Efficiency",
+   "text": "UPS modules shall achieve a minimum electrical conversion efficiency of 96 percent when operating at rated load, measured in double-conversion online mode per manufacturer test data submitted with the equipment submittal."
+  },
+  {
+   "id": "wue",
+   "title": "Section 23 00 00 - Water Usage Effectiveness (WUE) Target",
+   "text": "The mechanical cooling system design shall achieve an annualized Water Usage Effectiveness of 0.20 liters per kilowatt-hour or better, calculated per The Green Grid WUE methodology, favoring air-side or water-side economization over cooling-tower makeup water consumption."
+  },
+  {
+   "id": "cooling_cycles",
+   "title": "Section 23 25 00 - Condenser Water Cycles of Concentration",
+   "text": "Condenser water chemistry shall be maintained between 3 and 6 cycles of concentration. Operation below 3 cycles indicates excessive blowdown and water waste; operation above 6 cycles risks scale formation and corrosion on heat-exchange surfaces."
+  },
+  {
+   "id": "waste_heat_recovery",
+   "title": "Section 23 52 00 - Waste-Heat Recovery System",
+   "text": "A minimum of 10 percent of total rejected heat from the mechanical plant shall be captured and reused, whether for adjacent building heating, domestic hot water preheat, or an equivalent beneficial-use application documented in the design narrative."
+  },
+  {
+   "id": "generator_load",
+   "title": "Section 26 32 13 - Standby Generator Load-Bank Testing",
+   "text": "Standby generators shall be load-bank tested between 30 percent and 80 percent of rated nameplate capacity. Sustained operation below 30 percent risks wet-stacking from incomplete combustion; operation above 80 percent leaves insufficient headroom for step loads during an N+1 failover event."
+  },
+  {
+   "id": "ggbs",
+   "title": "Section 03 30 00 - GGBS Cement Replacement in Structural Concrete",
+   "text": "Structural concrete mix designs shall incorporate Ground Granulated Blast-furnace Slag (GGBS) as cement replacement at a rate of 30 to 50 percent by mass, balancing embodied-carbon reduction against early-strength development needed to hold the construction schedule."
+  },
+  {
+   "id": "site_security_fencing",
+   "title": "Section 32 31 00 - Perimeter Security Fencing",
+   "text": "Perimeter fencing shall be a minimum of 2.4 meters in height with anti-climb mesh and shall be inspected quarterly for integrity as part of the physical security program."
+  },
+  {
+   "id": "employee_parking",
+   "title": "Section 01 50 00 - Temporary Construction Parking",
+   "text": "Contractor personnel parking during the construction period shall be designated in the lay-down area shown on drawing C-102 and shall not obstruct the fire lane at any time."
+  },
+  {
+   "id": "fire_suppression",
+   "title": "Section 21 20 00 - Clean Agent Fire Suppression",
+   "text": "The white space shall be protected by a clean-agent fire suppression system sized for the room volume, with a minimum hold time of 10 minutes and cross-zone smoke detection required for pre-action discharge."
+  }
+ ],
+ "questions": [
+  {
+   "q": "How long do the batteries have to carry the full load before the generators take over?",
+   "group": "paraphrase",
+   "gold": "ups_runtime",
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "ups_runtime",
+    "score": 0.34964012804940936,
+    "missing": [
+     "carry",
+     "generator",
+     "take",
+     "over"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "For how many minutes must battery autonomy last at full rated load?",
+   "group": "paraphrase",
+   "gold": "ups_runtime",
+   "split": "heldout",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "ups_runtime",
+    "score": 0.44934795658590343,
+    "missing": [
+     "last"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What conversion efficiency is needed for the UPS modules in double-conversion mode?",
+   "group": "paraphrase",
+   "gold": "ups_efficiency",
+   "split": "dev",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "ups_efficiency",
+    "score": 0.58222789433313,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "How efficient do the uninterruptible power supply modules need to be?",
+   "group": "paraphrase",
+   "gold": "ups_efficiency",
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "ups_runtime",
+    "score": 0.2692026847333441,
+    "missing": [
+     "efficient",
+     "module"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What WUE in liters per kilowatt-hour should the cooling design hit?",
+   "group": "paraphrase",
+   "gold": "wue",
+   "split": "dev",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "wue",
+    "score": 0.5085232779306583,
+    "missing": [
+     "hit"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "How much water per kWh may the mechanical cooling consume annually?",
+   "group": "paraphrase",
+   "gold": "wue",
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "wue",
+    "score": 0.5359988249716847,
+    "missing": [
+     "kwh",
+     "consume",
+     "annually"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "Between how many cycles should condenser water chemistry be kept?",
+   "group": "paraphrase",
+   "gold": "cooling_cycles",
+   "split": "dev",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "cooling_cycles",
+    "score": 0.5307578042139535,
+    "missing": [
+     "kept"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What is the acceptable range for cooling tower concentration cycles?",
+   "group": "paraphrase",
+   "gold": "cooling_cycles",
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "cooling_cycles",
+    "score": 0.3214269828106756,
+    "missing": [
+     "acceptable",
+     "range",
+     "cool",
+     "tower"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "How much of the plant's rejected heat has to be reused?",
+   "group": "paraphrase",
+   "gold": "waste_heat_recovery",
+   "split": "dev",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "waste_heat_recovery",
+    "score": 0.4734881299491779,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "What minimum fraction of heat rejection must be recovered for building heating?",
+   "group": "paraphrase",
+   "gold": "waste_heat_recovery",
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "waste_heat_recovery",
+    "score": 0.42333328999810016,
+    "missing": [
+     "fraction",
+     "rejection",
+     "recover"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "At what share of nameplate capacity are the standby generators load tested?",
+   "group": "paraphrase",
+   "gold": "generator_load",
+   "split": "dev",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "generator_load",
+    "score": 0.3784739780567931,
+    "missing": [
+     "share"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What range of rated capacity avoids wet-stacking during generator testing?",
+   "group": "paraphrase",
+   "gold": "generator_load",
+   "split": "heldout",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "generator_load",
+    "score": 0.3730843800637056,
+    "missing": [
+     "range",
+     "avoid"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "How much slag can replace cement in the concrete mix?",
+   "group": "paraphrase",
+   "gold": "ggbs",
+   "split": "dev",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "ggbs",
+    "score": 0.37690040325092117,
+    "missing": [
+     "replace"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What replacement rate by mass is specified for blast-furnace slag?",
+   "group": "paraphrase",
+   "gold": "ggbs",
+   "split": "heldout",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "ggbs",
+    "score": 0.4616068359069875,
+    "missing": [
+     "specifi"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What is the minimum fence height around the perimeter?",
+   "group": "paraphrase",
+   "gold": "site_security_fencing",
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "site_security_fencing",
+    "score": 0.37929967686201316,
+    "missing": [
+     "fence",
+     "around"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "How often is the perimeter fence inspected?",
+   "group": "paraphrase",
+   "gold": "site_security_fencing",
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "site_security_fencing",
+    "score": 0.3497206548768342,
+    "missing": [
+     "fence"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "Where do contractors park their vehicles?",
+   "group": "paraphrase",
+   "gold": "employee_parking",
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "employee_parking",
+    "score": 0.3253807659396426,
+    "missing": [
+     "vehicle"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "Which drawing shows the lay-down area for parking?",
+   "group": "paraphrase",
+   "gold": "employee_parking",
+   "split": "heldout",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "employee_parking",
+    "score": 0.5144721635897042,
+    "missing": [
+     "show"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "How long must the clean agent hold in the white space?",
+   "group": "paraphrase",
+   "gold": "fire_suppression",
+   "split": "dev",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "fire_suppression",
+    "score": 0.47151835717669255,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "What detection is required before the suppression system discharges?",
+   "group": "paraphrase",
+   "gold": "fire_suppression",
+   "split": "heldout",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "fire_suppression",
+    "score": 0.40390388375911324,
+    "missing": [
+     "before"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What battery chemistry must the UPS use?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "SILENCE",
+    "doc": null,
+    "score": 0.10275510294044357,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "What efficiency must the standby generators achieve?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "ups_efficiency",
+    "score": 0.18986053316093474,
+    "missing": [
+     "standby",
+     "generator"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "How often must the UPS load-bank test be repeated after commissioning?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "ups_runtime",
+    "score": 0.34680523244349126,
+    "missing": [
+     "repeat",
+     "after"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What is the WUE target for the office building?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "waste_heat_recovery",
+    "score": 0.14531766018141878,
+    "missing": [
+     "wue",
+     "target",
+     "office"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What water treatment chemicals are approved for the condenser loop?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "cooling_cycles",
+    "score": 0.2716197714977845,
+    "missing": [
+     "treatment",
+     "chemical",
+     "approv",
+     "loop"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What is the maximum condenser water supply temperature?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "cooling_cycles",
+    "score": 0.21185026609962018,
+    "missing": [
+     "maximum",
+     "supply",
+     "temperature"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "Who is responsible for operating the waste-heat recovery system?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "waste_heat_recovery",
+    "score": 0.1641106036067222,
+    "missing": [
+     "responsible",
+     "operat"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What fuel storage capacity must the standby generators have?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "generator_load",
+    "score": 0.25498184628789455,
+    "missing": [
+     "fuel",
+     "storage"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "How many hours of runtime must the generators provide?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "ups_runtime",
+    "score": 0.3009777513946011,
+    "missing": [
+     "hour",
+     "generator"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What 28-day compressive strength must the structural concrete reach?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "ggbs",
+    "score": 0.32640532391189675,
+    "missing": [
+     "28",
+     "day",
+     "compressive",
+     "reach"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What percentage of fly ash may replace cement?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "ggbs",
+    "score": 0.18845020162546058,
+    "missing": [
+     "percentage",
+     "fly",
+     "ash",
+     "replace"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What gauge of wire must the anti-climb mesh use?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "site_security_fencing",
+    "score": 0.37093476987661456,
+    "missing": [
+     "gauge",
+     "wire",
+     "use"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "How many CCTV cameras are required on the perimeter fence?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "site_security_fencing",
+    "score": 0.18841136252465793,
+    "missing": [
+     "cctv",
+     "camera",
+     "requir",
+     "fence"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "How many parking spaces must be provided for contractors?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "employee_parking",
+    "score": 0.2656722828893629,
+    "missing": [
+     "space",
+     "provid"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What clean agent gas must the fire suppression system use?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "fire_suppression",
+    "score": 0.40390388375911324,
+    "missing": [
+     "gas",
+     "use"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What is the minimum hold time for the battery room fire suppression?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "ANSWER",
+    "doc": "fire_suppression",
+    "score": 0.4174532105286533,
+    "missing": [
+     "battery"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What UPS efficiency is required in eco mode?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "ups_efficiency",
+    "score": 0.3180865753379444,
+    "missing": [
+     "requir",
+     "eco"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What PUE target must the data centre achieve?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "ups_efficiency",
+    "score": 0.26850334095558065,
+    "missing": [
+     "pue",
+     "target",
+     "centre"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What noise limit applies to the standby generators?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "generator_load",
+    "score": 0.20282062846831717,
+    "missing": [
+     "noise",
+     "limit",
+     "apply"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What cooling tower makeup water volume is allowed per day?",
+   "group": "near_miss",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "wue",
+    "score": 0.49265422549224736,
+    "missing": [
+     "volume",
+     "allow",
+     "day"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What color should the server racks be painted?",
+   "group": "off_topic",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "SILENCE",
+    "doc": null,
+    "score": 0.0,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "What is the CEO's email address?",
+   "group": "off_topic",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "SILENCE",
+    "doc": null,
+    "score": 0.0,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "What is on the lunch menu for the site canteen?",
+   "group": "off_topic",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "SILENCE",
+    "doc": null,
+    "score": 0.0,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "Who won the cricket match last night?",
+   "group": "off_topic",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "SILENCE",
+    "doc": null,
+    "score": 0.0,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "What is the project's budget in rupees?",
+   "group": "off_topic",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "SILENCE",
+    "doc": null,
+    "score": 0.0,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "When is the next board meeting?",
+   "group": "off_topic",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "ups_efficiency",
+    "score": 0.20457402926405918,
+    "missing": [
+     "next",
+     "board",
+     "meet"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "How do I reset my laptop password?",
+   "group": "off_topic",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "SILENCE",
+    "doc": null,
+    "score": 0.0,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "What is the weather forecast for tomorrow?",
+   "group": "off_topic",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "SILENCE",
+    "doc": null,
+    "score": 0.0,
+    "missing": []
+   },
+   "llm": {}
+  },
+  {
+   "q": "Which font should the reports use?",
+   "group": "off_topic",
+   "gold": null,
+   "split": "dev",
+   "engine": {
+    "verdict": "PARTIAL",
+    "doc": "waste_heat_recovery",
+    "score": 0.14531766018141878,
+    "missing": [
+     "font",
+     "report"
+    ]
+   },
+   "llm": {}
+  },
+  {
+   "q": "What is the capital of France?",
+   "group": "off_topic",
+   "gold": null,
+   "split": "heldout",
+   "engine": {
+    "verdict": "SILENCE",
+    "doc": null,
+    "score": 0.0,
+    "missing": []
+   },
+   "llm": {}
+  }
+ ]
+}
