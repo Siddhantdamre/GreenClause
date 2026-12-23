@@ -1,0 +1,13 @@
+262 plants, 371 Mt baseline, claimed cut 3.39 Mt, 2% audit tolerance 7.36 Mt; largest 20 plants hold 37%
+ceiling   0% above baseline, all reports true:  50% of the cut:   5.7 visits   80% of the cut:  13.5 visits
+ceiling   2% above baseline, all reports true:  50% of the cut:  17.2 visits   80% of the cut:  37.6 visits
+ceiling   5% above baseline, all reports true:  50% of the cut:  31.9 visits   80% of the cut:  64.1 visits
+ceiling  10% above baseline, all reports true:  50% of the cut:  51.7 visits   80% of the cut:  93.7 visits
+
+With the 32-visit plan at a 5% ceiling, 4000 runs each. True cut, median floor, how often the floor is above the truth (5% allowed):
+  all reports true                         true  3.39 Mt   ours: floor   1.70 above truth 0.00%   Mineiro: floor  -1.65 above truth 0.00%
+  5% of plants did nothing                 true  3.22 Mt   ours: floor   1.53 above truth 0.00%   Mineiro: floor  -1.77 above truth 0.00%
+  20% of plants did nothing                true  2.72 Mt   ours: floor   0.99 above truth 0.00%   Mineiro: floor  -2.17 above truth 0.00%
+  all did nothing                          true  0.00 Mt   ours: floor  -1.95 above truth 0.03%   Mineiro: floor  -4.36 above truth 0.00%
+  10% emit 4% over baseline                true  1.56 Mt   ours: floor  -1.61 above truth 0.70%   Mineiro: floor  -3.83 above truth 0.00%
+  the 10 likeliest to escape emit 5% over  true  3.39 Mt   ours: floor   1.70 above truth 0.00%   Mineiro: floor  -1.65 above truth 0.00%

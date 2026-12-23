@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evenkeel proof loop</title>
+<meta name="claude:search" content="Interactive report on Evenkeel, software that tries changes to live computer work, keeps the ones that save, and proves its total saving with one running floor. Pick a job to replay a timed run, compare ten jobs, and estimate a fee. White, black and yellow. Also: autonomous optimisation, savings verification, cloud cost proof.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3ef);--soft:light-dark(#55554f,#b9b9b1);--slab:light-dark(#d8d8d4,#33332f);--hit:#ffe600;--rule:light-dark(#bdbdb7,#4a4a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px,(100vw - 1200px)/2)}.slab{background:var(--slab)}
+h1,h2{font-weight:500;line-height:1.06;text-wrap:balance;margin:0 0 .5em}h1{font-size:clamp(32px,4.6vw,50px);max-width:17em}h2{font-size:clamp(24px,3vw,34px)}
+p{max-width:66ch;margin:0 0 1em}a{color:inherit}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}select,input{font:inherit;font-weight:400;min-height:44px;padding:6px 10px;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:inherit;max-width:100%}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pick{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin-bottom:12px}#say{margin:0;flex:1 1 300px}
+svg{display:block;width:100%;height:clamp(260px,42vw,430px);touch-action:pan-y}svg text{font:14px "Hanken Grotesk",sans-serif;fill:var(--ink)}
+.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 28px;margin-top:20px}.fig b{display:block;font-weight:500;font-size:clamp(28px,3.6vw,42px);line-height:1.1}.fig span{color:var(--soft);font-size:15px}
+.r{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 52px;gap:12px;align-items:center;min-height:34px;font-size:15px}.t{position:relative;height:18px}.t i,.t u{position:absolute;left:0;top:0;bottom:0}.t i{background:var(--soft);opacity:.45}.t u{background:var(--ink);top:5px;bottom:5px}.r b{font-weight:500;text-align:end}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:12px}.key i{display:inline-block;width:22px;height:10px;margin-inline-end:7px}
+ol{padding-inline-start:1.2em;max-width:66ch;margin:0}li{margin-bottom:.5em}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px 56px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}@media(max-width:600px){.r{grid-template-columns:minmax(0,104px) minmax(0,1fr) 48px;font-size:14px}}
+</style></head><body>
+<header class="band"><h1>It changes live software by itself, and proves what that saved</h1>
+<div class="pick"><label for="job">Replay a real run<select id="job"></select></label><p id="say"></p></div>
+<svg id="c" role="img" aria-label="True saving and proven floor over the run"></svg><div class="fig" id="f"></div></header>
+<section class="band slab"><h2>One proof covers every change</h2><div class="two"><p>Most tools test one change at a time, then add up the wins. That goes wrong when an automation makes thousands of changes, because lucky results pile up. Evenkeel does not trust any single change. It asks one question: what would all this work have cost the old way?</p>
+<p>On a random 1 in 20 requests it also runs the old way and compares both the cost and the answer. Those surprise checks are enough to put a floor under the total saving. The floor allows a 5% chance of ever being too high, whatever changed, however it was chosen, and even if the workload shifts. The fee is charged on the floor only.</p></div></section>
+<section class="band"><h2>Ten everyday computer jobs, timed on a real machine</h2><p>__TESTTEXT__</p>
+<div class="key"><span><i style="background:var(--soft);opacity:.45"></i>True saving</span><span><i style="background:var(--ink);height:7px"></i>Proven and billable</span></div><div id="jobs"></div>
+<p style="margin-top:14px;font-size:15px">Average of __SEEDS__ runs a job, as a share of the old processor time. The number is the true saving.</p></section>
+<section class="band slab"><h2>What it could be worth</h2><p>These are your assumptions, not our results. A well-tuned company would save far less than the test jobs: Google reports that one AI-found scheduling rule <a href="https://deepmind.google/en/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">recovers 0.7%</a> of its computers' work.</p>
+<div class="calc"><label for="bill">Computing bill a year, $<input id="bill" type="number" min="0" step="100000" value="10000000"></label><label for="part">Share that can be safely run twice, %<input id="part" type="number" min="0" max="100" value="30"></label><label for="save">Proven saving on that share, %<input id="save" type="number" min="0" max="100" value="15"></label><label for="fee">Our share of proven savings, %<input id="fee" type="number" min="0" max="100" value="20"></label></div><output class="fig" id="o" for="bill part save fee"></output></section>
+<section class="band"><h2>What this does not show</h2><div class="two"><ol><li>The jobs are ones we picked, in plain, untuned code. They show that the loop works, not how much a company would save.</li><li>No company has used it. It ran on one rented cloud machine.</li><li>Checking works only for work that is safe to run twice, such as reading, converting, searching and answering. It does not suit payments or sending messages.</li></ol><ol start="4"><li>A few bad answers can get out before a check catches them. __HARM__</li><li>We measured processor time. This machine has no power meter, so energy and carbon are not proven.</li><li>The mathematics is built on published work (<a href="https://arxiv.org/abs/2210.10768">Waudby-Smith and colleagues, 2022</a>). Using it as one bill for an autopilot is our addition; we found no product doing this in a limited search.</li></ol></div></section>
+<script>{
+const D=__DATA__,$=i=>document.getElementById(i),pc=x=>(x<=-.5?'−':'')+Math.abs(x).toFixed(0)+'%',cap=s=>(s[0].toUpperCase()+s.slice(1)).replace('Json','JSON');
+$('job').innerHTML=D.runs.map((r,i)=>`<option value="${i}">${cap(r.job)}</option>`).join('');$('job').value=D.start;let at=null;
+function draw(){const r=D.runs[$('job').value],s=$('c'),W=s.clientWidth,H=s.clientHeight,L=46,R=W<600?14:120,T=26,B=34,n=r.c.at(-1)[0],all=r.c.flatMap(p=>[p[1],p[2]]),hi=Math.max(10,...all)*1.08,lo=Math.min(0,Math.max(-40,Math.min(...all)));
+const x=v=>L+v/n*(W-L-R),y=v=>T+(hi-Math.max(lo,v))/(hi-lo)*(H-T-B),P=k=>r.c.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[k]).toFixed(1)).join('');
+const st=hi>60?20:hi>25?10:5;let g='';for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v?'--rule':'--ink'})"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${pc(v)}</text>`;
+const pos=r.c.filter(p=>p[2]>0),e=r.c.at(-1),bill=pos.length?`<path d="M${x(pos[0][0])} ${y(0)}${pos.map(p=>`L${x(p[0]).toFixed(1)} ${y(p[2]).toFixed(1)}`).join('')}L${x(e[0])} ${y(0)}Z" fill="var(--hit)"/>`:'';
+let ly=y(e[1])+5,fy=y(e[2])+5;if(fy-ly<18)fy=ly+18;
+s.innerHTML=bill+g+`<line x1="${x(r.late)}" x2="${x(r.late)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${x(r.late)}" y="16" text-anchor="middle">Inputs change</text><path d="${P(1)}" fill="none" stroke="var(--soft)" stroke-width="2"/><path d="${P(2)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+
+(W<600?'':`<text x="${W-R+8}" y="${ly}">True saving</text><text x="${W-R+8}" y="${fy}">Proven floor</text>`)+`<text x="${L}" y="${H-8}">Start</text><text x="${W-R}" y="${H-8}" text-anchor="end">${n.toLocaleString('en-US')} requests</text>`+(at?`<line x1="${x(at[0])}" x2="${x(at[0])}" y1="${T}" y2="${H-B}" stroke="var(--ink)"/>`:'');
+s.onpointermove=ev=>{const v=(ev.clientX-s.getBoundingClientRect().left-L)/(W-L-R)*n;at=r.c.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a);draw();$('say').textContent=`After ${at[0].toLocaleString('en-US')} requests: true saving ${pc(at[1])}, proven floor ${pc(at[2])}.`};s.onpointerleave=()=>{at=null;draw();say()}}
+function say(){const r=D.runs[$('job').value],e=r.c.at(-1);$('say').textContent=`${r.note} The thick line is what it can prove at that moment, and the yellow area is what it could bill on.${innerWidth<600?' The thin line is the true saving.':''}`;
+$('f').innerHTML=[[pc(e[1]),'true saving over the whole run'],[pc(e[2]),e[2]>0?'proven, so billable':'proven, so no bill'],[r.tried,'changes it tried'],[r.bad,'tried and dropped for bad answers']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}
+$('job').onchange=()=>{at=null;draw();say()};say();const ro=new ResizeObserver(draw);ro.observe($('c'));
+$('jobs').innerHTML=D.jobs.map(j=>`<div class="r"><span>${cap(j.job)}</span><div class="t" title="True ${pc(j.saved)}, billable ${pc(j.bill)}"><i style="width:${Math.max(0,j.saved)}%"></i><u style="width:${j.bill}%"></u></div><b>${pc(j.saved)}</b></div>`).join('');
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US');function calc(){const v=i=>+$(i).value||0,s=v('bill')*v('part')*v('save')/1e4,f=s*v('fee')/100;$('o').innerHTML=[[usd(s),'proven saving a year'],[usd(f),'our fee'],[usd(s-f),'left with the customer']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}
+for(const i of['bill','part','save','fee'])$(i).addEventListener('input',calc);calc();
+}</script></body></html>

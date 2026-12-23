@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prove the promise</title>
+<meta name="claude:search" content="Interactive tool that asks whether a promised saving can be proven. It plans which items to check, draws them from a public number, and issues a certificate with the most that can honestly be claimed. Opens on India's carbon-market plants as a map of blocks, with a measured AI saving, your own list, and sustainability-linked bonds. Blue, white and magenta. Also: audit sampling planner, savings verification.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#eef2ff);--soft:light-dark(#46547a,#b3bddb);--rule:light-dark(#c3cbe0,#34436f);--deep:light-dark(#0b1f4b,#0d1d47);--hit:#e0115f;--hit2:light-dark(#c40b51,#ff6a9f);--pale:light-dark(#eef1f9,#0f1b3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,3.6vw,56px);padding-inline:max(5vw,16px,(100vw - 1240px)/2)}.deep{background:var(--deep);color:#fff}.pale{background:var(--pale)}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .45em}h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
+p{max-width:68ch;margin:0 0 1em}a{color:inherit}.small{font-size:14.5px}
+button,select,input,textarea{font:inherit;color:inherit;border-radius:4px}select,input,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--soft);background:var(--bg)}textarea{line-height:1.45;font-size:15px;resize:vertical}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--hit);min-height:32px}
+button{min-height:44px;padding:9px 18px;border:1px solid currentColor;background:none;font-weight:600;cursor:pointer}button.go{background:var(--hit);border-color:var(--hit);color:#fff}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hit2);outline-offset:3px}.deep :focus-visible{outline-color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tabs button[aria-pressed=true]{background:#fff;color:#0b1f4b;border-color:#fff}
+label[for=unit],label[for=csv],label[for=paste],label[for=tol]{display:block;margin-bottom:4px}#say{font-size:18px;max-width:74ch}#map{display:block;width:100%;height:clamp(300px,36vw,440px)}#map rect{stroke:var(--deep);stroke-width:1.2}#map text{font:600 14px "Red Hat Text",sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1f4b;stroke-width:4px;pointer-events:none}#map.can rect{cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;margin:10px 0 0}.key i{display:inline-block;width:14px;height:14px;margin-inline-end:7px;vertical-align:-2px;border:1.5px solid transparent}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:16px 28px;align-items:start}.ctl label{display:grid;gap:3px;font-weight:600;font-size:15px}.ctl small{font-weight:400;font-size:14px;color:var(--soft)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;align-items:center}
+.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(96px,auto);gap:12px;align-items:center;margin-bottom:8px}.bar div{height:30px;position:relative;background:var(--pale)}.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}.bar.p i{background:var(--hit);transition:width .7s}.bar b{font-size:20px;text-align:end;white-space:nowrap}
+#verdict{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;font-size:clamp(23px,2.9vw,33px);line-height:1.15;margin-bottom:18px;max-width:30em}#many{margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px 52px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:middle}td input{max-width:170px}
+.res{font-weight:600;min-height:1.6em;margin-top:10px}.bad{color:var(--hit2)}ul{margin:0;padding-inline-start:1.2em;max-width:70ch}li{margin-bottom:.5em}[hidden]{display:none!important}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar div{grid-column:1/-1;grid-row:2;height:22px}td input{max-width:120px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main><section class="band deep"><h1>Can this promise be proven?</h1>
+<div class="tabs" id="tabs"><button data-d="india" aria-pressed="true">India's carbon market</button><button data-d="lm" aria-pressed="false">A measured AI saving</button><button data-d="own" aria-pressed="false">Your own list</button></div>
+<p id="say"></p><svg id="map" role="img"></svg><div class="key" id="key"></div></section>
+
+<section class="band" id="ownbox" hidden><h2>Your list</h2><div class="two"><div><label for="csv"><b>One line each: name, before, now</b></label><textarea id="csv" rows="9" spellcheck="false"></textarea><p class="res bad" id="csvbad" role="status"></p></div>
+<div><p>Use any promise made of parts: buildings, suppliers, machines, farms. "Before" is the agreed starting figure and "now" is what each one reports. Both use the same unit.</p><label for="unit"><b>Unit</b></label><input id="unit" maxlength="20" style="max-width:220px"><p class="small" style="margin-top:12px">The 24 buildings shown at first are made up. Your list stays in this browser.</p></div></div></section>
+
+<section class="band"><h2>Plan the checks</h2><div class="ctl">
+<label for="goal"><span>Prove at least <span id="goalv"></span></span><input type="range" id="goal" min="10" max="90" step="5" value="50"><small>of the claimed saving, if the claims are true</small></label>
+<label for="ceil" data-cut><span>No one is above <span id="ceilv"></span></span><input type="range" id="ceil" min="0" max="15" step="1" value="5"><small>of their starting figure. An assumption you must be able to defend.</small></label>
+<label for="err" data-cut><span>Inspector's steady error <span id="errv"></span></span><input type="range" id="err" min="0" max="2" step="0.1" value="0"><small>if every inspection reads low by this much</small></label>
+<label for="truth" data-sim>What really happened (made up)<select id="truth"><option value="honest">Everyone told the truth</option><option value="fifth">1 in 5 cut nothing but said they did</option><option value="none">Nobody cut anything</option></select><small>You can also click a plant to make it lie.</small></label>
+<label for="seed">Public number<input id="seed" maxlength="60" autocomplete="off"><small>picks who is checked. In real use, a number nobody controls, such as a lottery draw held after the list is fixed.</small></label></div>
+<p id="need" style="margin:20px 0 0"></p>
+<div class="act"><button class="go" id="run">Draw and check</button><button id="again">Try another number</button><button id="thousand" data-real>Repeat 1,000 times</button></div></section>
+
+<section class="band pale" id="enter" hidden><h2>Enter what the checks found</h2><p>These were drawn. Check each one, without warning if it could still change its figure, and type the true "now" figure.</p><div class="scroll"><table><thead><tr><th>Name</th><th>Reported</th><th>Found</th></tr></thead><tbody id="found"></tbody></table></div><div class="act"><button id="same">Fill with the reported figures</button></div></section>
+
+<section class="band" id="result" aria-live="polite"><p id="verdict"></p><div id="bars"></div><p id="note" class="small"></p><p id="many" role="status"></p></section>
+
+<section class="band pale"><h2>The certificate</h2><div class="two"><div><p>It holds the full list, the public number and every check. Anyone can redo the draw and the sum without trusting us. Change one digit and the check fails.</p><p class="small" id="print" style="overflow-wrap:anywhere"></p><div class="act"><button id="copy">Copy certificate</button></div><p class="res" id="copied" role="status"></p></div>
+<div><label for="paste"><b>Check a certificate</b></label><textarea id="paste" rows="5" spellcheck="false" placeholder="Paste a certificate here"></textarea><div class="act"><button id="checkit">Check it</button><button id="tamper">Try a forged one</button></div><p class="res" id="checked" role="status"></p></div></div></section>
+
+<section class="band"><h2>When the promise is a single number</h2><div class="two"><div><p>A sustainability-linked bond often rests on one figure against one target, so there is nothing to sample. What matters is how far the result is from the target. These are 42 targets in 29 real bonds.</p><label for="tol"><b>Allow for an error of <span id="tolv"></span></b><input type="range" id="tol" min="0" max="10" step="0.5" value="2"></label><p id="tolsay" role="status"></p><p class="small">Exploratory: the error levels are illustrative, and no verifier's own limit was measured. Distance is relative to the target, or to the required cut where the target is a cut. Separately, 45 of 56 bonds already due could not be judged at all from public documents.</p></div><div class="scroll"><table><thead><tr><th>Bond issuer</th><th>Target</th><th>Result</th></tr></thead><tbody id="bonds"></tbody></table></div></div></section>
+
+<section class="band deep"><h2>How it works, and where it stops</h2><div class="two"><div><h3>The rule</h3><p>Bigger claims get a bigger chance of being checked, and the chance is fixed before the draw. Each check adds or removes evidence so exactly that a false claim has at most a 5% chance of passing. If the claims are true, no other rule can reliably promise more from the same checks.</p><p>The theory builds on published work on betting-style statistics and audit sampling. The exact rule and its planner are ours. On a list like India's, with no false claims found, a classic size-based audit sample needs about as many visits. The gain is on streams of changing work. The proofs have not been peer reviewed.</p></div>
+<div><h3>The limits</h3><ul><li>India's targets and baselines are real, from the official gazette. The plants' reports are assumed to sit exactly on target, and the inspections are made up, because neither is public. Nothing here says any plant misreported.</li><li>262 plants are included. Refineries are left out because their unit does not convert to tonnes.</li><li>If someone unchecked is above the ceiling you set, the guarantee fails.</li><li>Facts must be fixed before the public number is known, and the checks must find the truth.</li><li>The AI saving was timed on one machine, with a small model and a known shortcut.</li></ul></div></div></section></main>
+<script>__ENGINE__</script>
+<script>{
+const D=__DATA__,E=Promise1,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SAMPLE=['Head office',900,780,'Annex',310,270,'North campus',1450,1230,'South campus',1380,1190,'Library',420,365,'Laboratory',2100,1820,'Data hall',2600,2290,'Sports hall',380,330,'Canteen',260,228,'Workshop',540,470,'Warehouse A',610,520,'Warehouse B',590,515,'Clinic',480,420,'Training centre',350,300,'Hostel 1',720,615,'Hostel 2',705,610,'Hostel 3',690,600,'Theatre',330,290,'Garage',180,160,'Greenhouse',240,205,'Print shop',210,182,'Archive',150,133,'Reception',120,104,'Pump house',460,395];
+let S={ds:'india',goal:50,ceil:5,err:0,truth:'honest',seed:'20261223',lies:{},csv:SAMPLE.reduce((a,x,i)=>a+(i%3===0?(i?'\n':'')+x:', '+x),''),unit:'MWh',found:{},drawn:false};
+let d,P,T,groups,hit=[],shown=0,timer=0,cert=null,rects=[],goal=0;
+const big=(v,u=d.unit)=>{const a=Math.abs(v);if(d.id==='india')return(v/1e6).toFixed(2)+' Mt';return(a>=100?Math.round(v).toLocaleString('en'):+v.toPrecision(3))+' '+u},pct=v=>Math.round(100*v)+'%';
+function parse(){const items=[],bad=[];S.csv.split(/\r?\n/).forEach((l,i)=>{if(!l.trim())return;let a=l.split('\t');if(a.length<3)a=l.split(';');if(a.length<3)a=l.split(',');const n=x=>{x=x.trim().replace(/[ ,](?=\d{3}\b)/g,'');return/^\d*\.?\d+(e[+-]?\d+)?$/i.test(x)?+x:NaN};const rep=n(a.pop()||''),base=n(a.pop()||''),name=a.join(',').trim();if(name&&base>=0&&rep>=0&&base<1e15&&rep<1e15)items.push({name,base,rep});else if(i||/\d/.test(l))bad.push(i+1)});
+$('csvbad').textContent=bad.length?`Line ${bad.slice(0,6).join(', ')}${bad.length>6?' and more':''} can't be read, so nothing is drawn yet. Use: name, before, now.`:items.length<2?'Add at least two lines.':items.length>3000?'Up to 3,000 lines work here.':'';return $('csvbad').textContent?[]:items}
+function load(){
+  if(S.ds==='india'){const n=D.plants.length;d={id:'india',title:"India carbon market, 2025-26 targets",unit:'tCO2',kind:'cut',ceil:S.ceil/100,err:S.err/100,items:D.plants.map(([name,g,base,rep])=>({name,g,base,rep}))};
+    T=d.items.map((x,i)=>(S.lies[i]!==undefined?S.lies[i]:S.truth==='none'||S.truth==='fifth'&&(i*7)%5===0)?x.base:x.rep)}
+  else if(S.ds==='lm'){d={id:'lm',title:'Small AI text model: plain way against a shortcut',unit:'s',kind:'replace',ceil:0,err:0,items:D.lm.rows.map(([k,,n],i)=>({name:'Request '+(i+1),g:k+' words in',base:D.lm.guess[k][0],sd:D.lm.guess[k][1],rep:n}))};T=D.lm.rows.map(r=>r[1])}
+  else{d={id:'own',title:'My list',unit:S.unit||'units',kind:'cut',ceil:S.ceil/100,err:S.err/100,items:parse().map(x=>({...x,g:''}))};T=null}
+  goal=S.goal/100;P=d.items.length>1?E.plan(d,goal):null}
+function tree(list,x,y,w,h,out){ // squarified blocks: list of [size, id]
+  list=list.filter(a=>a[0]>0).sort((a,b)=>b[0]-a[0]);let tot=E.sum(list.map(a=>a[0]));
+  while(list.length&&w>0&&h>0){const side=Math.min(w,h),A=w*h/tot;let row=[],s=0,worst=1/0;
+    while(list.length){const t=s+list[0][0],mx=Math.max(row.length?row[0][0]:0,list[0][0]),mn=list[0][0],r=Math.max(side*side*mx/(t*t*A),t*t*A/(side*side*mn));if(r>worst)break;worst=r;s=t;row.push(list.shift())}
+    const th=s*A/side;let o=0;for(const[a,id]of row){const l=a*A/th;out[id]=w<=h?[x+o,y,l,th]:[x,y+o,th,l];o+=l}
+    if(w<=h){y+=th;h-=th}else{x+=th;w-=th}tot-=s}return out}
+function draw(){const v=$('map'),W=v.clientWidth,H=v.clientHeight;if(!W)return;v.setAttribute('viewBox',`0 0 ${W} ${H}`);const by={};d.items.forEach((x,i)=>(by[x.g]??=[]).push([x.base,i]));
+  const names=Object.keys(by),G=tree(names.map(n=>[E.sum(by[n].map(a=>a[0])),n]),0,0,W,H,{}),B={};let lab='';
+  for(const n of names){const g=G[n];if(!g)continue;tree(by[n],g[0]+1,g[1]+1,g[2]-3,g[3]-3,B);if(n&&g[2]>n.length*8.6+14&&g[3]>30)lab+=`<text x="${g[0]+9}" y="${g[1]+21}">${esc(n)}</text>`}
+  v.innerHTML=Object.entries(B).map(([i,r])=>`<rect data-i="${i}" x="${r[0].toFixed(1)}" y="${r[1].toFixed(1)}" width="${r[2].toFixed(1)}" height="${r[3].toFixed(1)}"><title></title></rect>`).join('')+lab;
+  rects=[];v.querySelectorAll('rect').forEach(r=>rects[r.dataset.i]=r);paint()}
+const lied=i=>d.kind==='cut'&&T&&T[i]>d.items[i].rep*(1+1e-9);
+function paint(){let c=0;const done=S.drawn&&shown>=hit.filter(Boolean).length;d.items.forEach((x,i)=>{const r=rects[i];if(!r)return;const seen=S.drawn&&hit[i]&&c++<shown,p=P?P.p[i]:0,own=d.id==='own'&&S.found[i]>x.rep;
+  const due=seen&&d.id==='own'&&!(S.found[i]>=0);r.style.fill=due?'#9fb6f5':seen?(lied(i)||own?'#e0115f':'#fff'):`color-mix(in srgb,#8fb0ff ${Math.round(14+62*Math.min(1,p*1.6))}%,#0b1f4b)`;r.style.stroke=due?'#fff':done&&!hit[i]&&lied(i)?'#ff6a9f':'';r.style.strokeWidth=due?'3':done&&!hit[i]&&lied(i)?'2.4':'';r.style.opacity=S.drawn&&!seen?.62:1;
+  r.firstChild.textContent=`${x.name}: ${big(x.base)}, claims ${big(x.rep)}. Chance of a check: ${P?(100*p).toFixed(p<.1?1:0):0}%`});
+  $('map').setAttribute('aria-label',`${d.items.length} blocks sized by starting figure. ${S.drawn?hit.filter(Boolean).length+' were checked.':''}`);$('map').classList.toggle('can',d.id==='india');
+  const k=(c,t,b)=>`<span><i style="background:${c};border-color:${b||'transparent'}"></i>${t}</span>`,L=d.kind==='cut'&&T&&d.items.some((x,i)=>lied(i))||d.id==='own'&&d.items.some((x,i)=>S.found[i]>x.rep);
+  $('key').innerHTML=k('#6d88cc','Lighter: likelier to be checked')+(d.id==='own'&&hit.some((h,i)=>h&&!(S.found[i]>=0))?k('#9fb6f5','Drawn, result to enter','#fff'):'')+(d.id==='own'&&!hit.some((h,i)=>h&&S.found[i]>=0)?'':k('#fff',d.kind==='cut'?'Checked, claim was true':'Checked'))+(L?k('#e0115f','Checked, claim was false'):'')+(L&&T?k('transparent','Claim was false, not checked','#ff6a9f'):'')}
+function texts(){const n=d.items.length,C=n?E.claim(d):0,V=E.total(d);
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.ds));document.querySelectorAll('[data-cut]').forEach(e=>e.hidden=d.kind!=='cut');document.querySelectorAll('[data-sim]').forEach(e=>e.hidden=d.id!=='india');document.querySelectorAll('[data-real]').forEach(e=>e.hidden=d.id==='own');$('ownbox').hidden=d.id!=='own';
+  $('goalv').textContent=S.goal+'%';$('ceilv').textContent=100+ +S.ceil+'%';$('errv').textContent=(+S.err).toFixed(1)+'%';
+  $('say').textContent=d.id==='india'?`${n} plants must cut ${big(C)} of CO2 in the scheme's first year. Ordinary audits may pass an error of up to 2%, which adds up to ${big(.02*E.sum(d.items.map(x=>x.rep)))}. So clean audit reports alone can't prove the cut. A few surprise visits can.`
+   :d.id==='lm'?`A shortcut claims to save ${big(C)} of processor time over ${n} AI requests. The slow way was never run in normal use, so nobody can see the saving. Re-running a few requests the slow way proves it. All timings here are real.`
+   :n?`${n} items claim to have cut ${big(C)} together, ${pct(C/V)} of their starting ${big(V)}. How many must you check before you can say so?`:'Add your list below.';
+  const u=d.id==='india'?'surprise visits':d.id==='lm'?'re-runs':'checks';
+  $('need').innerHTML=P?`The plan needs about <b>${Math.max(1,Math.round(P.visits))} ${u}</b> out of ${n}.`+(d.kind==='cut'&&n<=600?` Picking everyone with equal chances would take about ${Math.round(E.flat(d,goal))} under the same rule.`:'')
+   :!n?'':C<=0?'The list claims no saving, so there is nothing to prove.':d.err?`<b>No number of checks can prove this.</b> If inspections may read ${(+S.err).toFixed(1)}% low, that alone could hide ${big(d.err*V)}, against a claimed ${big(C)}. Better inspections are needed, not more of them.`:'This goal is out of reach.';
+  for(const b of['run','again','thousand'])$(b).disabled=!P}
+function bars(floor,truth){const C=E.claim(d),top=Math.max(C,truth||0,floor||0)||1,row=(n,v,c,t)=>`<div class="bar ${c}"><span>${n}</span><div><i style="width:${Math.max(0,100*v/top).toFixed(2)}%"></i></div><b>${t}</b></div>`;
+  $('bars').innerHTML=row('Claimed',C,'',big(C))+row('Proven',floor===null?0:floor,'p',floor===null?'':floor>0?big(floor):'nothing')+(truth===null?'':row('True',truth,'',big(truth)))}
+const real=()=>T?(d.kind==='cut'?E.total(d)-E.sum(T):E.sum(T)-E.sum(d.items.map(x=>x.rep))):null;
+function finish(){const n=hit.filter(Boolean).length,seen=T||S.found,C=E.claim(d),miss=d.id==='own'?hit.some((h,i)=>h&&!(S.found[i]>=0)):false;cert=null;$('many').textContent='';
+  if(miss){const left=hit.filter((h,i)=>h&&!(S.found[i]>=0)).length;$('verdict').textContent=`${left} of ${n} results still to enter`;bars(null,null);$('note').textContent=''}
+  else if(E.over(d,hit,seen)){$('verdict').textContent='The ceiling was too low, so nothing can be certified';bars(null,null);$('note').textContent='At least one checked item was above the ceiling. Raise it, then take a new public number.'}
+  else{cert=E.certificate(d,P,S.seed,seen);const f=cert.floor,t=real();
+   $('verdict').textContent=f>0?`After ${n} ${n===1?'check':'checks'}, you can honestly claim at least ${big(f)}`:`After ${n} ${n===1?'check':'checks'}, no saving is proven`;bars(f,t);
+   const caught=d.kind==='cut'?d.items.filter((x,i)=>hit[i]&&seen[i]>x.rep*(1+1e-9)).length:0,all=T&&d.kind==='cut'?d.items.filter((x,i)=>lied(i)).length:0;
+   $('note').textContent=(f>0?`That is ${pct(f/C)} of the claim. `:'')+(caught?`${caught} false ${caught===1?'claim was':'claims were'} found${all?` out of ${all}`:''}. The proof allows for the ones not found. `:all?`${all===1?'The one false claim was not':`None of the ${all} false claims was`} drawn this time. `:'')+'This way of claiming is too high at most 5 times in 100.'+(d.id==='lm'&&t>C?' The true saving beat the claim because the slow way took longer than expected.':'')}
+  $('print').textContent=cert?`Fingerprint of the plan: ${cert.fingerprint}`:'';$('copy').disabled=$('tamper').disabled=!cert;paint()}
+function go(anim){clearInterval(timer);save();if(!P){S.drawn=false;hit=[];cert=null;$('enter').hidden=true;$('verdict').textContent=!d.items.length?'Add your list to begin':E.claim(d)<=0?'There is no saving to prove':'This promise can\'t be proven this way';if(d.items.length&&E.claim(d)>0)bars(0,null);else $('bars').innerHTML='';$('note').textContent=$('print').textContent=$('many').textContent='';$('copy').disabled=$('tamper').disabled=true;paint();return}
+  hit=E.draw(E.sha256(E.write(d,P)),S.seed,P.p);S.drawn=true;const n=hit.filter(Boolean).length;$('enter').hidden=d.id!=='own';if(d.id==='own')form();
+  if(!anim||d.id==='own'||matchMedia('(prefers-reduced-motion:reduce)').matches){shown=n;finish();return}
+  shown=0;$('verdict').textContent='Checking…';bars(null,null);$('note').textContent=$('many').textContent='';paint();timer=setInterval(()=>{shown+=Math.max(1,Math.ceil(n/24));if(shown>=n){shown=n;clearInterval(timer);finish()}else paint()},45)}
+function form(){$('found').innerHTML=hit.map((h,i)=>h?`<tr><td>${esc(d.items[i].name)}</td><td>${esc(d.items[i].rep.toLocaleString('en'))}</td><td><input id="f${i}" data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="Found for ${esc(d.items[i].name)}" value="${S.found[i]>=0?S.found[i]:''}"></td></tr>`:'').join('')||'<tr><td colspan="3">Nobody was drawn this time. That can happen with a small plan, and the result below allows for it.</td></tr>'}
+function redo(anim){load();texts();if(d.items.length)draw();else{$('map').innerHTML='';rects=[]}go(anim)}
+const fresh=()=>{S.seed=String(Math.floor(1e7+Math.random()*9e7));$('seed').value=S.seed};
+function fill(){for(const k of['goal','ceil','err','truth','seed','csv','unit'])$(k).value=S[k]}
+function save(){try{localStorage.setItem('promise-own',JSON.stringify({csv:S.csv,unit:S.unit}))}catch{}}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ds=b.dataset.d;S.found={};$('paste').value=$('checked').textContent=$('copied').textContent='';redo(true)};
+let wait=0;for(const k of['goal','ceil','err'])$(k).oninput=e=>{S[k]=+e.target.value;S.found={};load();texts();clearTimeout(wait);wait=setTimeout(()=>redo(false),120)};
+$('truth').onchange=e=>{S.truth=e.target.value;S.lies={};fresh();redo(true)};
+$('seed').onchange=e=>{S.seed=e.target.value.trim()||'1';e.target.value=S.seed;S.found={};redo(true)};
+for(const k of['csv','unit'])$(k).oninput=e=>{S[k]=e.target.value;if(k==='csv')S.found={};clearTimeout(wait);wait=setTimeout(()=>redo(false),350)};
+$('run').onclick=()=>{go(true);$(d.id==='own'?'enter':'result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
+$('again').onclick=()=>{fresh();S.found={};redo(true)};
+$('map').onclick=e=>{const i=e.target.dataset?.i;if(i===undefined||d.id!=='india')return;S.lies[i]=!lied(+i);fresh();redo(false)};
+$('found').oninput=e=>{const i=e.target.dataset.i,s=e.target.value.trim().replace(/,(?=\d{3}\b)/g,''),v=s===''?NaN:Number(s);if(v>=0&&isFinite(v))S.found[i]=v;else delete S.found[i];e.target.setAttribute('aria-invalid',s!==''&&!(v>=0));finish()};
+$('same').onclick=()=>{hit.forEach((h,i)=>{if(h)S.found[i]=d.items[i].rep});form();finish()};
+$('thousand').onclick=()=>{const t=real(),lim=d.kind==='cut'?t:t;let over=0,none=0,a=[];for(let r=0;r<1000;r++){const f=E.floor(d,P,P.p.map(q=>Math.random()<q),T);over+=f>Math.max(0,lim)+1e-9*E.total(d);none+=f<=0;a.push(f)}a.sort((x,y)=>x-y);const m=a[500];$('many').textContent=`In 1,000 fresh draws, the proven figure was above the truth ${over} ${over===1?'time':'times'}. The rule allows 50. ${m>0?`The usual result was ${big(m)}.`:'Usually nothing was proven.'}`;$('many').scrollIntoView({block:'nearest'})};
+const verdict=v=>{const r=$('checked');r.classList.toggle('bad',!v.ok);r.textContent=v.ok?(v.floor>0?`Valid. ${v.checked} checks prove at least ${Number(v.floor.toPrecision(4)).toLocaleString('en')} ${v.d.unit}.`:`Valid. ${v.checked} checks were made and no saving is proven.`):'Not valid. '+v.bad[0]};
+const look=()=>{try{verdict(E.check($('paste').value.trim()))}catch(e){verdict({ok:false,bad:[e.message]})}};$('checkit').onclick=look;
+$('tamper').onclick=()=>{const c=JSON.parse(JSON.stringify(cert));c.floor=c.floor>0?c.floor*1.2:E.claim(d)/2;$('paste').value=JSON.stringify(c);look()};
+$('copy').onclick=async()=>{const t=JSON.stringify(cert),m=$('copied');try{await navigator.clipboard.writeText(t);m.textContent='Copied. Paste it into the box to check it, or send it to someone.'}catch{$('paste').value=t;$('paste').select();m.textContent='Copying is blocked here, so it is in the box, selected for you to copy.'}};
+function bonds(){const t=+$('tol').value/100,near=D.bonds.filter(b=>Math.abs(b[2])<t);$('tolv').textContent=(100*t).toFixed(1)+'%';$('tolsay').innerHTML=`<b>${near.length} of 42 targets</b> were met or missed by less than that, a margin that measurement and assurance error could plausibly exceed.`;
+  $('bonds').innerHTML=[...D.bonds].sort((a,b)=>Math.abs(a[2])-Math.abs(b[2])).slice(0,11).map(b=>`<tr${Math.abs(b[2])<t?' style="font-weight:600"':''}><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td>${b[2]>=0?'met':'missed'} by ${(100*Math.abs(b[2])).toFixed(1)}%</td></tr>`).join('')+'<tr><td colspan="3">The other 31 are more than 10% away.</td></tr>'}
+$('tol').oninput=bonds;
+function start(s){try{const o=JSON.parse(localStorage.getItem('promise-own'));if(typeof o?.csv==='string'&&o.csv.trim())S.csv=o.csv,S.unit=String(o.unit||'')}catch{}if(s?.ds)S={...S,...s};fill();bonds();const f=S.found;redo(!s?.ds);S.found=f}
+window.claude?.hot?.snapshot?.(()=>S);const h=window.claude?.hot;if(h?.ready)h.ready(start);else start(h?.data);
+const ro=new ResizeObserver(()=>{if(d?.items.length)draw()});ro.observe($('map'));
+}</script></body></html>

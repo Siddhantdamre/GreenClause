@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evenkeel energy autopilot</title>
+<meta name="claude:search" content="Product page and interactive demo for Evenkeel, software that tries small heating and cooling changes in large buildings, proves what they save and bills only for that. Pick a simulated building to see its year as a wall of windows, compare claims with the true saving, and estimate a bill. Dusk colours. Also: building energy savings demo, HVAC optimisation results.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#ffd6b8,#241a2e);--ink:light-dark(#2b1b30,#fbeadf);--soft:light-dark(#6b4c5e,#c9afbb);--wall:light-dark(#4a2f4f,#120c18);--lit:#ffd45e;--old:light-dark(#8fb7cc,#6f9bb3);--try:light-dark(#b9708f,#a5607e);--card:light-dark(#fff1e6,#33263f);--line:light-dark(#e3b596,#54415f);--ek:light-dark(#7a3fa0,#a873d1);--ba:light-dark(#c4501b,#d9692f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px,(100vw - 1160px)/2)}
+h1,h2{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin-block:0 .4em;text-wrap:balance}h1{font-weight:800;font-size:clamp(32px,5vw,50px);max-width:19em}h2{font-size:clamp(24px,3.2vw,34px)}
+h3{font:600 17px/1.3 Gabarito,sans-serif;margin:18px 0 6px}p{max-width:68ch;margin:0 0 1em}.w p,.w h2{margin-inline:0}
+.alt{background:var(--card)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin-block:18px 14px}label{display:grid;gap:4px;font-size:14px;font-weight:600}
+select,input{font:inherit;font-weight:400;min-height:44px;padding:6px 10px;border:1px solid var(--soft);border-radius:6px;background:var(--card);color:inherit;max-width:100%}
+:focus-visible{outline:3px solid var(--ek);outline-offset:2px}
+#wall{background:var(--wall);padding:clamp(8px,1.6vw,20px);border-radius:4px 4px 0 0;display:grid;grid-template-columns:repeat(52,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:clamp(1px,.35vw,5px)}
+#wall i{aspect-ratio:3/4;border-radius:1px;background:var(--lit)}#wall .o{background:var(--old)}#wall .t{background:var(--try)}
+@media(max-width:600px){#wall{grid-template-columns:repeat(26,minmax(0,1fr));grid-template-rows:repeat(14,auto)}}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-block:10px 18px}.key i{display:inline-block;width:12px;height:15px;margin-inline-end:7px;vertical-align:-2px;border-radius:1px}
+.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px 28px;margin-block:8px}.fig b{display:block;font:800 clamp(28px,3.6vw,40px)/1.1 Gabarito,sans-serif}.fig span{font-size:15px;color:var(--soft)}
+ol{padding-inline-start:1.2em;max-width:68ch}li{margin-block-end:.5em}
+.row{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:12px;align-items:center;font-size:14px;min-height:26px}
+.trk{position:relative;height:22px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.trk:before{content:"";position:absolute;left:var(--z);top:0;bottom:0;border-left:2px solid var(--ink)}
+.trk u{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--card)}.trk .e{background:var(--ek);z-index:1}.trk .b{background:var(--ba);border-radius:2px}
+.ax{position:relative;height:22px;font-size:13px;color:var(--soft)}.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,118px) minmax(0,1fr);font-size:13px}}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:start;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
+summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-block:12px 22px}output{display:block}
+a{color:inherit}#tip{font-size:15px;min-height:1.6em}
+</style></head><body>
+<header><h1>__H1__</h1>
+<p style="max-width:62ch">Evenkeel runs a large building's heating and cooling. It tries small setting changes, keeps the ones that save energy without making rooms uncomfortable, and proves the saving by going back to the old settings on two random days a week.</p>
+<div class="top"><label for="site">Simulated building<select id="site"></select></label><label for="scen">How it was run before<select id="scen"><option value="change">Well: its timers work</option><option value="neglected">Badly: timers left on day and night</option></select></label></div>
+<div id="wall" role="img" aria-label="One window per day of the year, coloured by which settings ran"></div>
+<div class="key"><span><i style="background:var(--lit)"></i>New settings</span><span><i style="background:var(--old)"></i>Old settings, chosen at random</span><span><i style="background:var(--try)"></i>Trying changes one against another</span></div>
+<p id="tip">Each window is one day. Point at one to see what ran.</p>
+<div class="fig" id="fig"></div></header>
+<section class="alt"><h2>__H2__</h2>
+<p>The usual way to measure a saving compares this year with last year. When people, lights or equipment change, that method counts the change as a saving or hides one. Each row is one simulated building whose use moved by 10 to 30%. The line marks the true saving. A dot to the right claimed too much.</p>
+<div class="key"><span><i style="background:var(--ek);width:13px;height:13px;border-radius:50%"></i>Evenkeel</span><span><i style="background:var(--ba);width:13px;height:13px"></i>Before and after</span></div>
+<div id="cmp"></div><details><summary>Show every run as a table</summary><div class="scroll"><table id="tab"></table></div></details></section>
+<section class="w"><h2>How it works</h2><ol><li><b>Finds.</b> It reads the building's list of settings and picks up to eight kinds it can test, such as air temperature, chilled water temperature and when fans run. It refuses hot tap water, clinical rooms, kitchens and server rooms.</li><li><b>Tries.</b> For three weeks each season it switches each change on or off at random, day by day.</li><li><b>Proves.</b> For ten weeks the chosen changes run five days in seven. The other two days are drawn at random and use the old settings.</li><li><b>Bills.</b> It adds up every proving season, good and bad, and charges on the low end of the range. If the low end is zero, there is no bill. A season in which comfort was not protected is never billed.</li></ol>
+<p>It connects through BACnet, the common building-control protocol, at a weak priority, so an operator's override always wins. Letting go of a point hands it back to the building's own program. Every day and decision goes into a log that shows if anyone edits it.</p></section>
+<section class="alt w"><h2>What it could be worth to you</h2><p>The price is a share of proven savings only. These numbers scale the middle result of the simulated schools, offices and shops. They are not a quote or a promise for a real building, and hotels, hospitals and clinics saved much less.</p>
+<div class="calc"><label for="area">Floor area, square feet<input id="area" type="number" min="1000" step="1000" value="1000000"></label><label for="cost">Energy cost, $ per square foot a year<input id="cost" type="number" min="0.1" step="0.01" value="1.46"></label><label for="cond">How it is run today<select id="cond"><option value="change">Well: its timers work</option><option value="neglected">Badly: timers left on day and night</option></select></label><label for="fee">Our share of proven savings, %<input id="fee" type="number" min="0" max="100" step="1" value="25"></label></div>
+<output class="fig" id="out" for="area cost cond fee"></output><p style="margin-top:14px;font-size:14px">$1.46 is the 2018 US average for commercial buildings (<a href="https://www.eia.gov/consumption/commercial/data/2018/pdf/CBECS%202018%20CE%20Release%202%20Flipbook.pdf">US Energy Information Administration</a>). One competitor lists $0.25 per square foot a year (<a href="https://aws.amazon.com/marketplace/pp/prodview-vqmll6d5ti2am">BrainBox AI on AWS Marketplace</a>).</p></section>
+<section class="w"><h2>What is proven and what is not</h2>__LIMITS__</section>
+<script>{
+const D=__DATA__,$=i=>document.getElementById(i),f=(x,n=1)=>x.toFixed(n),pc=x=>f(x)+'%';
+const S=[...new Set(D.rows.map(r=>r.site))];$('site').innerHTML=S.map(s=>`<option value="${s}">${D.rows.find(r=>r.site==s).name}</option>`).join('');$('site').value=D.start;$('scen').value='neglected';
+const L={change:'Buildings that were run well',neglected:'Buildings with timers left on'};const K={n:'new settings',o:'old settings',t:'trying changes'};let cur;
+function show(){const r=cur=D.rows.find(r=>r.site==$('site').value&&r.scenario==$('scen').value);
+$('wall').innerHTML=[...r.days].map((c,i)=>`<i class="${c}" data-i="${i}"></i>`).join('');
+const c=`On day ${r.change[0]} its people, lights and equipment ${r.change[1]>1?'rose':'fell'} ${f(Math.abs(r.change[1]-1)*100,0)}%.`;$('tip').textContent='Each window is one day. '+c;
+$('fig').innerHTML=[[pc(r.ek_claim),`Evenkeel's claimed saving, from ${pc(r.ek_low)} to ${pc(r.ek_high)}`],[pc(r.ek_true),'true saving on the same days'],[pc(r.ek_bill),'amount it would bill on'],[(r.ek_comfort<0?'−':'+')+f(Math.abs(r.ek_comfort)),'percentage points change in uncomfortable room-hours']].map(([a,b])=>`<div><b>${a.replace('-','−')}</b><span>${b.replace(/-(?=\d)/g,'−')}</span></div>`).join('')}
+const day=e=>{const i=e.target.dataset?.i;if(i!=null)$('tip').textContent=`Day ${+i+1}: ${K[cur.days[i]]}.`};$('wall').addEventListener('pointerover',day);$('wall').addEventListener('click',day);
+$('site').onchange=$('scen').onchange=show;show();
+const C=D.rows,e=r=>r.ek_claim-r.ek_true,b=r=>r.ba_claim-r.ba_true,m=Math.ceil(Math.max(...C.flatMap(r=>[Math.abs(e(r)),Math.abs(b(r))]))/5)*5,x=v=>50+v/m*48;
+$('cmp').innerHTML=['change','neglected'].map(k=>`<h3>${L[k]}</h3>`+C.filter(r=>r.scenario==k).map(r=>`<div class="row"><span>${r.name}</span><div class="trk" style="--z:calc(50% - 1px)" title="${L[r.scenario]}. Evenkeel ${f(e(r))}, before and after ${f(b(r))} points from the truth"><u class="b" style="left:${x(b(r))}%"></u><u class="e" style="left:${x(e(r))}%"></u></div></div>`).join('')).join('')+`<div class="row"><span></span><div class="ax">${[-m,0,m].map((v,i)=>`<span style="left:${[8,50,90][i]}%">${v?`${v>0?'+':'−'}${Math.abs(v)} points`:'truth'}</span>`).join('')}</div></div>`;
+$('tab').innerHTML='<thead><tr><th>Building</th><th>Before</th><th>Evenkeel claim</th><th>True</th><th>Billed on</th><th>Before-and-after claim</th><th>True</th></tr></thead><tbody>'+D.rows.map(r=>`<tr><td>${r.name}</td><td>${L[r.scenario]}</td>${['ek_claim','ek_true','ek_bill','ba_claim','ba_true'].map(k=>`<td>${pc(r[k]).replace('-','−')}</td>`).join('')}</tr>`).join('')+'</tbody>';
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+function calc(){const k=$('cond').value,A=+$('area').value||0,c=+$('cost').value||0,p=(+$('fee').value||0)/100,E=A*c,s=E*D.year[k]/100,l=E*D.bill[k]/100;
+$('out').innerHTML=[[usd(E),'energy bill a year'],[usd(s),`saved a year at the median result, ${pc(D.year[k])}`],[usd(l*p),`our fee, on the median proven low end of ${pc(D.bill[k])}`],[usd(s-l*p),'left with you']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}
+for(const i of['area','cost','fee','cond'])$(i).addEventListener('input',calc);calc();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i);const I=['site','scen','area','cost','cond','fee'];h?.snapshot?.(()=>Object.fromEntries(I.map(i=>[i,$(i).value])));h?.ready?.(d=>{for(const i of I)if(d?.[i]!=null){$(i).value=d[i];for(const x of['input','change'])$(i).dispatchEvent(new Event(x))}})</script>
+</body></html>
