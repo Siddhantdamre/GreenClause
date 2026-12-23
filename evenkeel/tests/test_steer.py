@@ -59,3 +59,9 @@ def test_finds_the_saving_per_kind_and_never_serves_the_wrong_answer():
 def test_a_dead_end_is_cheap_and_bills_nothing():
     p, old, wrong = drive(False); s = p.statement()
     assert wrong == 0 and s["billable"] == 0 and s["spent"] < 1.06 * old
+
+
+def test_a_second_period_starts_from_what_was_learned_but_proves_it_again():
+    first, _, _ = drive(True); e = Fake(True, 5); p = Pilot(e, lambda x: x, lambda a, b: float(a != b), 3000, seed=8)
+    p.carry({k: sorted(v.base) for k, v in first.kinds.items()}); rng = random.Random(8); wrong = sum(p(x) != x for x in rng.choices("abc", k=3000)); s = p.statement()
+    assert wrong == 0 and s["low"] > 0.12 * (s["spent"] + s["estimate"]) and s["check"] >= 1

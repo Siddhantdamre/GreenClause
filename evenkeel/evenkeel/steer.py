@@ -45,6 +45,13 @@ class Pilot:
 
     def _with(self, base, o): return frozenset({b for b in base if b[0] != o[0] or o[0] == "disabled_optimizers"} | {o})
 
+    def carry(self, chosen: dict, risk: float = 0.01):
+        """Start a new period from the settings an earlier one chose. Each is compared with the old way again before it is
+        trusted, and the proof starts from zero. risk: the smaller share that further searching may lose."""
+        self.RISK = risk
+        for name, base in chosen.items():
+            k = self.kinds.setdefault(name, Kind()); k.base = frozenset(map(tuple, base)); k.verify = bool(k.base); k.arms[k.base] = [0, 0.0, 0.0, 0.0]
+
     # ---- one request ---------------------------------------------------------------
     def __call__(self, x):
         self.n += 1; self.seen_old = None; k = self.kinds.setdefault(self.kind(x), Kind())
@@ -113,7 +120,7 @@ class Pilot:
         n = len(c); self.rate, self.price, aim = plan(self.UNSURE * (self.period - self.n), sum(c) / n, sum(x * x for x in c) / n, sum(r) / n, self.alpha, self.HOPE)
         self.floor = Floor(1 / self.rate, self.alpha, aim); self.ledger.add("start", options=len(self.options), rate=self.rate, price=self.price)
 
-    def _usual(self, k): a = k.arms.get(k.base) if k.base else None; return a[1] / a[0] if a else k.mean
+    def _usual(self, k): a = k.arms.get(k.base) if k.base else None; return a[1] / a[0] if a and a[0] else k.mean
 
     def _choose(self, x, k):
         """Pick an option worth a trial. If the software can say what it would do, options that change nothing are skipped."""
@@ -147,7 +154,7 @@ class Pilot:
         a[0] += 1; a[1] += c; a[2] += y; a[3] += y * y; e = self.effect[o]; e[0] += max(-1.0, min(1.0, y - self._now(k))); e[1] += 1
         if a[0] < self.PROMOTE: return
         m = a[2] / a[0]; se = math.sqrt(max(a[3] / a[0] - m * m, 1e-4) / a[0]); b = k.arms.get(k.base) if k.base else None
-        now = b[1] / b[0] if b else k.mean
+        now = b[1] / b[0] if b and b[0] else k.mean
         if m + 1.5 * se < self._now(k) - 0.01 and a[1] / a[0] < 0.98 * now:
             k.base = opts; k.verify = True; k.fails = 0; k.skip = set(); k.plans = {}; self.ledger.add("switch", request=self.n, to=sorted(opts), ratio=a[1] / a[0] / k.mean)
 
