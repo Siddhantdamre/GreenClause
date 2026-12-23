@@ -84,7 +84,10 @@ class LiveAutopilot:
     def _guess(self, size, cost):
         g = {k: v[0] / v[1] * u if v[1] > 0 else None for (k, v), u in zip(self.by.items(), (size, cost))}
         ok = {k: v for k, v in g.items() if v is not None}
-        return (ok[min(ok, key=lambda k: self.by[k][2])] if ok else self.scale), g
+        best = ok[min(ok, key=lambda k: self.by[k][2])] if ok else self.scale
+        # Any guess is fair, but a wild one costs proof for good. When a cheap change now and then does
+        # expensive work, its own cost is a poor guide, so size keeps the guess within bounds.
+        return min(best, 3 * (g["size"] or self.scale)), g
     def _learn(self, old, size, cost, g=None):
         for k, u in (("size", size), ("cost", cost)):
             v = self.by[k]

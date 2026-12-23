@@ -1,0 +1,215 @@
+{
+ "runs": 50,
+ "floor_broken": 0,
+ "closest_gap_pct": -0.06163694391505539,
+ "median_job_saving": 47.500795475242235,
+ "jobs_always_proven": 6,
+ "harm_ok": 49,
+ "ba_off_5pt": 39,
+ "ba_over_5pt": 8,
+ "ba_sized_off_5pt": 36,
+ "ba_sized_over_5pt": 16,
+ "options_tried": 286,
+ "options_dropped_for_bad_answers": 81,
+ "logs_ok": 50,
+ "pooled_saving": 50.55587670134735,
+ "jobs": {
+  "closest name": {
+   "seeds": 5,
+   "saved": 29.483456206315616,
+   "saved_min": 0.4131410413999445,
+   "saved_max": 53.14062182148164,
+   "floor": -21.67483936191905,
+   "proven": 1,
+   "first_proof": 1000000000,
+   "bad_served": 0.24201680672268905,
+   "ba_err": 13.070139279252956,
+   "ba_sized_err": 15.81684944852824,
+   "ended_on": [
+    null,
+    "closest_first",
+    null,
+    null,
+    "closest_first"
+   ]
+  },
+  "compress": {
+   "seeds": 5,
+   "saved": 13.104382123804113,
+   "saved_min": -0.4187950322724623,
+   "saved_max": 66.43998906659625,
+   "floor": 9.230526900426034,
+   "proven": 1,
+   "first_proof": 1000000000,
+   "bad_served": 0.0,
+   "ba_err": 61.75799945430252,
+   "ba_sized_err": 36.521147589441924,
+   "ended_on": [
+    null,
+    null,
+    "compress_zstd(level=5)",
+    null,
+    null
+   ]
+  },
+  "database report": {
+   "seeds": 5,
+   "saved": 88.61536219606266,
+   "saved_min": 88.46611115827086,
+   "saved_max": 88.83234472964868,
+   "floor": 60.97903643689202,
+   "proven": 5,
+   "first_proof": 780,
+   "bad_served": 0.0,
+   "ba_err": 6.494816811766505,
+   "ba_sized_err": 189.44715410632054,
+   "ended_on": [
+    "report_index",
+    "report_index",
+    "report_index",
+    "report_index",
+    "report_two"
+   ]
+  },
+  "file fingerprint": {
+   "seeds": 5,
+   "saved": -0.720864635104738,
+   "saved_min": -0.9253015515758553,
+   "saved_max": -0.5373613428978966,
+   "floor": -7.778743613793837,
+   "proven": 0,
+   "first_proof": 1000000000,
+   "bad_served": 0.0,
+   "ba_err": 6.516754567375702,
+   "ba_sized_err": 6.682310127538164,
+   "ended_on": [
+    null,
+    null,
+    "digest_whole",
+    "digest_whole",
+    "digest_whole"
+   ]
+  },
+  "json tally": {
+   "seeds": 5,
+   "saved": 27.252714064696285,
+   "saved_min": 13.77512581104132,
+   "saved_max": 31.39465157517607,
+   "floor": 18.873212189080256,
+   "proven": 5,
+   "first_proof": 2110,
+   "bad_served": 0.02689075630252101,
+   "ba_err": 21.08758602385307,
+   "ba_sized_err": 19.465458140070844,
+   "ended_on": [
+    "tally_orjson",
+    "tally_orjson",
+    "tally_orjson",
+    null,
+    "tally_orjson"
+   ]
+  },
+  "model answers": {
+   "seeds": 5,
+   "saved": 55.82247970351717,
+   "saved_min": 10.432867278331514,
+   "saved_max": 79.24578685748678,
+   "floor": 30.370319934521454,
+   "proven": 4,
+   "first_proof": 513,
+   "bad_served": 2.680672268907563,
+   "ba_err": 10.650147772528358,
+   "ba_sized_err": 10.650147772528358,
+   "ended_on": [
+    "answer_small",
+    null,
+    null,
+    "answer_ask_if_unsure",
+    null
+   ]
+  },
+  "monthly averages": {
+   "seeds": 5,
+   "saved": 74.72281107403087,
+   "saved_min": 73.88749414851209,
+   "saved_max": 75.41586761435737,
+   "floor": 65.92776484128717,
+   "proven": 5,
+   "first_proof": 566,
+   "bad_served": 0.0,
+   "ba_err": 38.37778874857754,
+   "ba_sized_err": 10.167433676429923,
+   "ended_on": [
+    "monthly_split",
+    "monthly_split",
+    "monthly_split",
+    "monthly_split",
+    "monthly_split"
+   ]
+  },
+  "nearest points": {
+   "seeds": 5,
+   "saved": 84.65438686482115,
+   "saved_min": 84.18812026702815,
+   "saved_max": 85.497401328917,
+   "floor": 79.61074824359346,
+   "proven": 5,
+   "first_proof": 483,
+   "bad_served": 0.0,
+   "ba_err": 8.411678490996582,
+   "ba_sized_err": 8.411678490996582,
+   "ended_on": [
+    "near_tree",
+    "near_tree",
+    "near_tree",
+    "near_tree",
+    "near_tree"
+   ]
+  },
+  "thumbnail": {
+   "seeds": 5,
+   "saved": 39.1791112469673,
+   "saved_min": 38.905682351009865,
+   "saved_max": 39.62964223171847,
+   "floor": 31.70106196115735,
+   "proven": 5,
+   "first_proof": 1514,
+   "bad_served": 0.0,
+   "ba_err": 47.92527069680685,
+   "ba_sized_err": 4.843296857800386,
+   "ended_on": [
+    "method=BOX",
+    "method=BOX, progressive=False",
+    "method=BOX, progressive=False",
+    "method=BOX, progressive=False",
+    "method=BOX, progressive=False"
+   ]
+  },
+  "word count": {
+   "seeds": 5,
+   "saved": 79.83064837281263,
+   "saved_min": 79.1271224311332,
+   "saved_max": 80.42009198328039,
+   "floor": 67.32619831764882,
+   "proven": 5,
+   "first_proof": 501,
+   "bad_served": 0.0,
+   "ba_err": 40.46842061136958,
+   "ba_sized_err": 7.3466426730364764,
+   "ended_on": [
+    "count_one",
+    "count_one",
+    "count_one",
+    "count_one",
+    "count_one"
+   ]
+  }
+ },
+ "verdicts": {
+  "1 floor holds": true,
+  "2 worth having": true,
+  "3 answers stay good": true,
+  "4 usual sum misleads": true,
+  "5 nothing from nothing": true
+ }
+}
