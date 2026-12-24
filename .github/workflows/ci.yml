@@ -22,3 +22,5 @@ jobs:
       - run: python qa_engine.py
       - name: Browser engine matches the Python engine
         run: node --test docs/engine.test.mjs
+      - name: World page repairs match the published numbers
+        run: node --test docs/world/test/repair.test.mjs

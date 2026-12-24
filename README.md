@@ -60,6 +60,18 @@ python eval/compare.py                  # the table above, from stored model out
 python eval/llm_baseline.py --help      # rerun the models (needs Ollama)
 ```
 
+## GreenClause world
+
+`docs/world/` is a 3D page that carries one green promise around the real Earth.
+It meets six reasons promises can't be proven, in India, England, Tokyo, Paris
+and Miami, and fixes each one. Plants, bonds and targets are real. Inspection
+results are made up, and the Miami building is a simulation. Plant markers show
+the town or postal area in the gazette, not the gate.
+
+Run it with `python3 -m http.server -d docs`, then open `/world/`. Test the sums
+with `node --test docs/world/test/repair.test.mjs`. Scripts that built the
+maps and data are in `docs/world/build/`.
+
 ## Quickstart
 
 Python 3.10+, standard library only.

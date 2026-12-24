@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenClause world</title>
+<meta name="claude:search" content="A 3D journey over a realistic Earth that asks whether a green promise can be proven. A visitor carries one promise about energy, water or carbon to India, England, Tokyo, Paris and Miami, tries the controls in each place, and fixes one weakness at each stop. Satellite pictures, real terrain and real buildings, with a white panel and red and blue markers. Also: interactive globe, project demo, sustainability-linked bond checker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c" tabindex="0" aria-label="3D view. Drag to turn it, scroll or pinch to zoom, or use the arrow keys and plus and minus."></canvas><div id="veil"></div><div id="labels" aria-hidden="true"></div>
+<header><button id="home">GreenClause</button><nav id="nav" aria-label="Stops"></nav></header>
+<main id="panel" tabindex="-1">
+<div id="wait" role="status">Loading the Earth</div>
+<section data-s="start"><h1>Can a green promise be proven?</h1>
+<p>Promises about energy, water and carbon fail in six ways. Carry one around the world, see each problem in a real place, and fix it there.</p>
+<div class="seg" id="kinds" role="group" aria-label="Choose a promise"><button data-v="energy">Energy</button><button data-v="water">Water</button><button data-v="climate">Carbon</button></div>
+<p class="quote" id="startwords"></p>
+<div class="row3"><label for="fcut">Cut a year, %<input id="fcut" type="number" min="0.1" max="30" step="0.1"></label><label for="ferr">Audit error, %<input id="ferr" type="number" min="0.1" max="40" step="0.1"></label><label for="fsites">Places covered<input id="fsites" type="number" min="5" max="400" step="1"></label></div>
+<p class="note">Example promises. Change the numbers to try your own.</p></section>
+
+<section data-s="india"><h2>The cut is smaller than the audit's error</h2><p class="where">India, carbon</p>
+<p>India's new carbon market gave these 262 plants a legal target for 2025-26. An audit may pass a figure that is off by 2%.</p>
+<p class="big"><b id="in"></b> <span id="inlab"></span></p>
+<div class="ctl"><span id="lby">Judge the cut after</span><div class="seg" id="iy" role="group" aria-labelledby="lby"><button data-v="6">One year</button><button data-v="7">Two years</button></div><span id="lbe">Audit error allowed</span><div class="seg" id="ie" role="group" aria-labelledby="lbe"><button data-v="2">2%, as now</button><button data-v="1">1%</button></div></div>
+<p id="plant" class="note" role="status">Each column is a plant. Red means a plant that changed nothing could still pass. Tap one for its figures.</p></section>
+
+<section data-s="water"><h2>Both readings can be wrong</h2><p class="where">Haweswater, England, water</p>
+<p>English water companies must halve leaks by 2050, about 1.8% a year. Leaks can't be metered directly, and detailed estimates are off by 8 to 12%.</p>
+<p class="big"><b id="wn"></b> <span id="wlab"></span></p>
+<div class="ctl"><label for="wy">Years of cutting <output id="wyv"></output></label><input type="range" id="wy" min="1" max="20" value="1"><label for="ws">Error that repeats in both readings <output id="wsv"></output></label><input type="range" id="ws" min="0" max="90" step="10" value="0"></div>
+<p class="note">The tube shows leakage. The red band is what error alone could show, at 8% on both readings. An error that repeats every year cancels out, so keeping one method helps. The tube is an illustration, not a reading from this reservoir.</p></section>
+
+<section data-s="tokyo"><h2>The headline and the contract disagree</h2><p class="where">Tokyo, bond terms</p>
+<p>ANA, the airline, borrowed ¥20 billion on four targets and missed one. The contract asks for a penalty only at two misses.</p>
+<p class="big"><b id="tn"></b> <span id="tlab"></span></p>
+<div class="ctl"><span id="lbt">Tap a target, here or on the map</span><div class="list" id="targets" role="group" aria-labelledby="lbt"></div><span id="lbk">Penalty is due after</span><div class="seg" id="tk" role="group" aria-labelledby="lbk"><button data-v="1">One miss</button><button data-v="2">Two misses</button></div></div>
+<p class="note">In our 26-bond test, reading the headline gave the wrong answer on two of the 24 that could be judged. <a href="https://www.ana.co.jp/group/csr/basic_approach/linkedbonds/">ANA's terms and results</a></p></section>
+
+<section data-s="paris"><h2>Nobody outside can look it up</h2><p class="where">Paris, bond money</p>
+<p>We checked 27 euro bonds from Euronext's list whose test date had passed, and searched public documents for each result.</p>
+<p class="big"><b id="pn"></b> <span id="plab"></span></p>
+<div class="ctl"><span id="lbp">If every borrower published four facts</span><div class="seg" id="pp" role="group" aria-labelledby="lbp"><button data-v="0">Today</button><button data-v="1">Facts published</button></div></div>
+<ul class="facts"><li>the result</li><li>the test date</li><li>the starting figure and method</li><li>who checked it</li></ul>
+<p class="note">Each tower is one bond, and its height is the money borrowed. Dark means no answer. The towers are placed among the real buildings of La Défense for scale, not at the borrowers' offices. One list and a fixed search per bond, so the range is wide: 52% to 93%.</p></section>
+
+<section data-s="miami"><h2>It might have happened anyway</h2><p class="where">Miami, energy</p>
+<p>A mild summer cuts a power bill too. So on random days the building goes back to its old settings, and only the difference counts.</p>
+<div class="bars" id="mb"></div>
+<div class="ctl"><label for="md">Day of the year <output id="mdv"></output></label><input type="range" id="md" min="1" max="365" value="365"></div>
+<p class="note">Each tile is a day: grey for the trial, blue for new settings, red for old. This is a simulated large office in Miami's weather, not a building on this map. It is one of the clearer cases: over 15 simulated sites the average error was 6.0 points for before-and-after and 0.6 for random days.</p></section>
+
+<section data-s="visits"><h2>Nobody can afford to check everyone</h2><p class="where">India again, inspections</p>
+<p>A bigger claim gets a bigger chance of a visit, and a public number picks who. That is enough to prove half of the whole cut.</p>
+<p class="big"><b id="vn"></b> <span id="vlab"></span></p>
+<div class="ctl"><span id="lbv">Target year</span><div class="seg" id="vy" role="group" aria-labelledby="lbv"><button data-v="6">One-year cut</button><button data-v="7">Two-year cut</button></div><label for="vt">What inspectors find (made up)</label><select id="vt"><option value="honest">Every report was true</option><option value="fifth">One in five cut nothing</option><option value="none">Nobody cut anything</option></select><button id="vd">Draw a new public number</button></div>
+<div class="bars" id="vb"></div>
+<p class="note">Targets are real; reports are assumed to be on target and inspection results are invented, so plants are not named here. It assumes no plant is more than 5% above its starting figure. Older audit methods do this job slightly better on a fixed list, so the planner is useful but not a breakthrough.</p></section>
+
+<section data-s="end"><h2>A promise that can be proven</h2><div class="quote" id="endwords"></div>
+<div class="acts"><button id="copy">Copy the promise</button><button id="again">Start with another</button></div><p id="said" class="note" role="status"></p>
+<h3>The fixes help each other</h3><p>On India's 262 plants, asking for the cut over two years does two jobs.</p><div class="bars" id="eb"></div><p class="note">The nine that stay unprovable were asked for almost no cut. This is arithmetic on official targets, not a result from real audits.</p>
+<h3>What it is worth to you</h3><div class="seg" id="buyer" role="group" aria-label="Who are you?"><button data-v="fund">Bond investor</button><button data-v="owner">Building owner</button><button data-v="audit">Regulator</button></div><div id="worth"></div>
+<h3>What is not proven yet</h3><ul><li>No company has used or paid for this.</li><li>The six fixes are known ideas. Joining them into one check that rewrites a promise is ours, as far as we found.</li><li>The checker matched the known outcome on 35 of 37 bonds and headline reading on 33, which is too close to call a win.</li><li>Random days are only safe where work can switch back.</li></ul>
+<h3>Sources</h3><p class="note">Plants and targets: <a href="https://beeindia.gov.in/WriteReadData/RTF1984/RTF-PDF-f0db112734284168_1776057153.pdf">Gazette of India, October 2025</a> and <a href="https://beeindia.gov.in/WriteReadData/RTF1984/RTF-PDF-de57eb4cfcc5ab0c_1776057184.pdf">January 2026</a>. <a href="https://beeindia.gov.in/WriteReadData/RTF1984/RTF-PDF-d9cc8e301df47417_1776057016.pdf">Audit rule, page 30</a>. <a href="https://www.ofwat.gov.uk/wp-content/uploads/2018/03/Reporting-guidance-leakage.pdf">Leakage error</a>. Positions: town or postal area in each gazette address, so they can be many kilometres from the gate; nine plants are only placed in their state. Postal areas from GeoNames (CC BY 4.0). Pictures: ESA WorldCover 2021, contains modified Copernicus Sentinel data (CC BY 4.0). Earth: NASA. Terrain: Mapzen terrain tiles on AWS. Buildings and place names: Overture Maps, © OpenStreetMap contributors (ODbL). Heights are drawn taller than life in India, England and Paris.</p>
+<p class="note">Deeper tools: <a href="https://siddhantdamre.github.io/GreenClause/portfolio/">bond checker, planner and code</a>.</p></section>
+<div id="gate"><div id="lamps" role="img"></div><p id="mine"></p></div>
+<div class="go"><button id="next" class="main"></button></div>
+</main>
+<script src="prove.js"></script><script type="module" src="app.js"></script></body></html>
