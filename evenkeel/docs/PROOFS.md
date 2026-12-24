@@ -77,4 +77,4 @@ The search was wide but not exhaustive. Sections 3's formulas are leading-order,
 limit for noisy guesses.
 
 For a fixed list with no errors found, size-proportional sampling with replacement (Kaplan-Markov, Stark 2009) visits as many distinct items as our rule
-(India, half the cut, 5% ceiling: 32.1 against 31.9). Our gain is in streams with changing costs and wrong guesses.
+(India, half the cut, 5% ceiling: 32.1 against 31.9). With false claims the classic methods are slightly ahead (experiments/RESULTS_10.md). Our gain is in streams with changing costs and wrong guesses.

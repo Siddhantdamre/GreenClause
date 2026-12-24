@@ -19,7 +19,7 @@ def lists(name, rng):
         B = np.array([p[2] for p in D['plants']], float); R = np.array([p[3] for p in D['plants']], float); u = B * 1.05; cut = (B - R).sum(); n = len(B); pick = lambda s: rng.permutation(n) < round(s * n)
         T = {'no errors': R, '5% did nothing': np.where(pick(.05), B, R), '20% did nothing': np.where(pick(.2), B, R), '50% did nothing': np.where(pick(.5), B, R), 'nobody cut': B, '10% rose 4%': np.where(pick(.1), B * 1.04, R), '5 plants at the ceiling': np.where(rng.permutation(n) < 5, u, R)}
         return u - R, cut, {k: u - t for k, t in T.items()}
-    if name == 'lm': m = np.array([D['lm']['guess'][r[0]][0] for r in D['lm']['rows']]); return m, sum(m) - sum(r[2] for r in D['lm']['rows']), {'measured': np.array([r[1] for r in D['lm']['rows']])}
+    if name == 'lm': m = np.array([D['lm']['guess'][str(r[0])][0] for r in D['lm']['rows']]); return m, sum(m) - sum(r[2] for r in D['lm']['rows']), {'measured': np.array([r[1] for r in D['lm']['rows']])}
     kinds = {}; m = []; c = []; new = 0
     for k, o, w in json.load(open(sys.argv[5])):
         v = kinds.setdefault(str(k), [])

@@ -19,4 +19,6 @@ for (const [d, T, goal] of [[india, truthI, .5], [india, truthI, .8], [{ ...indi
   }
 }
 ok('a steady 2% error can never prove a 0.9% cut', E.plan({ ...india, err: .02 }, .1) === null);
+{ const P = E.plan(india, .5), at = india.items.map((x, i) => i ? x.rep : x.base * 1.05), hit = P.p.map((q, i) => i === 0 || i % 8 === 1), f = E.floor(india, P, hit, at), g = E.floor(india, P, hit, india.items.map(x => x.rep));
+  ok('one item at the ceiling lowers the proof but does not erase it', f < g && f > g - 5 * E.claim(india), `${(f / 1e6).toFixed(2)} against ${(g / 1e6).toFixed(2)} Mt`); }
 console.log(bad ? `\n${bad} FAILED` : '\nall passed'); process.exit(bad ? 1 : 0);

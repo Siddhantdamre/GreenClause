@@ -1,5 +1,6 @@
 // The promise engine: plan which items to check, draw them from a public number, and give the most that can honestly be claimed.
-// Same rule as evenkeel/exact.py with one k (the list is fixed before the draw). evenkeel/promise.py checks its certificates.
+// Same rule as evenkeel/exact.py (the list is fixed before the draw). Four fifths of the evidence bets the most allowed, k, and one
+// fifth bets half of it, so that a single item found at the ceiling cannot wipe out the whole proof (experiments/RESULTS_10.md). evenkeel/promise.py checks its certificates.
 const Promise1 = (() => {
   const enc = s => new TextEncoder().encode(s);
   const K = [], H0 = []; for (let n = 2; K.length < 64; n++) { let ok = 1; for (let d = 2; d * d <= n; d++) if (n % d === 0) { ok = 0; break; } if (ok) { const f = x => (x - Math.floor(x)) * 4294967296 >>> 0; if (H0.length < 8) H0.push(f(Math.sqrt(n))); K.push(f(Math.cbrt(n))); } }
@@ -16,7 +17,7 @@ const Promise1 = (() => {
     }
     return h.map(x => x.toString(16).padStart(8, '0')).join('');
   }
-  const ALPHA = 0.05, NEED = Math.log(1 / ALPHA), sum = a => a.reduce((x, y) => x + y, 0);
+  const ALPHA = 0.05, NEED = Math.log(1 / ALPHA), BETS = [[0.8, 1], [0.2, 0.5]], PLAN = NEED - Math.log(BETS[0][0]), sum = a => a.reduce((x, y) => x + y, 0);
 
   // An item becomes a hidden cost c >= 0 with a guess m. "cut": c = ceiling - true value. "replace": c = what the old way would have cost.
   const guess = (d, x) => d.kind === 'cut' ? Math.max(0, x.base * (1 + d.ceil) - x.rep) : x.base;
@@ -43,25 +44,26 @@ const Promise1 = (() => {
     let best = null;
     for (const j of noisy ? [1, 1.25, 1.6, 2, 2.6, 3.4, 4.5, 6, 8] : [1])
       for (let i = 0; i < 260; i++) {
-        const k = NEED / gap * Math.pow(1.03, i), p = m.map(x => { const q = -Math.expm1(-k * x * j); return q > .995 ? 1 : Math.max(q, 1e-6); });
-        if (NEED / k + (noisy ? sum(p.map((q, t) => drag(q, k, m[t], sd[t]))) : 0) <= gap * (1 + 1e-12)) { const pay = sum(p.map((q, t) => q * w[t])); if (!best || pay < best.pay) best = { k, p, pay, visits: sum(p) }; break; }
+        const k = PLAN / gap * Math.pow(1.03, i), p = m.map(x => { const q = -Math.expm1(-k * x * j); return q > .995 ? 1 : Math.max(q, 1e-6); });
+        if (PLAN / k + (noisy ? sum(p.map((q, t) => drag(q, k, m[t], sd[t]))) : 0) <= gap * (1 + 1e-12)) { const pay = sum(p.map((q, t) => q * w[t])); if (!best || pay < best.pay) best = { k, p, pay, visits: sum(p) }; break; }
       }
     return best;
   }
   // Same proof rule, every item equally likely to be checked: what picking at random costs.
   function flat(d, goal) {
     const C = claim(d), gap = C - before(d, goal * C), m = d.items.map(x => guess(d, x)), sd = d.items.map(x => x.sd || 0); let lo = 0, hi = 1;
-    const ok = p => { for (let i = 0; i < 120; i++) { const k = NEED / gap * Math.pow(1.06, i); if (NEED / k + sum(m.map((x, t) => drag(p, k, x, sd[t]))) <= gap) return true; } return false; };
+    const ok = p => { for (let i = 0; i < 120; i++) { const k = PLAN / gap * Math.pow(1.06, i); if (PLAN / k + sum(m.map((x, t) => drag(p, k, x, sd[t]))) <= gap) return true; } return false; };
     for (let i = 0; i < 12; i++) { const q = (lo + hi) / 2; ok(q) ? hi = q : lo = q; } return hi * m.length;
   }
   const clean = s => String(s).replace(/[\t\r\n]+/g, ' ').trim();
   function write(d, P) {                                                    // the plan as text: this is what gets fingerprinted
-    return ['promise-check 1', clean(d.title), clean(d.unit), 'kind ' + d.kind, 'ceiling ' + d.ceil, 'steady error ' + d.err, 'k ' + P.k, 'items ' + d.items.length]
+    return ['promise-check 2', clean(d.title), clean(d.unit), 'kind ' + d.kind, 'ceiling ' + d.ceil, 'steady error ' + d.err, 'k ' + P.k, 'items ' + d.items.length]
       .concat(d.items.map((x, i) => [clean(x.name), x.base, x.rep, P.p[i]].join('\t'))).join('\n');
   }
   function read(text) {
     const L = text.split('\n'), num = (i, w) => { if (!L[i] || !L[i].startsWith(w + ' ')) throw Error('The plan is damaged.'); return +L[i].slice(w.length + 1); };
-    if (L[0] !== 'promise-check 1') throw Error('This is not a promise certificate.');
+    if (L[0] === 'promise-check 1') throw Error('This certificate was made by an earlier version of this page. Make a new one.');
+    if (L[0] !== 'promise-check 2') throw Error('This is not a promise certificate.');
     const kind = (L[3] || '').slice(5), n = num(7, 'items'), items = [], p = [], d = { title: L[1], unit: L[2], kind, ceil: num(4, 'ceiling'), err: num(5, 'steady error'), items }, k = num(6, 'k');
     if (!['cut', 'replace'].includes(kind) || L.length !== n + 8) throw Error('The plan is damaged.');
     for (const l of L.slice(8)) { const a = l.split('\t'); items.push({ name: a[0], base: +a[1], rep: +a[2] }); p.push(+a[3]); }
@@ -70,8 +72,11 @@ const Promise1 = (() => {
   }
   const draw = (print, seed, p) => p.map((q, i) => parseInt(sha256(print + '|' + clean(seed) + '|' + i).slice(0, 13), 16) / 4503599627370496 < q);
   function floor(d, P, hit, seen) {                                         // seen[i]: what the check found, for every item drawn
-    const m = d.items.map(x => guess(d, x)), s = sum(d.items.map((x, i) => step(P.p[i], P.k, m[i], hit[i] ? cost(d, x, seen[i]) : null)));
-    return after(d, (s - NEED) / P.k - less(d));
+    const m = d.items.map(x => guess(d, x)), live = BETS.map(([w, b]) => { const k = b * P.k; return [Math.log(w) + sum(d.items.map((x, i) => step(P.p[i], k, m[i], hit[i] ? cost(d, x, seen[i]) : null))), k]; }).filter(a => a[0] > -Infinity);
+    if (!live.length) return after(d, -less(d));
+    let lo = Math.max(...live.map(([s, k]) => (s - NEED) / k)), hi = lo + Math.log(live.length) / Math.min(...live.map(a => a[1]));
+    for (let i = 0; i < 80; i++) { const x = (lo + hi) / 2, z = live.map(([s, k]) => s - k * x), t = Math.max(...z); t + Math.log(sum(z.map(v => Math.exp(v - t)))) > NEED ? lo = x : hi = x; }
+    return after(d, Math.max(0, lo) - less(d));
   }
   const over = (d, hit, seen) => d.kind === 'cut' ? d.items.filter((x, i) => hit[i] && seen[i] > x.base * (1 + d.ceil) * (1 + 1e-12)).length : 0;
   function check(text) {                                                    // re-do a certificate from nothing but its own text
