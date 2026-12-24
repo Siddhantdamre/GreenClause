@@ -5,8 +5,8 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from greenclause import check, headline_verdict
-from greenclause.data import case_series, outcome_blind
+from greenclause import check_with_basis, headline_verdict
+from greenclause.lookup import bundled
 
 ROOT = Path(__file__).resolve().parent.parent
 NODE = shutil.which("node")
@@ -15,7 +15,7 @@ NODE = shutil.which("node")
 @unittest.skipUnless(NODE, "node not installed")
 class JsParity(unittest.TestCase):
     def test_same_verdicts(self):
-        specs = outcome_blind() + case_series()
+        specs = bundled()
         script = (
             f"const GC=require({json.dumps(str(ROOT / 'demo' / 'checker.js'))});"
             "const specs=JSON.parse(require('fs').readFileSync(0,'utf8'));"
@@ -27,15 +27,15 @@ class JsParity(unittest.TestCase):
         js = {r["id"]: r for r in json.loads(res.stdout)}
         for s in specs:
             with self.subTest(i=s["id"]):
-                self.assertEqual(js[s["id"]]["v"], check(s).verdict)
+                self.assertEqual(js[s["id"]]["v"], check_with_basis(s)[0].verdict)
                 self.assertEqual(js[s["id"]]["h"], headline_verdict(s)["direction"])
                 if js[s["id"]]["o"]:
-                    self.assertEqual(js[s["id"]]["o"], check(s, "original").verdict)
+                    self.assertEqual(js[s["id"]]["o"], check_with_basis(s, "original")[0].verdict)
 
     def test_demo_page_is_built_from_current_sources(self):
         built = (ROOT / "demo" / "index.html").read_text(encoding="utf-8")
         self.assertIn((ROOT / "demo" / "checker.js").read_text(encoding="utf-8"), built)
-        for s in outcome_blind():
+        for s in bundled():
             self.assertIn(f'"id":"{s["id"]}"', built)
 
 

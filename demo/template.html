@@ -133,7 +133,7 @@ footer{font-size:14px;color:var(--mute)}
   <div class="wrap tool">
     <nav class="pick" aria-label="Bonds">
       <div class="filters" id="filters">
-        <button class="chip" data-f="all" aria-pressed="true">All 27</button>
+        <button class="chip" data-f="all" aria-pressed="true">All 28</button>
         <button class="chip" data-f="diff" aria-pressed="false">Headline differs</button>
         <button class="chip" data-f="breach" aria-pressed="false">Breaches</button>
       </div>
@@ -186,7 +186,7 @@ const LABEL = {MET:"All targets met", MISSED_NO_CONSEQUENCE:"Target missed, no c
 const byId = Object.fromEntries(SPECS.map(s => [s.id, s]));
 let cur = null, work = null, version = null, filter = "all";
 
-const isDiff = s => { const h = GC.headline(s).direction; return h !== "UNDETERMINABLE" && h !== s.gold.verdict; };
+const isDiff = s => { const h = GC.headline(s).direction; return h !== "UNDETERMINABLE" && ["BREACH", "COMPLIANT"].includes(s.gold.verdict) && h !== s.gold.verdict; };
 const clone = o => JSON.parse(JSON.stringify(o));
 
 function renderList() {
@@ -204,6 +204,7 @@ function bar(r) {
 }
 
 function editor(s, i) {
+  if (s.accounting_basis) { const b = s.accounting_basis; return `<select id="ed${i}" data-basis="${i}" aria-label="Accounting basis for ${esc(s.id)}"><option value=""${b.stated == null ? " selected" : ""}>Basis not stated</option>${Object.keys(b.readings).map(k => `<option value="${esc(k)}"${k === b.stated ? " selected" : ""}>${esc(k)}</option>`).join("")}</select>`; }
   if (s.type === "boolean") return `<select id="ed${i}" data-i="${i}"><option value="true"${s.observed === true ? " selected" : ""}>Achieved</option><option value="false"${s.observed === false ? " selected" : ""}>Not achieved</option><option value=""${s.observed == null ? " selected" : ""}>Unknown</option></select>`;
   if (s.type === "rating") return `<select id="ed${i}" data-i="${i}">${s.scale.map(x => `<option${x === s.observed ? " selected" : ""}>${esc(x)}</option>`).join("")}</select>`;
   const v = s.type === "reduction" && s.observed == null ? s.observed_reduction_pct : s.observed;
@@ -227,7 +228,7 @@ function renderCard() {
   <div class="verd">
     <div class="main ${cls}"><label>Contract-bound verdict${changed ? " (what-if)" : ""}</label><strong>${LABEL[v.verdict]}</strong><span class="tag ${v.direction}">${v.direction}</span></div>
     <div><label>Headline reading</label><strong class="tag ${h.direction}">${s.headline ? h.direction : "Not recorded"}</strong><span class="meta">${s.headline ? "issuer's figure vs nearby target" : "not applicable"}</span></div>
-    <div><label>Issuer / verifier</label><strong class="tag ${s.gold.verdict}">${esc(s.gold.verdict)}</strong><span class="meta">Tier ${esc(s.gold.tier)} gold label</span></div>
+    <div><label>Issuer / verifier</label><strong class="tag ${s.gold.verdict}">${esc(s.gold.verdict)}</strong><span class="meta">${s.gold.verdict === "NOT STATED" ? "no statement found" : `Tier ${esc(s.gold.tier)} gold label`}</span></div>
   </div>
   <div class="sec"><h3>Each target against the reported figure</h3>
     ${versions ? `<div class="rule" style="margin:0 0 10px"><label for="ver">Baseline version</label><select id="ver">${Object.keys(versions.baseline_versions).map(k => `<option${k === (version || versions.binding_baseline) ? " selected" : ""} value="${esc(k)}">${esc(k)}${k === versions.binding_baseline ? " (binding)" : " (what-if)"}</option>`).join("")}</select></div>` : ""}
@@ -277,6 +278,7 @@ card.addEventListener("change", e => {
   const el = e.target;
   if (el.id === "ver") { version = el.value; }
   else if (el.id === "rule") { const [r, k] = el.value.split(":"); work.consequence.trigger = r === "any" ? {rule: "any", k: 1} : {rule: "at_least", k: +k}; }
+  else if (el.dataset.basis != null) { work.spts[+el.dataset.basis].accounting_basis.stated = el.value || null; }
   else if (el.dataset.i != null) {
     const s = work.spts[+el.dataset.i];
     if (s.type === "boolean") s.observed = el.value === "" ? null : el.value === "true";

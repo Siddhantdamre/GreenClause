@@ -6,7 +6,7 @@ import json
 import sys
 
 from . import data, lookup
-from .checker import check
+from .basis import check_with_basis, resolve
 from .headline import headline_verdict
 from .money import price
 from .reproduce import run
@@ -14,7 +14,7 @@ from .schema import validate
 
 
 def _print_verdict(spec: dict, baseline: str | None) -> None:
-    v = check(spec, baseline)
+    v, warnings = check_with_basis(spec, baseline)
     h = headline_verdict(spec)
     print(f"\n{spec['id']}  {spec['issuer']}  ({spec.get('instrument', '')})")
     print("=" * 78)
@@ -30,6 +30,8 @@ def _print_verdict(spec: dict, baseline: str | None) -> None:
                     print(f"         {s['url']}")
     print("-" * 78)
     print(f"VERDICT: {v.verdict}  (direction {v.direction})")
+    for w in warnings:
+        print(f"WARNING: {w}")
     print(f"Headline reading would say: {h['direction']}")
     gold = (spec.get("gold") or {}).get("verdict")
     if gold:
@@ -78,7 +80,8 @@ def _run(argv=None) -> int:
                   file=sys.stderr)
             return 1
         if a.json:
-            print(json.dumps(check(spec, a.baseline).to_dict(), indent=2, ensure_ascii=False))
+            v, warnings = check_with_basis(spec, a.baseline)
+            print(json.dumps({**v.to_dict(), "warnings": warnings}, indent=2, ensure_ascii=False))
         else:
             _print_verdict(spec, a.baseline)
         return 0
@@ -101,7 +104,7 @@ def _run(argv=None) -> int:
               f"{res['matches_paper_B']}/{res['n']}, headline vs headline arm {res['matches_paper_H']}/{res['n']}")
         return 0
     if a.cmd == "price":
-        spec = data.with_economics(lookup.get(a.target))
+        spec = data.with_economics(resolve(lookup.get(a.target))[0])
         p = price(spec, a.discount)
         if a.json:
             print(json.dumps(p.to_dict(), indent=2, ensure_ascii=False))

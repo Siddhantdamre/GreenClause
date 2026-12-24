@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 specs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / "outcome_blind").glob("*.json"))]
 specs += [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / "case_series").glob("*.json"))]
+specs += [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / "worked").glob("*.json"))]
 data = json.dumps(specs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 checker = (ROOT / "demo" / "checker.js").read_text(encoding="utf-8")
 html = (ROOT / "demo" / "template.html").read_text(encoding="utf-8")

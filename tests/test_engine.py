@@ -3,6 +3,7 @@ import unittest
 
 from greenclause import check, evaluate_spt
 from greenclause.data import case_series, outcome_blind
+from greenclause.lookup import worked
 from greenclause.schema import validate
 
 
@@ -49,7 +50,7 @@ class Trigger(unittest.TestCase):
 
 class Schema(unittest.TestCase):
     def test_every_bundled_spec_validates(self):
-        for s in outcome_blind() + case_series():
+        for s in outcome_blind() + case_series() + worked():
             with self.subTest(i=s["id"]):
                 self.assertEqual(validate(s), [])
 

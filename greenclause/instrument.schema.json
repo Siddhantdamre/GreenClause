@@ -30,6 +30,15 @@
           "baseline_versions": {"type": "object", "additionalProperties": {"type": "object", "required": ["value"]}},
           "binding_baseline": {"type": "string"},
           "observed": {"type": ["number", "boolean", "string", "null"]},
+          "accounting_basis": {
+            "type": "object",
+            "description": "Which Scope 2 figure binds. stated is null when the contract does not say; readings then hold every published figure.",
+            "required": ["stated", "readings"],
+            "properties": {
+              "stated": {"type": ["string", "null"]},
+              "readings": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "required": ["observed"], "properties": {"observed": {"type": "number"}}}}
+            }
+          },
           "observed_reduction_pct": {"type": ["number", "null"]},
           "scale": {"type": "array", "items": {"type": "string"}},
           "minimum": {"type": "string"},
