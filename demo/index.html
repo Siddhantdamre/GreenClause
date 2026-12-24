@@ -304,7 +304,7 @@ function bar(r) {
 }
 
 function editor(s, i) {
-  if (s.accounting_basis) { const b = s.accounting_basis; return `<select id="ed${i}" data-basis="${i}" aria-label="Accounting basis for ${esc(s.id)}"><option value=""${b.stated == null ? " selected" : ""}>Basis not stated</option>${Object.keys(b.readings).map(k => `<option value="${esc(k)}"${k === b.stated ? " selected" : ""}>${esc(k)}</option>`).join("")}</select>`; }
+  if (s.accounting_basis) { const b = s.accounting_basis; return `<select id="ed${i}" data-basis="${i}" aria-label="Accounting basis for ${esc(s.id)}"><option value=""${b.stated == null ? " selected" : ""}>Not stated</option>${Object.keys(b.readings).map(k => `<option value="${esc(k)}"${k === b.stated ? " selected" : ""}>${esc(k)}</option>`).join("")}</select>`; }
   if (s.type === "boolean") return `<select id="ed${i}" data-i="${i}"><option value="true"${s.observed === true ? " selected" : ""}>Achieved</option><option value="false"${s.observed === false ? " selected" : ""}>Not achieved</option><option value=""${s.observed == null ? " selected" : ""}>Unknown</option></select>`;
   if (s.type === "rating") return `<select id="ed${i}" data-i="${i}">${s.scale.map(x => `<option${x === s.observed ? " selected" : ""}>${esc(x)}</option>`).join("")}</select>`;
   const v = s.type === "reduction" && s.observed == null ? s.observed_reduction_pct : s.observed;
