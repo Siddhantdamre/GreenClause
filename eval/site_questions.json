@@ -1,0 +1,466 @@
+[
+ {
+  "key": "site#01 45 00#1.8.6#3",
+  "spec": "01 45 00",
+  "clause": "1.8.6",
+  "passage": "No successor task may be advanced beyond the preparatory phase meeting until all deficiencies/rework items have been cleared by the QC Manager and concurred with by the Contracting Officer. This must be confirmed as part of the Preparatory Phase activities.",
+  "question": "Can I start the next job if there are still snags open from the last one?",
+  "answer": "all deficiencies/rework items have been cleared"
+ },
+ {
+  "key": "site#01 45 00#1.8.1#2",
+  "spec": "01 45 00",
+  "clause": "1.8.1",
+  "passage": "Review Special Inspections required by Section 01 45 35 SPECIAL INSPECTION, the Statement of Special Inspections and the Schedule of Special Inspections.",
+  "question": "What do I need to look over before special inspections start?",
+  "answer": "Statement of Special Inspections"
+ },
+ {
+  "key": "site#03 30 00#3.5.10#4",
+  "spec": "03 30 00",
+  "clause": "3.5.10",
+  "passage": "Accurately place reinforcement, securely tie at intersections, and hold in position during placing of concrete by spacers, chairs, or other approved supports. Point wire-tie ends away from the form. Unless otherwise indicated, numbers, type, and spacing of supports must conform to the Contract Documents.",
+  "question": "Which way should the ends of the tie wire face?",
+  "answer": "away from the form"
+ },
+ {
+  "key": "site#03 30 00#2.4.3.1#5",
+  "spec": "03 30 00",
+  "clause": "2.4.3.1",
+  "passage": "Store and handle aggregate in a manner that will avoid segregation and prevents contamination by other materials or other sizes of aggregates. Store aggregates in locations that will permit them to drain freely. Do not use aggregates that contain frozen lumps.",
+  "question": "How do I stop sand and gravel getting mixed together in the yard?",
+  "answer": "avoid segregation"
+ },
+ {
+  "key": "site#03 30 00#3.3#6",
+  "spec": "03 30 00",
+  "clause": "3.3",
+  "passage": "Provide runways for moving equipment. Support runways directly on formwork or structural members. Do not support runways on reinforcement. Loading applied by runways must not exceed capacity of formwork or structural members.",
+  "question": "Can we rest the barrow planks on the rebar?",
+  "answer": "Do not support runways on reinforcement"
+ },
+ {
+  "key": "site#03 30 00#2.6.1#7",
+  "spec": "03 30 00",
+  "clause": "2.6.1",
+  "passage": "Concrete for slabs to receive a hard-troweled finish must not contain an air-entraining admixture or have a total air content greater than 3 percent.",
+  "question": "How much air is allowed in the mix for a power-floated slab?",
+  "answer": "greater than 3 percent"
+ },
+ {
+  "key": "site#05 12 00#3.3#8",
+  "spec": "05 12 00",
+  "clause": "3.3",
+  "passage": "Use of gas-cutting torch in the field for correcting fabrication errors is not permitted on any major member in the structural framing. Use of a gas cutting torch will be permitted on minor members not under stress only after approval has been obtained from the Contracting Officer.",
+  "question": "Can the lads burn a beam to make it fit on site?",
+  "answer": "is not permitted on any major member"
+ },
+ {
+  "key": "site#05 12 00#1.3#9",
+  "spec": "05 12 00",
+  "clause": "1.3",
+  "passage": "Work must be erected by an AISC Structural Steel Certified Erector, in accordance with AISC 207, Category CSE. Submit AISC Structural Steel erector quality certification.",
+  "question": "Who is allowed to put up the steelwork?",
+  "answer": "AISC Structural Steel Certified Erector"
+ },
+ {
+  "key": "site#05 12 00#2.7#10",
+  "spec": "05 12 00",
+  "clause": "2.7",
+  "passage": "Drill adequate drainage holes to eliminate water traps. Hole diameter must be 13 mm 1/2 inch and location indicated on the detail drawings. Hole size and locations must not affect the structural integrity.",
+  "question": "How big do the holes need to be to let water out of the steel?",
+  "answer": "13 mm 1/2 inch"
+ },
+ {
+  "key": "site#05 12 00#2.6.1#11",
+  "spec": "05 12 00",
+  "clause": "2.6.1",
+  "passage": "Prior to erection, identify members by a painted erection mark. Connecting parts assembled in the shop for reaming holes in field connections must be match marked with scratch and notch marks. Do not locate erection markings on areas to be welded. Do not locate match markings in areas that will decrease member strength or cause stress concentrations.[ Affix embossed tags to hot-dipped galvanized members.]",
+  "question": "Where should I not paint the piece numbers on the steel?",
+  "answer": "areas to be welded"
+ },
+ {
+  "key": "site#07 52 00#1.5#13",
+  "spec": "07 52 00",
+  "clause": "1.5",
+  "passage": "Wear OSHA and ANSI/ISEA Z87.1 approved face shields, goggles, or safety glasses during torching and any other applicable roofing functions.",
+  "question": "What eye protection do the roofers need when using a torch?",
+  "answer": "face shields, goggles, or safety glasses"
+ },
+ {
+  "key": "site#07 52 00#1.9.3#14",
+  "spec": "07 52 00",
+  "clause": "1.9.3",
+  "passage": "Repair or replacement work that becomes necessary within the warranty period and must be approved by the manufacturer and accomplished in a manner so as to restore the integrity of the roof system assembly and validity of the warranty for the remainder of the warranty period.",
+  "question": "If we patch the roof while it is still under guarantee, who has to sign it off?",
+  "answer": "approved by the manufacturer"
+ },
+ {
+  "key": "site#07 84 00#3.3.1#17",
+  "spec": "07 84 00",
+  "clause": "3.3.1",
+  "passage": "Inspect all firestopping in accordance with ASTM E2393 and ASTM E2174 for firestop inspection, and document inspection results to be submitted.",
+  "question": "Which standards do we check the fire sealing against?",
+  "answer": "ASTM E2393 and ASTM E2174"
+ },
+ {
+  "key": "site#07 84 00#2.2.2#18",
+  "spec": "07 84 00",
+  "clause": "2.2.2",
+  "passage": "Provide material that is nontoxic and carcinogen free to humans at all stages of application or during fire conditions and does not contain hazardous chemicals or require harmful chemicals to clean material or equipment.",
+  "question": "Is the fire sealant allowed to contain anything poisonous?",
+  "answer": "nontoxic and carcinogen free"
+ },
+ {
+  "key": "site#07 84 00#2.2.1#19",
+  "spec": "07 84 00",
+  "clause": "2.2.1",
+  "passage": "Provide material that has a flame spread of 25 or less, and a smoke developed rating of 50 or less, when tested in accordance with ASTM E84 or UL 723. Provide an approved firestopping material as listed in UL Fire Resistance or by a nationally recognized testing laboratory.",
+  "question": "How much smoke is the fire stop product allowed to give off?",
+  "answer": "50 or less"
+ },
+ {
+  "key": "site#08 71 00#3.1.1.2#21",
+  "spec": "08 71 00",
+  "clause": "3.1.1.2",
+  "passage": "Provide interlocking, self adjusting type on heads and jambs and flexible hook type at sills. Nail weatherstripping to door 25 mm 1 inch on center and to heads and jambs at 100 mm 4 inch on center.",
+  "question": "How far apart do the nails go on the door draught strip?",
+  "answer": "25 mm 1 inch on center"
+ },
+ {
+  "key": "site#08 71 00#2.3.5.3#22",
+  "spec": "08 71 00",
+  "clause": "2.3.5.3",
+  "passage": "Provide in accordance with ANSI/BHMA A156.2, Series 4000, Grade 2. Install locks for exterior doors with threaded roses or concealed machine screws.",
+  "question": "What screws hold the locks on outside doors in the housing units?",
+  "answer": "threaded roses or concealed machine screws"
+ },
+ {
+  "key": "site#08 71 00#2.3.15#23",
+  "spec": "08 71 00",
+  "clause": "2.3.15",
+  "passage": "Use stainless steel inside bracketed or door mounted closers on exterior doors. Non-ferrous closers, such as aluminum or cast bronze, are permissible where door utilization is minimal. On interior doors use closers of 302 or 304 stainless steel or non-ferrous materials. On surface-mounted closers use or apply rust inhibiting finish on all ferrous parts. Also apply this finish on concealed closers.",
+  "question": "Can we use aluminium door closers?",
+  "answer": "permissible where door utilization is minimal"
+ },
+ {
+  "key": "site#09 51 00#2.5#25",
+  "spec": "09 51 00",
+  "clause": "2.5",
+  "passage": "Attach an identification plate of 0.8 mm 0.032 inch thick aluminum, 19 mm 3/4 inch in diameter, stamped with the letters \"AP\" and finished the same as the unit, near one corner on the face of each access panel.",
+  "question": "What letters go on the little tag on the ceiling hatches?",
+  "answer": "AP"
+ },
+ {
+  "key": "site#09 90 00#3.4.4#29",
+  "spec": "09 90 00",
+  "clause": "3.4.4",
+  "passage": "Remove loose, cracked, or otherwise defective sealant materials and replace with new sealant as specified in Section 07 92 00 JOINT SEALANTS. Provide new sealant materials compatible with new or existing coating system materials.",
+  "question": "What do we do with old cracked mastic before painting?",
+  "answer": "replace with new sealant"
+ },
+ {
+  "key": "site#09 90 00#2.1#30",
+  "spec": "09 90 00",
+  "clause": "2.1",
+  "passage": "Coatings for Surfaces Not Specified Otherwise: Coat unspecified surfaces the same as surfaces of the same substrate having similar conditions of exposure. Do not paint surfaces listed in paragraph PAINTING EXCLUDED.",
+  "question": "What do I paint something with if it is not on the paint list?",
+  "answer": "same as surfaces of the same substrate"
+ },
+ {
+  "key": "site#21 13 13#2.8.6#32",
+  "spec": "21 13 13",
+  "clause": "2.8.6",
+  "passage": "Air vents must be of the automatic type and piped to drain to the building exterior.",
+  "question": "Where does the sprinkler air bleed pipe go?",
+  "answer": "building exterior"
+ },
+ {
+  "key": "site#21 13 13#2.3.6.2#33",
+  "spec": "21 13 13",
+  "clause": "2.3.6.2",
+  "passage": "Check valves must comply with UL 312. Check valves 100 mm4 inches and larger must be of the swing type, have a clear waterway and meet the requirements of MSS SP-71, for Type 3 or 4. Inspection plate must be provided on valves larger than 150 mm6 inches.",
+  "question": "What kind of non-return valve do we need on the big sprinkler pipes?",
+  "answer": "swing type"
+ },
+ {
+  "key": "site#21 13 13#3.4.12#35",
+  "spec": "21 13 13",
+  "clause": "3.4.12",
+  "passage": "Main drain piping must be provided to discharge [at a safe point outside the building, no more than 0.6 meters2 feet above finished grade][at the location indicated][to the sanitary sewer]. Provide a concrete splash block at drain outlet. Discharge to the exterior must not interfere with exiting from the facility. Water discharge or runoff must not cross the path of egress from the building.",
+  "question": "What goes on the ground where the sprinkler drain empties?",
+  "answer": "concrete splash block"
+ },
+ {
+  "key": "site#22 00 00#3.9.4#38",
+  "spec": "22 00 00",
+  "clause": "3.9.4",
+  "passage": "Compressed air readings at each compressor and at each outlet. Each indicating instrument must be read at 1/2 hour intervals. The report of the test must be submitted in quadruplicate. The Contractor must furnish instruments, equipment, and personnel required for the tests; the Government will furnish the necessary water and electricity.",
+  "question": "How often do we read the gauges when testing the compressed air?",
+  "answer": "1/2 hour intervals"
+ },
+ {
+  "key": "site#22 00 00#2.10.2#39",
+  "spec": "22 00 00",
+  "clause": "2.10.2",
+  "passage": "Insulation must be as specified in Section 23 07 00 THERMAL INSULATION FOR MECHANICAL SYSTEMS. For gas service, provide Energy Star labeled gas instantaneous water heater. Provide data identifying Energy Star label for gas instantaneous water heater.",
+  "question": "Does the tankless gas heater need an efficiency badge?",
+  "answer": "Energy Star labeled"
+ },
+ {
+  "key": "site#23 05 93#3.2.9.2#41",
+  "spec": "23 05 93",
+  "clause": "3.2.9.2",
+  "passage": "Category 1: 100 percent of the air system equipment such as DOAS units, AHUs (rooftop and central stations), return fans, computer room air-conditioning (CRAC) units, and energy recovery units (ERUs) and 25 percent of the associated air terminal devices.",
+  "question": "How many of the air handlers does the inspector check for balancing?",
+  "answer": "100 percent of the air system equipment"
+ },
+ {
+  "key": "site#23 05 93#3.2.2.1#42",
+  "spec": "23 05 93",
+  "clause": "3.2.2.1",
+  "passage": "Heating Hot-Water (HHW) at coils: plus or minus 10 percentHW at coils: plus or minus 10 percent",
+  "question": "How far off can the hot water flow be at the coils?",
+  "answer": "plus or minus 10 percent"
+ },
+ {
+  "key": "site#23 09 00#3.5.2#44",
+  "spec": "23 09 00",
+  "clause": "3.5.2",
+  "passage": "Submit [4] [_____] copies of the Start-Up Testing Report. The report may be submitted as a Technical Data Package documenting the results of the tests performed and certifying that the system is installed and functioning per this specification, and is ready for the Performance Verification Test (PVT).",
+  "question": "How many copies of the commissioning start-up results do they want?",
+  "answer": "copies of the Start-Up Testing Report"
+ },
+ {
+  "key": "site#23 64 26#2.6.6#48",
+  "spec": "23 64 26",
+  "clause": "2.6.6",
+  "passage": "Full port design. Ball valves 15 mm 1/2 inch and larger must conform to MSS SP-72 or MSS SP-110 and be cast iron or bronze construction with threaded, soldered, or flanged ends. Provide valves 200 mm 8 inches or larger with manual gear operators with position indicators. Ball valves may be provided in lieu of gate valves.",
+  "question": "When does a ball valve need a gear handwheel?",
+  "answer": "200 mm 8 inches or larger"
+ },
+ {
+  "key": "site#23 64 26#3.1.7#49",
+  "spec": "23 64 26",
+  "clause": "3.1.7",
+  "passage": "Provide drains at all low points and where indicated to ensure complete drainage of the piping. Drains must be accessible, and consist of nipples and caps or plugged tees unless otherwise indicated.",
+  "question": "Where do we put drain points on the chilled water pipes?",
+  "answer": "all low points"
+ },
+ {
+  "key": "site#23 64 26#2.6#50",
+  "spec": "23 64 26",
+  "clause": "2.6",
+  "passage": "Provide valves with a minimum ANSI/ASME Class 125 service rating, which for 66 degrees C, the pressure rating is 1207 kPa 150 degrees F, the pressure rating is 175 psig.",
+  "question": "What pressure must the chilled water valves handle?",
+  "answer": "1207 kPa"
+ },
+ {
+  "key": "site#23 65 00#3.3.1#53",
+  "spec": "23 65 00",
+  "clause": "3.3.1",
+  "passage": "Tower manufacturer must identify the acceptable limits or tolerances within which each tested performance variable must acceptably operate.",
+  "question": "Who decides how far off the cooling tower test numbers can be?",
+  "answer": "Tower manufacturer"
+ },
+ {
+  "key": "site#23 65 00#2.4.4#55",
+  "spec": "23 65 00",
+  "clause": "2.4.4",
+  "passage": "Components manufactured from HDPE must be seamless with a minimum thickness of 10 mm 0.375 inch. The material must have the appropriate inhibitors to protect the component from any UV degradation. Tanks and cooling tower shells must be seamlessly molded to minimize water loss/consumption.",
+  "question": "How thick do the plastic cooling tower parts have to be?",
+  "answer": "10 mm 0.375 inch"
+ },
+ {
+  "key": "site#26 20 00#3.5.3#57",
+  "spec": "26 20 00",
+  "clause": "3.5.3",
+  "passage": "Perform the standard[ and optional] tests in accordance with the Inspection and Test Procedures for transformers, dry type, air-cooled, 600 volt and below; as specified in NETA ATS. Measure primary and secondary voltages for proper tap settings. Tests need not be performed by a recognized independent testing firm or independent electrical consulting firm.",
+  "question": "What do we measure to set the transformer taps right?",
+  "answer": "primary and secondary voltages"
+ },
+ {
+  "key": "site#26 20 00#2.16.3#58",
+  "spec": "26 20 00",
+  "clause": "2.16.3",
+  "passage": "Transformer insulation: UL recognized 220 or 200 degrees C system. Neither the primary nor the secondary temperature is allowed to exceed 220 or 200 degrees C at any point in the coils while carrying their full rating of non-sinusoidal load.",
+  "question": "How hot can the transformer windings get?",
+  "answer": "220 or 200 degrees C"
+ },
+ {
+  "key": "site#26 20 00#3.1.6.3#59",
+  "spec": "26 20 00",
+  "clause": "3.1.6.3",
+  "passage": "Do not use where subject to physical damage, including but not limited to, mechanical equipment rooms, electrical equipment rooms, fire pump rooms, and where restrictions are applying to both PVC Schedule 40 and PVC Schedule 80.",
+  "question": "Where can't I run plastic conduit?",
+  "answer": "mechanical equipment rooms"
+ },
+ {
+  "key": "site#26 23 00#2.2.8.1#61",
+  "spec": "26 23 00",
+  "clause": "2.2.8.1",
+  "passage": "Include historical trend logging capability with the ability to store up to 100,000 data points with intervals of 1 second to 180 minutes. Provide a unit that can store and time stamp up to 1000 programmable triggered conditions.",
+  "question": "How much history can the switchgear meter remember?",
+  "answer": "100,000 data points"
+ },
+ {
+  "key": "site#26 32 15#2.6.4#64",
+  "spec": "26 32 15",
+  "clause": "2.6.4",
+  "passage": "Low level float switch which must open the fuel oil solenoid valve and start the [remote] fuel transfer pump at 75 percent of normal liquid level.",
+  "question": "When does the diesel top-up pump kick in on the generator tank?",
+  "answer": "75 percent of normal liquid level"
+ },
+ {
+  "key": "site#26 33 53#2.6.5#68",
+  "spec": "26 33 53",
+  "clause": "2.6.5",
+  "passage": "Automatic transfer of the load back to the inverter is to take place when the transfer was caused by an overload and only after the load has returned to a level within the acceptable rating of the inverter source. Provide the ability to allow 1 to 3 transfers within any one-hour period to prevent cyclical transfers caused by overloads.",
+  "question": "When does the UPS go back to the inverter after it was overloaded?",
+  "answer": "after the load has returned to a level"
+ },
+ {
+  "key": "site#26 33 53#2.5.1.2.3#69",
+  "spec": "26 33 53",
+  "clause": "2.5.1.2.3",
+  "passage": "Input converters must have an adjustable soft-start (either by manufacturer or owner), capable of limiting the input current form 0 percent to 100 percent of the input over a default 10 second period when returning to ac input bus from battery operation. The change in current over time is to be done in a linear manner.",
+  "question": "How slowly does the UPS ramp up when mains comes back?",
+  "answer": "10 second period"
+ },
+ {
+  "key": "site#26 33 53#3.2.3.3#70",
+  "spec": "26 33 53",
+  "clause": "3.2.3.3",
+  "passage": "Record minutes and seconds when battery voltage drops below minimum discharge voltage. On initial discharge test, a battery may be expected to deliver 95 percent of its rated capacity. This will increase to 100 percent after several complete discharge cycles or after 12 months of float charge service.",
+  "question": "How much of its rated power should a brand new battery give on the first test?",
+  "answer": "95 percent"
+ },
+ {
+  "key": "site#26 41 00#1.4.5#73",
+  "spec": "26 41 00",
+  "clause": "1.4.5",
+  "passage": "Lightning protection system installer must submit installer qualifications including evidence of having previously completed[ three][ five] [_____] projects of similar size and complexity.",
+  "question": "How many similar jobs must the lightning contractor have done before?",
+  "answer": "projects of similar size and complexity"
+ },
+ {
+  "key": "site#27 10 00#3.2.4#76",
+  "spec": "27 10 00",
+  "clause": "3.2.4",
+  "passage": "Copper Patch Panel. Copper cable entering a patch panel must have additional support and be secured to the panel as recommended by the manufacturer to prevent movement of the cable and reduce component strain. Land cabling left-to-right, top-to-bottom in the same logic as room's are identified.",
+  "question": "What order do the wires go into the patch panel?",
+  "answer": "left-to-right, top-to-bottom"
+ },
+ {
+  "key": "site#27 10 00#2.9#77",
+  "spec": "27 10 00",
+  "clause": "2.9",
+  "passage": "Each item of equipment must have a nameplate bearing the manufacturer's name, address, model number, and serial number securely affixed in a conspicuous place; the nameplate of the distributing agent will not be acceptable.",
+  "question": "Can the supplier put their own sticker on the kit instead of the maker's plate?",
+  "answer": "nameplate of the distributing agent will not be acceptable"
+ },
+ {
+  "key": "site#27 10 00#3.11.1.2#78",
+  "spec": "27 10 00",
+  "clause": "3.11.1.2",
+  "passage": "UTP backbone copper cabling must be tested for DC loop resistance, shorts, opens, intermittent faults, and polarity between conductors, and between conductors and shield, if cable has overall shield. Test operation of shorting bars in connection blocks. Test cables after termination but prior to being cross-connected.",
+  "question": "What do we check on the copper risers after pulling them?",
+  "answer": "DC loop resistance, shorts, opens"
+ },
+ {
+  "key": "site#28 10 05#2.5.5.3.3#80",
+  "spec": "28 10 05",
+  "clause": "2.5.5.3.3",
+  "passage": "Alphanumeric camera location ID up to 8 characters. The NVR [video server] is to feature video loss detection on all channels.",
+  "question": "How long can a camera name be on the recorder?",
+  "answer": "up to 8 characters"
+ },
+ {
+  "key": "site#28 10 05#2.15.3#83",
+  "spec": "28 10 05",
+  "clause": "2.15.3",
+  "passage": "Use a set of temporary locks during installation and construction. Do not include any of the temporary locks in the final set of locks installed and delivered to the Government.",
+  "question": "Can we leave the builder's locks in at handover?",
+  "answer": "Do not include any of the temporary locks"
+ },
+ {
+  "key": "site#28 31 76#3.9.1#84",
+  "spec": "28 31 76",
+  "clause": "3.9.1",
+  "passage": "Disconnect the verification feature for smoke detectors during tests to minimize the amount of smoke needed to activate the sensor. Testing of smoke detectors must be conducted using real smoke or the use of canned smoke which is permitted.",
+  "question": "Can I use a spray can to test the smoke heads?",
+  "answer": "canned smoke which is permitted"
+ },
+ {
+  "key": "site#28 31 76#3.2.9#86",
+  "spec": "28 31 76",
+  "clause": "3.2.9",
+  "passage": "Locate the LCD annunciator as shown on the drawings. Mount the annunciator, with the top 2 m 6 feet above the finished floor or center the annunciator at [1.5][_____] m [5][_____] feet, whichever is lower.",
+  "question": "How high up the wall does the fire alarm screen go?",
+  "answer": "above the finished floor"
+ },
+ {
+  "key": "site#31 00 00#3.4.2.2#88",
+  "spec": "31 00 00",
+  "clause": "3.4.2.2",
+  "passage": "Where [overdepth is not indicated and ]unyielding material is encountered in the bottom of the trench, notify the Contracting Officer. Following approval, remove such material [_____] mm inch below the required grade and replaced with suitable materials as provided in paragraph FILLING AND COMPACTION.",
+  "question": "What do we do if we hit rock at the bottom of the trench?",
+  "answer": "notify the Contracting Officer"
+ },
+ {
+  "key": "site#31 00 00#3.4.2.5#89",
+  "spec": "31 00 00",
+  "clause": "3.4.2.5",
+  "passage": "Excavate trenches to a depth that will provide a minimum 450 mm 18 inches of cover in rock excavation and a minimum 600 mm 24 inches of cover in other excavation.",
+  "question": "How deep do we bury the gas pipe?",
+  "answer": "600 mm 24 inches of cover"
+ },
+ {
+  "key": "site#31 00 00#3.6.1.7.2#91",
+  "spec": "31 00 00",
+  "clause": "3.6.1.7.2",
+  "passage": "[Filter fabric ][Concrete ][Kraft paper conforming to CID A-A-203, Grade B, No. 2, 22.7 kg 50 pound weight ][or a layer of straw at least 50 mm 2 inches thick ]as indicated.",
+  "question": "What can we lay over the pipe drain before backfilling?",
+  "answer": "layer of straw"
+ },
+ {
+  "key": "site#32 13 13.06#1.6.2#92",
+  "spec": "32 13 13.06",
+  "clause": "1.6.2",
+  "passage": "When a test section does not meet one or more of the tolerances in Table 1, remove and reconstruct the test section. If the test section is acceptable, it may be incorporated into the project.",
+  "question": "What happens if the trial bit of paving fails?",
+  "answer": "remove and reconstruct the test section"
+ },
+ {
+  "key": "site#32 13 13.06#1.6.2#93",
+  "spec": "32 13 13.06",
+  "clause": "1.6.2",
+  "passage": "Construct a minimum [_____] 37 square meters 400 square feet test section to demonstrate typical joints, surface finish, texture, color, thickness, and standard of workmanship using the mixture proportions, materials, and equipment as proposed for the project. Test in accordance with requirements in FIELD QUALITY CONTROL.",
+  "question": "How big should the trial slab be?",
+  "answer": "37 square meters 400 square feet"
+ },
+ {
+  "key": "site#32 13 13.06#3.7.5.1#95",
+  "spec": "32 13 13.06",
+  "clause": "3.7.5.1",
+  "passage": "Test the surface of the pavement with the straightedge to identify all surface irregularities exceeding the tolerances specified in Table 1. Test the entire area of the pavement in both a longitudinal and a transverse direction on parallel lines approximately 4.5 m 15 feet apart.",
+  "question": "How do we check the finished road is flat?",
+  "answer": "straightedge"
+ },
+ {
+  "key": "site#26 23 00#2.2.5#62",
+  "spec": "26 23 00",
+  "clause": "2.2.5",
+  "passage": "Operate trip unit in fast instantaneous trip mode (25 to 30 ms), when ERMS trip curve is active.",
+  "question": "How fast must the breaker trip in maintenance mode?",
+  "answer": "25 to 30 ms"
+ },
+ {
+  "key": "site#28 10 05#1.3.2.3#81",
+  "spec": "28 10 05",
+  "clause": "1.3.2.3",
+  "passage": "System components are to conform to applicable rules and requirements of NFPA 70. Equip system components with instruction stickers including warnings and cautions describing physical safety, and special or important procedures to be followed in operating and servicing system equipment.",
+  "question": "What warnings have to be stuck on the security equipment?",
+  "answer": "instruction stickers"
+ }
+]

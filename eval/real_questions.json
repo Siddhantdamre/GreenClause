@@ -1,0 +1,2162 @@
+[
+ {
+  "key": "01 45 00#1.6.11#[ Each submittal must be reviewed by a r",
+  "spec": "01 45 00",
+  "clause": "1.6.11",
+  "page": 35,
+  "passage": "[ Each submittal must be reviewed by a registered architect or professional engineer. ]",
+  "question": "Who can review the submittal for equipment installation?",
+  "answer": "registered architect or professional engineer"
+ },
+ {
+  "key": "03 30 00#2.2.4#Locate construction joints within middle",
+  "spec": "03 30 00",
+  "clause": "2.2.4",
+  "page": 30,
+  "passage": "Locate construction joints within middle one-third of spans of slabs, beams, and girders. If a beam intersects a girder within the middle one-third of girder span, the distance between the construction joint in the girder and the edge of the beam must be at least twice the width of the larger member.",
+  "question": "What's the minimum distance between a construction joint in the girder and the beam's edge?",
+  "answer": "at least twice the width of the larger member"
+ },
+ {
+  "key": "05 12 00#3.4#Develop and submit the Welding Procedure",
+  "spec": "05 12 00",
+  "clause": "3.4",
+  "page": 22,
+  "passage": "Develop and submit the Welding Procedure Specifications (WPS) for all welding, including welding done using prequalified procedures. Submit for approval all WPS, whether prequalified or qualified by testing.",
+  "question": "What must be submitted for approval in welding procedures?",
+  "answer": "all WPS"
+ },
+ {
+  "key": "07 52 00#3.3.7.2.1#] Application must adhere to the specifi",
+  "spec": "07 52 00",
+  "clause": "3.3.7.2.1",
+  "page": 50,
+  "passage": "] Application must adhere to the specified requirements and manufacturer's detailed instructions for the method of installation.",
+  "question": "What must be followed for the installation method?",
+  "answer": "specified requirements and manufacturer's detailed instructions"
+ },
+ {
+  "key": "07 84 00#1.6#Deliver materials in the original unopen",
+  "spec": "07 84 00",
+  "clause": "1.6",
+  "page": 7,
+  "passage": "Deliver materials in the original unopened packages or containers showing name of the manufacturer and the brand name. Store materials off the ground, protected from damage and exposure to elements and temperatures in accordance with manufacturer requirements. Remove damaged or deteriorated materials from the site. Use materials within their indicated shelf life.",
+  "question": "What should you do with damaged materials?",
+  "answer": "Remove damaged or deteriorated materials from the site."
+ },
+ {
+  "key": "08 71 00#2.3.12#Provide cast, forged, or heavy wrought c",
+  "spec": "08 71 00",
+  "clause": "2.3.12",
+  "page": 22,
+  "passage": "Provide cast, forged, or heavy wrought construction and commercial plain design for lock trim.",
+  "question": "What types of lock trim should we provide for the project?",
+  "answer": "cast, forged, or heavy wrought"
+ },
+ {
+  "key": "09 51 00#2.2.5.1#[Provide certification of indoor air qua",
+  "spec": "09 51 00",
+  "clause": "2.2.5.1",
+  "page": 21,
+  "passage": "[Provide certification of indoor air quality for Humidity Resistant Ceiling Tiles.]",
+  "question": "What kind of documentation do we need for the ceiling tiles to ensure good indoor air quality?",
+  "answer": "certification of indoor air quality"
+ },
+ {
+  "key": "09 90 00#1.10#Comply, at minimum, with manufacturer re",
+  "spec": "09 90 00",
+  "clause": "1.10",
+  "page": 25,
+  "passage": "Comply, at minimum, with manufacturer recommendations for space ventilation during and after installation.[ Isolate area of application from rest of building when applying high-emission paints or coatings.]",
+  "question": "What should be done when using high-emission paints?",
+  "answer": "Isolate area of application"
+ },
+ {
+  "key": "21 13 13#2.3.7#[Provide riser check valve, pressure gau",
+  "spec": "21 13 13",
+  "clause": "2.3.7",
+  "page": 23,
+  "passage": "[Provide riser check valve, pressure gauges and main drain. ][Provide variable pressure type alarm check valve, standard trim piping, pressure gauges, bypass, retarding chamber, testing valves, and main drain, and other components as required for a fully operational system. Alarm valves must comply with UL 193.]",
+  "question": "What type of alarm check valve is required?",
+  "answer": "variable pressure type alarm check valve"
+ },
+ {
+  "key": "22 00 00#2.4.18.1#Energy star labeled, [cold][ and ][hot] ",
+  "spec": "22 00 00",
+  "clause": "2.4.18.1",
+  "page": 46,
+  "passage": "Energy star labeled, [cold][ and ][hot] bottled water dispenser, [18.9][11.4] liter [5][3] gallon capacity,[ top load][ bottom load],[ floor standing][ countertop] unit.[ Provide with a cold water temperature of 8.3 degrees C 47 degrees F.][ Provide with a hot water temperature of 85 degrees C 185 degrees F.]",
+  "question": "What are the water temperatures for the dispenser?",
+  "answer": "8.3 degrees C 47 degrees F. 85 degrees C 185 degrees F."
+ },
+ {
+  "key": "23 05 93#1.13.3#Sound Assessment: Provide, for each area",
+  "spec": "23 05 93",
+  "clause": "1.13.3",
+  "page": 29,
+  "passage": "Sound Assessment: Provide, for each area, the sound pressure levels measured for each octave band in tabular format and the resultant noise criteria curve and the noise criteria (NC) goals. Include notation indicating those areas with sound levels above 65 dB in octave bands below 63 Hz. Include notation to identify system configuration settings and the design sequences of operation and setpoints utilized to obtain the sound data.",
+  "question": "What sound level threshold should be noted if it's exceeded in the low frequencies?",
+  "answer": "65 dB"
+ },
+ {
+  "key": "23 09 00#1.8.5#Submit backups for each Niagara Framewor",
+  "spec": "23 09 00",
+  "clause": "1.8.5",
+  "page": 33,
+  "passage": "Submit backups for each Niagara Framework Supervisory Gateway on CD-ROM as a Technical Data Package. Mark each backup indicating clearly the source Niagara Framework Supervisory Gateway.",
+  "question": "What medium should be used for submitting Niagara Framework Supervisory Gateway backups?",
+  "answer": "CD-ROM"
+ },
+ {
+  "key": "23 64 26#2.2#Provide steel piping with a minimum ANSI",
+  "spec": "23 64 26",
+  "clause": "2.2",
+  "page": 17,
+  "passage": "Provide steel piping with a minimum ANSI/ASME Class 125 service rating, which for 66 degrees C the pressure rating is 1207 kPa 150 degrees F, the pressure rating is 175 psig.",
+  "question": "What is the pressure rating at 66 degrees Celsius?",
+  "answer": "1207 kPa"
+ },
+ {
+  "key": "23 65 00#2.5.6#Provide cold water basins and casings su",
+  "spec": "23 65 00",
+  "clause": "2.5.6",
+  "page": 21,
+  "passage": "Provide cold water basins and casings suitably sealed and flashed at joints and connections to ensure watertight construction.",
+  "question": "What needs to be done at the joints and connections of the cold water basin and casing to ensure it's watertight? ",
+  "answer": "sealed and flashed"
+ },
+ {
+  "key": "26 20 00#3.1.6.1#Do not use when the enclosed conductors ",
+  "spec": "26 20 00",
+  "clause": "3.1.6.1",
+  "page": 67,
+  "passage": "Do not use when the enclosed conductors must be shielded from the effects of High-altitude Electromagnetic Pulse (HEMP).",
+  "question": "What condition would prevent using aluminum conduit?",
+  "answer": "High-altitude Electromagnetic Pulse (HEMP)"
+ },
+ {
+  "key": "26 23 00#2.2.2.8#Equipment must be Seismic Qualified and ",
+  "spec": "26 23 00",
+  "clause": "2.2.2.8",
+  "page": 19,
+  "passage": "Equipment must be Seismic Qualified and Certified by 3rd party testing to meet ASCE 7/IBC. Equipment capacity must be determined from tri-axial seismic shake table test results as defined in the International Code Council Evaluation Service (ICC ES) Acceptance Criteria for Seismic Qualification Testing of Nonstructural Components (AC156). Apply an equipment importance factor of 1.5 for seismic test. See 26 05 48 SEISMIC PROTECTION FOR ELECTRICAL EQUIPMENT for additional requirements.",
+  "question": "What importance factor should be applied to the seismic test for the equipment?",
+  "answer": "1.5"
+ },
+ {
+  "key": "26 32 15#2.11.3#Slope horizontal sections of exhaust pip",
+  "spec": "26 32 15",
+  "clause": "2.11.3",
+  "page": 67,
+  "passage": "Slope horizontal sections of exhaust piping downward away from the engine to a drip leg for collection of condensate with drain valve and cap. Changes in direction must be long radius. Insulate exhaust piping, mufflers and silencers installed inside any building in accordance with paragraph THERMAL INSULATION and covered to protect personnel. Provide vertical exhaust piping with a hinged, gravity-operated, self-closing, rain cover.",
+  "question": "What type of cover should be provided for vertical exhaust piping?",
+  "answer": "hinged, gravity-operated, self-closing, rain cover"
+ },
+ {
+  "key": "26 33 53#1.8.1#Operating ambient temperature range: 0 t",
+  "spec": "26 33 53",
+  "clause": "1.8.1",
+  "page": 15,
+  "passage": "Operating ambient temperature range: 0 to 40 degrees C 32 to 104 degrees F. Range for batteries is 20 to 25 degrees C 68 to 77 degrees F. Provide batteries that are capable of operating in a larger ambient temperature range of 10 to 30 degrees C 50 to 86 degrees F, but some degradation of life span is understood when operating outside the range of 20 to 25 degrees C 68 to 77 degrees F.",
+  "question": "What temperature range should the batteries be able to handle?",
+  "answer": "10 to 30 degrees C"
+ },
+ {
+  "key": "26 41 00#1.2.2#Provide a system furnished under this sp",
+  "spec": "26 41 00",
+  "clause": "1.2.2",
+  "page": 5,
+  "passage": "Provide a system furnished under this specification consisting of the latest products of a manufacturer regularly engaged in production of lightning protection system components. Products must be UL listed for use on lightning protection systems unless this rating does not exist for items in question.",
+  "question": "What listing must the lightning protection components have?",
+  "answer": "UL listed"
+ },
+ {
+  "key": "27 10 00#1.10#Provide seismic details[ conforming to[ ",
+  "spec": "27 10 00",
+  "clause": "1.10",
+  "page": 19,
+  "passage": "Provide seismic details[ conforming to[ Section 13 48 73 SEISMIC CONTROL FOR NONSTRUCTURAL COMPONENTS][ and to][ Section 26 05 48 SEISMIC PROTECTION FOR ELECTRICAL EQUIPMENT]][ as indicated].",
+  "question": "Which section covers electrical equipment protection?",
+  "answer": "Section 26 05 48"
+ },
+ {
+  "key": "28 10 05#2.4.1#Include fully integrated badging capabil",
+  "spec": "28 10 05",
+  "clause": "2.4.1",
+  "page": 44,
+  "passage": "Include fully integrated badging capabilities, including image capture, image editing, badge design, and badge printing. Allow for each cardholder to be assigned to both a badge design formatted for badge printing and a dossier design formatted for standard paper printing. The system must permit the storage of four different images:",
+  "question": "How many images should the system store for each cardholder?",
+  "answer": "four"
+ },
+ {
+  "key": "28 31 76#2.13#Multi-criteria detectors must contain [f",
+  "spec": "28 31 76",
+  "clause": "2.13",
+  "page": 45,
+  "passage": "Multi-criteria detectors must contain [fixed temperature [_____] degrees C F heat sensor], [rate-of-rise heat sensor], [photoelectric smoke detector], [_____] elements in a single housing.",
+  "question": "How many types of detectors are mentioned for the housing?",
+  "answer": "4"
+ },
+ {
+  "key": "31 00 00#3.11#[Where ASTM D8167/D8167M is used, provid",
+  "spec": "31 00 00",
+  "clause": "3.11",
+  "page": 45,
+  "passage": "[Where ASTM D8167/D8167M is used, provide water content verification in accordance with ASTM D2216 for each test.]",
+  "question": "What test should be done for water content verification in each test you perform?",
+  "answer": "ASTM D2216"
+ },
+ {
+  "key": "32 13 13.06#1.4.2.1#Perform sampling and testing using an ap",
+  "spec": "32 13 13.06",
+  "clause": "1.4.2.1",
+  "page": 10,
+  "passage": "Perform sampling and testing using an approved commercial testing laboratory or on-site facilities that are accredited in accordance with ASTM C1077. Do not start work requiring testing until the facilities have been inspected and approved. The Government will inspect all laboratories requiring validation for equipment and test procedures prior to the start of any concreting operations for conformance to ASTM C1077. Schedule and provide payment for laboratory inspections. Additional payment or a time extension due to failure to acquire the required laboratory validation is not allowed. Maintain this certification for the duration of the project.",
+  "question": "What should we do if the lab isn't validated before concrete work starts?",
+  "answer": "Do not start work requiring testing"
+ },
+ {
+  "key": "01 45 00#1.6.6#[ Provide a full-time assistant to the Q",
+  "spec": "01 45 00",
+  "clause": "1.6.6",
+  "page": 24,
+  "passage": "[ Provide a full-time assistant to the QC Manager at the work site to perform the three phases of control, perform submittal review, ensure testing is performed, and prepare QC certifications and documentation required by this Contract. The qualification requirements for the Assistant QC Manager must be [_____]. The individual must be familiar with the requirements of EM 385-1-1 and have experience in the areas of hazard identification and safety compliance.",
+  "question": "What specific areas should the Assistant QC Manager be experienced in?",
+  "answer": "hazard identification and safety compliance"
+ },
+ {
+  "key": "03 30 00#2.2.2#Provide product that does not bond with,",
+  "spec": "03 30 00",
+  "clause": "2.2.2",
+  "page": 30,
+  "passage": "Provide product that does not bond with, stain, or adversely affect concrete surfaces and does not impair subsequent treatments of concrete surfaces.",
+  "question": "What should the form release agent prevent from happening to the concrete surfaces?",
+  "answer": "adversely affect"
+ },
+ {
+  "key": "05 12 00#1.4#Provide the structural steel system in a",
+  "spec": "05 12 00",
+  "clause": "1.4",
+  "page": 10,
+  "passage": "Provide the structural steel system in accordance with ANSI/AISC 341, Chapter J as amended by UFC 3-301-01.",
+  "question": "Which standard should we follow for the structural steel system?",
+  "answer": "ANSI/AISC 341, Chapter J as amended by UFC 3-301-01"
+ },
+ {
+  "key": "07 52 00#3.2.3.4#Provide adequate electrical service as r",
+  "spec": "07 52 00",
+  "clause": "3.2.3.4",
+  "page": 41,
+  "passage": "Provide adequate electrical service as required by manufacturer of electrical equipment to ensure against damage to equipment and property and to ensure proper application of roofing materials.",
+  "question": "What should you ensure when using electric-heated equipment for roofing work?",
+  "answer": "adequate electrical service"
+ },
+ {
+  "key": "07 84 00#2.2.3#Firestop systems must be UL Fire Resista",
+  "spec": "07 84 00",
+  "clause": "2.2.3",
+  "page": 9,
+  "passage": "Firestop systems must be UL Fire Resistance listed or FM APP GUIDE approved with \"F\" rating at least equal to fire-rating of fire wall or floor in which penetrated openings are to be protected. Where required, firestop systems must also have \"T\" rating at least equal to the fire-rated floor in which the openings are to be protected.",
+  "question": "What rating must firestop systems have at minimum to match the wall’s rating?",
+  "answer": "F rating"
+ },
+ {
+  "key": "08 71 00#2.3.10.7.1#Provide electromagnetic locks with inter",
+  "spec": "08 71 00",
+  "clause": "2.3.10.7.1",
+  "page": 21,
+  "passage": "Provide electromagnetic locks with internal circuitry to eliminate residual magnetism and inductive kickback. Provide atuating armature that operates on 12 or 24 Volts dc and cannot dissipate more than 12 Watts. Holding current must be less than 500 milliamperes. Actuating armature must take less than 300 milliseconds to change the status of the lock from fully secure to fully open or fully open to fully secure.",
+  "question": "What's the maximum holding current for the armature?",
+  "answer": "500 milliamperes"
+ },
+ {
+  "key": "09 51 00#2.2.6.1#[Type V (Steel facings with non-asbestos",
+  "spec": "09 51 00",
+  "clause": "2.2.6.1",
+  "page": 22,
+  "passage": "[Type V (Steel facings with non-asbestos mineral composition absorbent backing).[ Provide certification of indoor air quality for Type V Ceiling Tiles.]]",
+  "question": "What kind of certification is needed for Type V ceiling tiles? ",
+  "answer": "certification of indoor air quality"
+ },
+ {
+  "key": "09 90 00#3.6.1#Efflorescence: Remove by scraping or wir",
+  "spec": "09 90 00",
+  "clause": "3.6.1",
+  "page": 39,
+  "passage": "Efflorescence: Remove by scraping or wire brushing followed by washing with a 5 to 10 percent by weight aqueous solution of hydrochloric (muriatic) acid. Do not allow acid to remain on the surface for more than five minutes before rinsing with fresh water. Do not acid clean more than 0.4 square meter 4 square feet of surface, per workman, at one time.",
+  "question": "What's the maximum area one worker can acid clean at once?",
+  "answer": "0.4 square meter"
+ },
+ {
+  "key": "21 13 13#1.4.1#Within 36 days of contract award but no ",
+  "spec": "21 13 13",
+  "clause": "1.4.1",
+  "page": 15,
+  "passage": "Within 36 days of contract award but no less than [14 days][_____] prior to commencing work on site, the prime Contractor must submit the following for review and approval. SD-02, SD-03 and SD-05 submittals received prior to the review and approval of the qualifications will be returned Disapproved Without Review.",
+  "question": "How many days before starting work must the Contractor submit the required documents? ",
+  "answer": "36 days"
+ },
+ {
+  "key": "22 00 00#2.18.2.1#Provide steel pipe sleeves or schedule 4",
+  "spec": "22 00 00",
+  "clause": "2.18.2.1",
+  "page": 70,
+  "passage": "Provide steel pipe sleeves or schedule 40 PVC plastic pipe sleeves. Sleeves are not required where drain, waste, and vent (DWV) piping passes through concrete floor slabs located on grade. Core drilling of masonry and concrete may be provided in lieu of pipe sleeves when cavities in the core-drilled hole are completely grouted smooth.",
+  "question": "What can replace a pipe sleeve in masonry or concrete when not needed for DWV piping?",
+  "answer": "core drilling"
+ },
+ {
+  "key": "23 05 93#1.13.1#Project Summary: Provide a description o",
+  "spec": "23 05 93",
+  "clause": "1.13.1",
+  "page": 26,
+  "passage": "Project Summary: Provide a description of the scope of the Field Work, including a narrative describing the outcome of the Field Work. When applicable, provide notations describing how actual field procedures differed from those in the TAB Pre-Field Engineering Plan.",
+  "question": "What should the report include when describing the field work?",
+  "answer": "Project Summary"
+ },
+ {
+  "key": "23 09 00#3.3.4#Provide a valve schedule containing each",
+  "spec": "23 09 00",
+  "clause": "3.3.4",
+  "page": 42,
+  "passage": "Provide a valve schedule containing each valve's unique identifier, size, flow coefficient Kv (Cv), pressure drop at specified flow rate, spring range, positive positioner range, actuator size, close-off pressure to torque data, dimensions, and access and clearance requirements data. In the valve schedule include actuator selection data supported by calculations of the force required to move and seal the valve, access and clearance requirements. Provide a single valve schedule for the entire project.",
+  "question": "What data should be included for each valve in the schedule?",
+  "answer": "size, flow coefficient Kv (Cv), pressure drop at specified flow rate, spring range, positive positioner range, actuator size, close-off pressure to torque data, dimensions, and access and clearance requirements data"
+ },
+ {
+  "key": "23 64 26#3.1.12#Do not attach supports, anchors, or stay",
+  "spec": "23 64 26",
+  "clause": "3.1.12",
+  "page": 43,
+  "passage": "Do not attach supports, anchors, or stays where they will injure the structure or adjacent construction during installation or by the weight of expansion of the pipeline. Where pipe and conduit penetrations of vapor barrier sealed surfaces occur, anchor these items immediately adjacent to each penetrated surface, to provide essentially zero movement within penetration seal.",
+  "question": "Where should we anchor the pipe and conduit near vapor barrier seals?",
+  "answer": "immediately adjacent"
+ },
+ {
+  "key": "23 65 00#2.6.7#The cold water basin, intermediate basin",
+  "spec": "23 65 00",
+  "clause": "2.6.7",
+  "page": 23,
+  "passage": "The cold water basin, intermediate basins (when applicable), and any steel components in contact with the water must be constructed of Type 304 stainless steel. Slope the basin area under the fill to facilitate cleaning. Factory weld all basin seems for tight construction. Standard basin accessories must include louver access, overflow, drain, Type 304 stainless steel strainers, removable anti-vortexing device made of 304 stainless steel to prevent air entrainment, and corrosion resistant make-up valve with float that allows for easy adjustment of the operating water level.",
+  "question": "What type of steel should the basin and its components be made of?",
+  "answer": "Type 304 stainless steel"
+ },
+ {
+  "key": "26 20 00#2.21.1.4#Insulated neutral bus: provided continuo",
+  "spec": "26 20 00",
+  "clause": "2.21.1.4",
+  "page": 54,
+  "passage": "Insulated neutral bus: provided continuous through the motor control center; neutral full rated. Provide lugs of appropriate capacity, as required.",
+  "question": "What should be provided for the neutral bus lugs?",
+  "answer": "lugs of appropriate capacity"
+ },
+ {
+  "key": "26 23 00#1.5.4#Manufacturer's instruction manuals and p",
+  "spec": "26 23 00",
+  "clause": "1.5.4",
+  "page": 11,
+  "passage": "Manufacturer's instruction manuals and published time-current curves (in electronic format) of the main secondary breaker and largest secondary feeder device. Use this information (designer of record) to provide breaker settings that ensures protection and coordination are achieved.[ For Navy installations, provide electronic format curves using SKM's Power Tools for Windows device library electronic format or EasyPower device library format depending on installation modeling software requirements.]",
+  "question": "What format should be used for the time-current curves for Navy installations?",
+  "answer": "SKM's Power Tools for Windows device library electronic format or EasyPower device library format"
+ },
+ {
+  "key": "26 32 15#2.2.1#Construct ID plates and tags of 16 gage ",
+  "spec": "26 32 15",
+  "clause": "2.2.1",
+  "page": 44,
+  "passage": "Construct ID plates and tags of 16 gage minimum thickness bronze or stainless steel sheet metal engraved or stamped with inscription. Construct plates and tags not exposed to the weather or high operational",
+  "question": "What material thickness is required for the ID plates and tags?",
+  "answer": "16 gage"
+ },
+ {
+  "key": "26 33 53#3.2.3.3#Record minutes and seconds when battery ",
+  "spec": "26 33 53",
+  "clause": "3.2.3.3",
+  "page": 65,
+  "passage": "Record minutes and seconds when battery voltage drops below minimum discharge voltage. On initial discharge test, a battery may be expected to deliver 95 percent of its rated capacity. This will increase to 100 percent after several complete discharge cycles or after 12 months of float charge service.",
+  "question": "What should you record when the battery voltage falls below the minimum discharge voltage during the test?",
+  "answer": "minutes and seconds"
+ },
+ {
+  "key": "26 41 00#1.4.1.1#Submit installation shop drawing for the",
+  "spec": "26 41 00",
+  "clause": "1.4.1.1",
+  "page": 7,
+  "passage": "Submit installation shop drawing for the overall design. Include on the drawings the physical layout of the equipment (plan view and elevations), mounting details, relationship to other parts of the work, and wiring diagrams.",
+  "question": "What should the drawings include for the HVAC system?",
+  "answer": "physical layout, mounting details, relationship to other parts of the work, and wiring diagrams"
+ },
+ {
+  "key": "27 10 00#2.2.3#Provide insulation displacement connecto",
+  "spec": "27 10 00",
+  "clause": "2.2.3",
+  "page": 24,
+  "passage": "Provide insulation displacement connector (IDC)[ Style 110][ Style 710] for Category systems aligned with cable type. Provide blocks for the number of horizontal and backbone cables terminated on the block plus 25 percent spare.",
+  "question": "What kind of connector blocks should we use for Category systems based on cable type?",
+  "answer": "Insulation displacement connector (IDC)"
+ },
+ {
+  "key": "28 10 05#2.5.1.3.5#ceiling, surface, or corner as shown on ",
+  "spec": "28 10 05",
+  "clause": "2.5.1.3.5",
+  "page": 76,
+  "passage": "ceiling, surface, or corner as shown on the drawings. The lower dome is to be black opaque acrylic and have a light attenuation factor of not more than 1 f-stop. Provide housing with:",
+  "question": "What color should the lower dome be?",
+  "answer": "black"
+ },
+ {
+  "key": "28 31 76#3.2.7#Locate air sampling smoke detectors in a",
+  "spec": "28 31 76",
+  "clause": "3.2.7",
+  "page": 59,
+  "passage": "Locate air sampling smoke detectors in accordance with the manufacturer's instructions. Air sampling smoke detectors must be installed as follows:",
+  "question": "Where should we install the air sampling smoke detectors?",
+  "answer": "in accordance with the manufacturer's instructions"
+ },
+ {
+  "key": "31 00 00#3.9.5#[ Provide as specified in Section 32 92 ",
+  "spec": "31 00 00",
+  "clause": "3.9.5",
+  "page": 43,
+  "passage": "[ Provide as specified in Section 32 92 19 SEEDING [32 92 23 SODDING].]",
+  "question": "What should we provide for the topsoil and seed? ",
+  "answer": "as specified in Section 32 92 19 SEEDING [32 92 23 SODDING]."
+ },
+ {
+  "key": "32 13 13.06#2.2.2#Perform trial design batches, mixture pr",
+  "spec": "32 13 13.06",
+  "clause": "2.2.2",
+  "page": 19,
+  "passage": "Perform trial design batches, mixture proportioning studies, testing, and include test results demonstrating that the proposed mixture proportions produce concrete of the qualities indicated. An existing mix design may be submitted if developed within the previous 12 months. Submit test results in a mix design report to include:",
+  "question": "What can be submitted instead of new mix design batches?",
+  "answer": "an existing mix design"
+ },
+ {
+  "key": "01 45 00#1.6.9.3.5#Perform a final inspection of the[ Secur",
+  "spec": "01 45 00",
+  "clause": "1.6.9.3.5",
+  "page": 34,
+  "passage": "Perform a final inspection of the[ Secure Space][ Controlled Area][ Sound Rated Area] after required testing has been successfully completed as part of the preliminary inspection and all punch list items corrected. Testing is not permitted during the final inspection. QC Manager and Superintendent must attend the final inspection and Government attendees will include the Contracting Officer[ and appointed Government SSM]. Request a final inspection by the Contracting Officer a minimum of 14 calendar days in advance.",
+  "question": "How many days in advance should the final inspection be requested?",
+  "answer": "14 calendar days"
+ },
+ {
+  "key": "03 30 00#3.15.2#Weak surfaces are defined as mortar-rich",
+  "spec": "03 30 00",
+  "clause": "3.15.2",
+  "page": 94,
+  "passage": "Weak surfaces are defined as mortar-rich, rain-damaged, uncured, or containing exposed voids or deleterious materials. Concrete surfaces with weak surfaces less than 6 mm 1/4 inch thick must be diamond ground to remove the weak surface. Surfaces containing weak surfaces greater than 6 mm 1/4 inch thick must be removed and replaced or mitigated in a manner acceptable to the Contracting Officer.",
+  "question": "What thickness of weak surface requires diamond grinding?",
+  "answer": "6 mm"
+ },
+ {
+  "key": "05 12 00#3.2.2#Provide direct tension indicator washers",
+  "spec": "05 12 00",
+  "clause": "3.2.2",
+  "page": 21,
+  "passage": "Provide direct tension indicator washers in all ASTM F3125/F3125M, Grade A325M A325 and Grade A490M A490 bolted connections. Bolts must be installed in connection holes and initially brought to a snug tight fit. After the initial tightening procedure, fully tension bolts, progressing from the most rigid part of a connection to the free edges.",
+  "question": "What type of washers should be used with these bolts?",
+  "answer": "direct tension indicator washers"
+ },
+ {
+  "key": "07 52 00#1.4#Daily Pre-Work Inspection Plan to identi",
+  "spec": "07 52 00",
+  "clause": "1.4",
+  "page": 13,
+  "passage": "Daily Pre-Work Inspection Plan to identify potential fire hazard conditions and address fire prevention measures. Inspection must be",
+  "question": "What must be included in the daily pre-work inspection plan for safety?",
+  "answer": "identify potential fire hazard conditions"
+ },
+ {
+  "key": "07 84 00#2.2.3.1.2#F Rating = [_____] hour, T Rating = [___",
+  "spec": "07 84 00",
+  "clause": "2.2.3.1.2",
+  "page": 9,
+  "passage": "F Rating = [_____] hour, T Rating = [_____] hour. Where the penetrating item is outside of a wall cavity the F rating must be equal to the fire resistance rating of the floor penetrated, and the T rating must be in accordance with the requirements of ICC IBC.",
+  "question": "",
+  "answer": ""
+ },
+ {
+  "key": "08 71 00#2.3.10.2#Provide in accordance with ANSI/BHMA A15",
+  "spec": "08 71 00",
+  "clause": "2.3.10.2",
+  "page": 20,
+  "passage": "Provide in accordance with ANSI/BHMA A156.25, Grade 1. Provide electrified mortise locks that [release automatically] [remain secure] [remain maintained] during power failure. Provide facility interface devices that use dc power to energize solenoids. Provide solenoids, resisters, and signal switches in accordance with paragraph ELECTRIC STRIKES AND FRAME MOUNTED ACTUATORS.",
+  "question": "What should the locks do during a power failure?",
+  "answer": "release automatically"
+ },
+ {
+  "key": "09 51 00#3.1.2#Provide wall molding where ceilings abut",
+  "spec": "09 51 00",
+  "clause": "3.1.2",
+  "page": 29,
+  "passage": "Provide wall molding where ceilings abut vertical surfaces. Miter corners where wall moldings intersect or install corner caps. Secure wall molding not more than 76 mm 3 inch from ends of each length and not more than 406 mm 16 inch on centers between end fastenings. Provide wall molding springs at each acoustical unit in semi-exposed or concealed systems.",
+  "question": "How far apart should wall molding fastenings be placed?",
+  "answer": "406 mm 16 inch"
+ },
+ {
+  "key": "09 90 00#1.7.2#Contractors that perform surface prepara",
+  "spec": "09 90 00",
+  "clause": "1.7.2",
+  "page": 19,
+  "passage": "Contractors that perform surface preparation or coating application must be certified by The Association for Materials Protection and Performance (AMPP, formerly NACE and SSPC) to the requirements of AMPP QP 9 or AMPP QP 1 prior to Contract award, and must remain certified while accomplishing any surface preparation or coating application. If a Contractor's certification expires, the firm will not be allowed to perform any work until the certification is reissued. Requests for extension of time for any delay to the completion of the project due to an",
+  "question": "What happens if a contractor's certification expires?",
+  "answer": "the firm will not be allowed to perform any work until the certification is reissued"
+ },
+ {
+  "key": "21 13 13#3.9#Provide one set of full size paper as-bu",
+  "spec": "21 13 13",
+  "clause": "3.9",
+  "page": 35,
+  "passage": "Provide one set of full size paper as-built drawings and schematics. The drawings must be prepared electronically and sized no less than the contract drawings.] [Furnish one set of CDs or DVDs containing software back-up and CAD based drawings in latest version of [MicroStation][AutoCAD, ]DXF and portable document formats of as-built drawings and schematics.]",
+  "question": "What formats should the as-built drawings be provided in?",
+  "answer": "DXF and portable document formats"
+ },
+ {
+  "key": "22 00 00#2.10.4#The phenolic resin coating system must b",
+  "spec": "22 00 00",
+  "clause": "2.10.4",
+  "page": 61,
+  "passage": "The phenolic resin coating system must be applied at either the coil or coating manufacturer's factory in accordance with manufacturer's standard proven production process. The coating system must be a product specifically intended for use on the material the water heating tubes/coils are made of and must be acceptable for use in potable water systems. The coating system must be capable of withstanding temperatures up to 204 degrees C 400 degrees F dry bulb; and meet the requirements of 21 CFR 175.",
+  "question": "What temperature must the coating withstand?",
+  "answer": "204 degrees C"
+ },
+ {
+  "key": "23 05 93#3.2.4.2#Do not report static pressure drop acros",
+  "spec": "23 05 93",
+  "clause": "3.2.4.2",
+  "page": 43,
+  "passage": "Do not report static pressure drop across duct fittings provided for the sole purpose of conveying air, such as elbows with or without turning vanes, transitions, offsets, plenums, manual dampers, and branch take-offs.",
+  "question": "Which parts of the duct system don't need to measure pressure drop?",
+  "answer": "elbows with or without turning vanes, transitions, offsets, plenums, manual dampers, and branch take-offs"
+ },
+ {
+  "key": "23 09 00#1.10.1#Complete items indicated as Pre-Construc",
+  "spec": "23 09 00",
+  "clause": "1.10.1",
+  "page": 34,
+  "passage": "Complete items indicated as Pre-Construction QC Checklist items in the QC Checklist. Submit [four][_____] copies of the Pre-Construction QC Checklist.",
+  "question": "How many copies of the Pre-Construction QC Checklist should be submitted?",
+  "answer": "four"
+ },
+ {
+  "key": "23 64 26#2.6.17#[Manually-operated general service type ",
+  "spec": "23 64 26",
+  "clause": "2.6.17",
+  "page": 24,
+  "passage": "[Manually-operated general service type air venting valves, brass or bronze valves that are furnished with threaded plugs or caps. ][Provide ball-float type automatic air venting valves with brass/bronze or brass bodies, 300 series corrosion-resistant steel float, linkage and removable seat. ]Provide air venting valves on water coils with not less than 3 mm 1/8 inch threaded end connections. Provide air venting valves on water mains with not less than 20 mm 3/4 inch threaded end connections. Provide air venting valves on all other applications with not less than 15 mm 1/2 inch threaded end connections.",
+  "question": "What type of air venting valve should be used on water mains?",
+  "answer": "ball-float type automatic air venting valves"
+ },
+ {
+  "key": "23 65 00#3.3.1#Job specific: Each test plan must be job",
+  "spec": "23 65 00",
+  "clause": "3.3.1",
+  "page": 33,
+  "passage": "Job specific: Each test plan must be job specific and must address the particular cooling towers and particular conditions which exist with this contract. Generic or general preprinted test procedures are not acceptable.",
+  "question": "What type of test plans are acceptable for this project?",
+  "answer": "job specific"
+ },
+ {
+  "key": "26 20 00#1.8#Provide seismic work[ conforming to[ Sec",
+  "spec": "26 20 00",
+  "clause": "1.8",
+  "page": 17,
+  "passage": "Provide seismic work[ conforming to[ Section 13 48 73 SEISMIC CONTROL FOR NONSTRUCTURAL COMPONENTS][ and to][ Section 26 05 48 SEISMIC PROTECTION FOR ELECTRICAL EQUIPMENT]][ as indicated].",
+  "question": "Which section covers electrical equipment protection?",
+  "answer": "Section 26 05 48"
+ },
+ {
+  "key": "26 23 00#2.2.2.1#Provide a metallic cover with the viewin",
+  "spec": "26 23 00",
+  "clause": "2.2.2.1",
+  "page": 16,
+  "passage": "Provide a metallic cover with the viewing window. Cover and fastener must be permanently attached.",
+  "question": "What type of cover is required for the enclosure?",
+  "answer": "metallic cover"
+ },
+ {
+  "key": "26 32 15#2.5.4#Provide manufacturer's standard intercoo",
+  "spec": "26 32 15",
+  "clause": "2.5.4",
+  "page": 48,
+  "passage": "Provide manufacturer's standard intercooler for engine size specified.",
+  "question": "What should we provide for the engine size specified?",
+  "answer": "manufacturer's standard intercooler"
+ },
+ {
+  "key": "26 33 53#2.1#Scalable Unit Internal Redundant. Intern",
+  "spec": "26 33 53",
+  "clause": "2.1",
+  "page": 17,
+  "passage": "Scalable Unit Internal Redundant. Internal Redundant: scalable unit consists of a UPS system module with more than one power module. There is at least one additional power module that is not required to handle the load within the system. The additional power module or power modules can be sized to handle only part of the critical load or all the critical load. This is not a true parallel redundant system system since it still uses one UPS system module.",
+  "question": "What type of redundancy is used in this UPS system?",
+  "answer": "Internal Redundant"
+ },
+ {
+  "key": "26 41 00#2.2.2#Provide ground rods conforming to NFPA 7",
+  "spec": "26 41 00",
+  "clause": "2.2.2",
+  "page": 9,
+  "passage": "Provide ground rods conforming to NFPA 780. Provide ground rods that are not less than 16 mm 5/8 inch in diameter and 2440 mm 8 feet in length. Do",
+  "question": "What's the minimum length of the ground rods needed?",
+  "answer": "2440 mm"
+ },
+ {
+  "key": "27 10 00#3.4.1#Copper Backbone Cable. Install intrabuil",
+  "spec": "27 10 00",
+  "clause": "3.4.1",
+  "page": 48,
+  "passage": "Copper Backbone Cable. Install intrabuilding backbone copper cable, in indicated pathways, between the campus distributor, located in the telecommunications entrance facility or room, the building distributors and the floor distributors located in telecommunications rooms and telecommunications equipment rooms as indicated on drawings.",
+  "question": "Where should we install the intrabuilding backbone copper cable?",
+  "answer": "between the campus distributor, building distributors and floor distributors"
+ },
+ {
+  "key": "28 10 05#2.4.6.5.6.11#Include an LED or other type of visual i",
+  "spec": "28 10 05",
+  "clause": "2.4.6.5.6.11",
+  "page": 68,
+  "passage": "Include an LED or other type of visual indicator display and provide visual status indications and person prompts. The display is to indicate power on/off, and whether enrollee passage requests have been accepted or rejected. Provide 3 status lights outside each door indicating entry booth status by marking:",
+  "question": "How many status lights are needed for each entry booth?",
+  "answer": "3"
+ },
+ {
+  "key": "28 31 76#3.11.2#Provide [8][16][_____] hours of instruct",
+  "spec": "28 31 76",
+  "clause": "3.11.2",
+  "page": 72,
+  "passage": "Provide [8][16][_____] hours of instruction after final acceptance of the system. The instruction must be given during regular working hours on such dates and times selected by the Contracting Officer. The instruction may be divided into two or more periods at the discretion of the Contracting Officer. The training must allow for rescheduling for unforeseen maintenance and fire department responses.",
+  "question": "How many hours of instruction are required after the system is accepted? ",
+  "answer": "8"
+ },
+ {
+  "key": "31 00 00#3.9#During construction, keep embankments an",
+  "spec": "31 00 00",
+  "clause": "3.9",
+  "page": 42,
+  "passage": "During construction, keep embankments and excavations shaped and drained. Maintain ditches and drains along subgrade to drain effectively at all times. Do not disturb the finished subgrade by traffic or other operation. Protect and maintain the finished subgrade in a satisfactory condition until ballast, subbase, base, or pavement is placed. Do not permit the storage or stockpiling of materials on finished subgrade. Do not lay subbase, base course, ballast, or pavement until the subgrade has been checked and approved, and in no case place subbase, base, surfacing, pavement, or ballast on a muddy, spongy, frozen or otherwise unstable subgrade.",
+  "question": "What should you not do with the finished subgrade before placing the ballast?",
+  "answer": "store or stockpile materials"
+ },
+ {
+  "key": "32 13 13.06#1.6.1#Acceptance of Portland cement concrete p",
+  "spec": "32 13 13.06",
+  "clause": "1.6.1",
+  "page": 10,
+  "passage": "Acceptance of Portland cement concrete pavement is based on compliance with the tolerances presented in Table 1. Remove and replace concrete pavement represented by the failing tests or submit repair plan for",
+  "question": "What must be done if the tests fail?",
+  "answer": "Remove and replace concrete pavement"
+ },
+ {
+  "key": "01 45 00#1.12.6#As tests are performed, the CxC and the ",
+  "spec": "01 45 00",
+  "clause": "1.12.6",
+  "page": 49,
+  "passage": "As tests are performed, the CxC and the QC Manager will record on the \"Testing Plan and Log\" the date the test was performed and the date the test results were forwarded to the Contracting Officer. Attach a copy of the updated \"Testing Plan and Log\" to the last daily CQC Report of each month. Provide a copy of the final \"Testing Plan and Log\" to the preparer of the Operation & Maintenance (O&M) documentation.",
+  "question": "Who updates the Testing Plan and Log after each test?",
+  "answer": "CxC and the QC Manager"
+ },
+ {
+  "key": "03 30 00#1.6.6#Develop and submit for approval a concre",
+  "spec": "03 30 00",
+  "clause": "1.6.6",
+  "page": 24,
+  "passage": "Develop and submit for approval a concrete quality control program in accordance with the guidelines of ACI 121R and as specified herein. Include approved laboratories. Provide direct oversight for the concrete qualification program inclusive of associated sampling and testing. Provide all quality control reports to the Contracting Officer, Quality Manager and Concrete Supplier. Maintain a copy of ACI MNL-15 and CRSI SP0001-31-DL-I at project site.",
+  "question": "What should be provided for direct oversight of the concrete qualification program? ",
+  "answer": "approved laboratories"
+ },
+ {
+  "key": "05 12 00#2.7#Drill adequate drainage holes to elimina",
+  "spec": "05 12 00",
+  "clause": "2.7",
+  "page": 20,
+  "passage": "Drill adequate drainage holes to eliminate water traps. Hole diameter must be 13 mm 1/2 inch and location indicated on the detail drawings. Hole size and locations must not affect the structural integrity.",
+  "question": "What should be the size of the drainage holes in mm?",
+  "answer": "13 mm"
+ },
+ {
+  "key": "07 52 00#2.2.5#Provide modified bitumen roof membrane c",
+  "spec": "07 52 00",
+  "clause": "2.2.5",
+  "page": 28,
+  "passage": "Provide modified bitumen roof membrane cap sheet with factory-applied granule surfacing of[ light] [_____] color[ as selected from membrane manufacturer's standard colors].[ Provide modified bitumen membrane manufacturer's recommended field-applied protective coating of[ white][ light gray] [_____] color.[ Provide aluminized coating that complies with ASTM D2824/D2824M, Type I or III, as recommended by the modified bitumen roof membrane manufacturer].][ Light colored, opaque water-worn gravel",
+  "question": "What color should the protective coating be?",
+  "answer": "light gray"
+ },
+ {
+  "key": "07 84 00#2.2.2#Provide material that is nontoxic and ca",
+  "spec": "07 84 00",
+  "clause": "2.2.2",
+  "page": 8,
+  "passage": "Provide material that is nontoxic and carcinogen free to humans at all stages of application or during fire conditions and does not contain",
+  "question": "What should the firestopping material be free from to protect workers' health?",
+  "answer": "carcinogen"
+ },
+ {
+  "key": "08 71 00#2.3.7#Provide in accordance with ANSI/BHMA A15",
+  "spec": "08 71 00",
+  "clause": "2.3.7",
+  "page": 17,
+  "passage": "Provide in accordance with ANSI/BHMA A156.3 and ANSI/BHMA A156.29, Type E0431 (with full width horizontal actuating bar) for single doors; Type E0431 (with actuating bar) or E0471 (with actuating bar and top and bottom bolts, both leaves active) for pairs of doors, unless otherwise",
+  "question": "What types of exit locks should be installed for single doors and for pairs of doors?",
+  "answer": "Type E0431 for single doors; Type E0431 or E0471 for pairs of doors"
+ },
+ {
+  "key": "09 51 00#2.2.1.1#[IV (non-asbestos mineral fiber with mem",
+  "spec": "09 51 00",
+  "clause": "2.2.1.1",
+  "page": 17,
+  "passage": "[IV (non-asbestos mineral fiber with membrane-faced overlay).[ Provide Type IV Acoustical Ceiling Tiles containing a minimum of 60 percent recycled content. Provide data identifying percentage of recycled content for Type IV ceiling tiles. Provide certification of indoor air quality for Type IV Ceiling Tiles.]]",
+  "question": "What type of material should the ceiling tiles be made of?",
+  "answer": "non-asbestos mineral fiber"
+ },
+ {
+  "key": "09 90 00#3.8.1#Primers, and Intermediate Coats: Do not ",
+  "spec": "09 90 00",
+  "clause": "3.8.1",
+  "page": 44,
+  "passage": "Primers, and Intermediate Coats: Do not allow primers or intermediate coats to dry more than 30 days, or longer than recommended by manufacturer, before applying subsequent coats. Follow manufacturer's recommendations for surface preparation if primers or intermediate coats are allowed to dry longer than recommended by manufacturers of subsequent coatings. Cover each preceding coat or surface completely by ensuring visually perceptible difference in shades of successive coats.",
+  "question": "How long can you wait before applying the next coat after the primer or intermediate coat?",
+  "answer": "30 days"
+ },
+ {
+  "key": "21 13 13#2.2.1#Pipe must comply with NFPA 24. Minimum p",
+  "spec": "21 13 13",
+  "clause": "2.2.1",
+  "page": 19,
+  "passage": "Pipe must comply with NFPA 24. Minimum pipe size is [100 mm4 inches][150 mm6 inches]. Piping more than 1.50 meters5 feet outside the building walls must comply with Section 33 11 00 WATER UTILITY DISTRIBUTION PIPING. A continuous section of welded stainless steel fire water service piping from a point outside the building perimeter to a flanged fitting at least 304 mm1-foot above the finished floor within the building is acceptable.",
+  "question": "What's the minimum pipe size for this project? ",
+  "answer": "100 mm4 inches"
+ },
+ {
+  "key": "22 00 00#3.3.10.2#floors. The joining surfaces of metal pa",
+  "spec": "22 00 00",
+  "clause": "3.3.10.2",
+  "page": 90,
+  "passage": "floors. The joining surfaces of metal pan and drain must be given a brush coat of asphalt after the pan is connected to the drain.",
+  "question": "What must be applied to the joining surfaces after connecting the pan to the drain?",
+  "answer": "brush coat of asphalt"
+ },
+ {
+  "key": "23 05 93#3.2.8#Submit a Certified TAB Report for each p",
+  "spec": "23 05 93",
+  "clause": "3.2.8",
+  "page": 52,
+  "passage": "Submit a Certified TAB Report for each phase to the Contracting Officer for approval within 14 calendar days of completion of the TAB[ and Sound Assessment] Field Work for each of the following:",
+  "question": "How long do you have to submit the report after finishing the tests? ",
+  "answer": "14 calendar days"
+ },
+ {
+  "key": "23 09 00#1.8.2#For each controller, provide copies of t",
+  "spec": "23 09 00",
+  "clause": "1.8.2",
+  "page": 32,
+  "passage": "For each controller, provide copies of the installed configuration settings as source code compatible with the configuration tool software for that controller in accordance with Section 23 09 23.02 BACNET DIRECT DIGITAL CONTROL FOR HVAC AND OTHER BUILDING CONTROL SYSTEMS.",
+  "question": "What should we provide for each controller's configuration?",
+  "answer": "copies of the installed configuration settings"
+ },
+ {
+  "key": "23 64 26#2.6.13#Valve must prevent excessive pressure in",
+  "spec": "23 64 26",
+  "clause": "2.6.13",
+  "page": 23,
+  "passage": "Valve must prevent excessive pressure in the piping system when the piping system reaches its maximum heat buildup. Provide ANSI Z21.22/CSA 4.4 valves with cast iron bodies and corrosion resistant internal working",
+  "question": "What type of valve must be used for pressure relief?",
+  "answer": "ANSI Z21.22/CSA 4.4 valves"
+ },
+ {
+  "key": "23 65 00#2.5.4.13#Basin Cover: Hot water distribution basi",
+  "spec": "23 65 00",
+  "clause": "2.5.4.13",
+  "page": 20,
+  "passage": "Basin Cover: Hot water distribution basins must be provided with the tower manufacturer's standard removable,[ zinc-coated galvanized steel][ 304 stainless steel][ FRP] covers. Covers must prevent airborne debris from entering the basin.",
+  "question": "What material can be used for the basin cover?",
+  "answer": "zinc-coated galvanized steel"
+ },
+ {
+  "key": "26 20 00#3.1.12#Mineral-insulated, metal-sheathed cable ",
+  "spec": "26 20 00",
+  "clause": "3.1.12",
+  "page": 74,
+  "passage": "Mineral-insulated, metal-sheathed cable system, Type MI, may be used in lieu of exposed conduit and wiring. Conductor sizes: not less than those indicated for the conduit installation. Fasten cables within 305 mm 12 inches of each turn or offset and at 830 mm 33 inches maximum intervals. Make cable terminations in accordance with NFPA 70 and cable manufacturer's recommendations. Terminate single-conductor cables of a circuit, having capacities of more than 50 amperes, in a single box or cabinet opening. Color code individual conductors in all outlets and cabinets.",
+  "question": "What's the maximum interval for fastening Type MI cables? ",
+  "answer": "830 mm"
+ },
+ {
+  "key": "26 23 00#1.5.3#Testing personnel must be familiar with ",
+  "spec": "26 23 00",
+  "clause": "1.5.3",
+  "page": 10,
+  "passage": "Testing personnel must be familiar with NETA ATS and manufacturer's testing recommendations.",
+  "question": "What should testing personnel know about for this job?",
+  "answer": "NETA ATS and manufacturer's testing recommendations"
+ },
+ {
+  "key": "26 32 15#2.1.5#generators used with different engines, ",
+  "spec": "26 32 15",
+  "clause": "2.1.5",
+  "page": 42,
+  "passage": "generators used with different engines, and does not exclude annual technological improvements made by a manufacturer in the basic standard-model component on which experience was obtained, provided parts interchangeability has not been substantially affected and the current standard model meets the performance requirements specified. Provide a list with the name of the installations, completion dates, and name and telephone number of a point of contact.",
+  "question": "What should you include in the list for the generators?",
+  "answer": "name of the installations, completion dates, and name and telephone number of a point of contact"
+ },
+ {
+  "key": "26 33 53#2.3.6.3#Provide a means of lifting, either an ov",
+  "spec": "26 33 53",
+  "clause": "2.3.6.3",
+  "page": 21,
+  "passage": "Provide a means of lifting, either an overhead device or a hoisting device for drawout assemblies weighing 23 kg 50 lbs or more. Device can either be part of the UPS or a separate portable device that can be used to perform the lifting.",
+  "question": "What's the minimum weight requiring a lifting device for drawout assemblies?",
+  "answer": "23 kg 50 lbs"
+ },
+ {
+  "key": "26 41 00#1.4#In each standard referred to herein, con",
+  "spec": "26 41 00",
+  "clause": "1.4",
+  "page": 7,
+  "passage": "In each standard referred to herein, consider the advisory provisions to be mandatory, as though the word \"shall\" or \"must\" has been substituted for \"should,\" wherever it appears. Interpret references that require LPS expertise in these standards to mean Base Civil Engineer (BCE) or BCE-designated representative with LPS training certification.",
+  "question": "Who should handle tasks requiring LPS expertise for this project's quality assurance?",
+  "answer": "BCE or BCE-designated representative with LPS training certification"
+ },
+ {
+  "key": "27 10 00#3.3.3#Install cable tray using[ wall mounted b",
+  "spec": "27 10 00",
+  "clause": "3.3.3",
+  "page": 47,
+  "passage": "Install cable tray using[ wall mounted brackets][ ceiling hung brackets]. Do not install cable tray using a single center hanger.",
+  "question": "What type of brackets should we use for cable tray installation?",
+  "answer": "wall mounted brackets"
+ },
+ {
+  "key": "28 10 05#2.9.11#Unit is to interface with the radio page",
+  "spec": "28 10 05",
+  "clause": "2.9.11",
+  "page": 104,
+  "passage": "Unit is to interface with the radio page system capability of Section 27 52 24 NURSE CALL SYSTEM. This interface must be a hardwired connection to an input port on the radio page encoder.",
+  "question": "What kind of connection is required for the nurse call system interface?",
+  "answer": "hardwired connection"
+ },
+ {
+  "key": "28 31 76#2.20.1.2#Provide voltage drop calculations to ind",
+  "spec": "28 31 76",
+  "clause": "2.20.1.2",
+  "page": 49,
+  "passage": "Provide voltage drop calculations to indicate that sufficient voltage is available for proper operation of the system and all components. Calculations must be performed using the minimum rated voltage of each component.",
+  "question": "What voltage should we use for the calculations?",
+  "answer": "minimum rated voltage"
+ },
+ {
+  "key": "31 00 00#3.4.5#Make excavations to the lines, grades, a",
+  "spec": "31 00 00",
+  "clause": "3.4.5",
+  "page": 31,
+  "passage": "Make excavations to the lines, grades, and elevations shown, or as directed. Provide trenches and foundation pits of sufficient size to permit the placement and removal of forms for the full length and width of structure footings and foundations as shown. Clean rock or other hard foundation material of loose debris and cut to a firm, level, stepped, or serrated surface. Remove loose disintegrated rock and thin strata.",
+  "question": "What should you do with the rock and hard foundation material during excavation?",
+  "answer": "Clean rock or other hard foundation material of loose debris"
+ },
+ {
+  "key": "32 13 13.06#2.3.4.4#Provide a self-propelled work bridge cap",
+  "spec": "32 13 13.06",
+  "clause": "2.3.4.4",
+  "page": 21,
+  "passage": "Provide a self-propelled work bridge capable of spanning the paving lane and supporting the workmen without excessive deflection.",
+  "question": "What kind of bridge should we provide for the paver-finisher workers?",
+  "answer": "self-propelled work bridge"
+ },
+ {
+  "key": "01 45 00#1.8.2#Establish level of workmanship and verif",
+  "spec": "01 45 00",
+  "clause": "1.8.2",
+  "page": 39,
+  "passage": "Establish level of workmanship and verify that it meets the minimum acceptable workmanship standards. Compare with required sample panels as appropriate.",
+  "question": "What should we do when quality doesn't meet standards?",
+  "answer": "Work on-site"
+ },
+ {
+  "key": "03 30 00#2.6.1#The minimum cementitious material conten",
+  "spec": "03 30 00",
+  "clause": "2.6.1",
+  "page": 42,
+  "passage": "The minimum cementitious material content for concrete used in floors must meet the following requirements:",
+  "question": "What's the minimum cement in the floor concrete mix?",
+  "answer": "minimum cementitious material content"
+ },
+ {
+  "key": "05 12 00#2.1#Provide the structural steel system, inc",
+  "spec": "05 12 00",
+  "clause": "2.1",
+  "page": 12,
+  "passage": "Provide the structural steel system, including [shop primer] [galvanizing], complete and ready for use. Provide structural steel systems including design, materials, installation, workmanship, fabrication, assembly, erection, inspection, quality control, and testing in accordance with ANSI/AISC 303, AISC 360, [ANSI/AISC 341, ]and UFC 3-301-01 except as modified in this contract.",
+  "question": "What standards should the structural steel system meet for design and fabrication?",
+  "answer": "ANSI/AISC 303, AISC 360, ANSI/AISC 341"
+ },
+ {
+  "key": "07 52 00#1.7.2#Maintain a minimum distance of 10.67 met",
+  "spec": "07 52 00",
+  "clause": "1.7.2",
+  "page": 19,
+  "passage": "Maintain a minimum distance of 10.67 meters 35 foot for all stored flammable materials, including materials covered with shrink wraps, craft paper or tarps from all torch/welding applications. Immediately remove wet, contaminated or otherwise damaged or unsuitable materials from the site. Damaged materials may be marked by the Contracting Officer.",
+  "question": "What's the minimum distance to keep flammable materials from torch/welding applications?",
+  "answer": "10.67 meters"
+ },
+ {
+  "key": "07 84 00#2.1#Also, submit a written report indicating",
+  "spec": "07 84 00",
+  "clause": "2.1",
+  "page": 8,
+  "passage": "Also, submit a written report indicating locations of and types of penetrations and types of firestopping used at each location; record type by UL list printed numbers.",
+  "question": "What kind of report do we need to submit?",
+  "answer": "written report"
+ },
+ {
+  "key": "08 71 00#2.3.10.1.5#Provide electric strikes and actuators s",
+  "spec": "08 71 00",
+  "clause": "2.3.10.1.5",
+  "page": 20,
+  "passage": "Provide electric strikes and actuators suitable for use with single and double doors, with mortise or rim type hardware specified, and for right or left hand mounting as specified. In double door installations, locate the lock in the active leaf and monitor the fixed leaf.",
+  "question": "Where should the lock be installed in a double door setup?",
+  "answer": "in the active leaf"
+ },
+ {
+  "key": "09 51 00#2.2.2.1#[XII (fiberglass base with membrane-face",
+  "spec": "09 51 00",
+  "clause": "2.2.2.1",
+  "page": 19,
+  "passage": "[XII (fiberglass base with membrane-faced overlay).[ Provide Type XII Acoustical Ceiling Tiles containing a minimum of [25][_____] percent recycled content. Provide data identifying percentage of recycled content for Type XII ceiling tiles. Provide certification of indoor air quality for Type XII Ceiling Tiles.]]",
+  "question": "What type of ceiling tiles should we use?",
+  "answer": "Type XII"
+ },
+ {
+  "key": "09 90 00#3.7.2#other work. At Contractor's option, new ",
+  "spec": "09 90 00",
+  "clause": "3.7.2",
+  "page": 42,
+  "passage": "other work. At Contractor's option, new shoe molding may be provided in lieu of reinstalling old. Provide new wood molding of the same size, wood species, and finish as the existing.",
+  "question": "What can replace reinstalling old shoe molding?",
+  "answer": "new shoe molding"
+ },
+ {
+  "key": "21 13 13#2.8.2#Escutcheon must be one-piece metallic ty",
+  "spec": "21 13 13",
+  "clause": "2.8.2",
+  "page": 26,
+  "passage": "Escutcheon must be one-piece metallic type with a depth of less than 19 mm 3/4-inch and suitable for installation on pendent sprinklers. The escutcheon must have a factory finish that matches the pendent sprinkler.",
+  "question": "What kind of finish should the escutcheon have?",
+  "answer": "factory finish"
+ },
+ {
+  "key": "22 00 00#3.1.1.1#The piping must be extended to fixtures,",
+  "spec": "22 00 00",
+  "clause": "3.1.1.1",
+  "page": 71,
+  "passage": "The piping must be extended to fixtures, outlets, and equipment. The hot-water and cold-water piping system must be arranged and installed to permit draining. The supply line to each item of equipment or fixture, except faucets, flush valves, or other control valves which are supplied with integral stops, must be equipped with a shutoff valve to enable isolation of the item for repair and maintenance without interfering with operation of other equipment or fixtures. Supply piping to fixtures, faucets, hydrants, shower heads, and flushing devices must be anchored to prevent movement.",
+  "question": "What must be done for each equipment or fixture except faucets when installing supply lines? ",
+  "answer": "equipped with a shutoff valve"
+ },
+ {
+  "key": "23 05 93#3.2.6.3#For units with capacities of 26,370 Watt",
+  "spec": "23 05 93",
+  "clause": "3.2.6.3",
+  "page": 49,
+  "passage": "For units with capacities of 26,370 Watts 7.5 tons (90,000 BTU/H) or less, such as fan coil units, duct mounted reheat coils associated with VAV terminal units, and unitary units, determine the apparent air-side coil capacity by calculations using direct measurement of airflow, single point measurement centered within the airstream of entering and leaving wet-bulb and dry-bulb temperatures for cooling capacity and dry-bulb temperatures only for heating capacity.",
+  "question": "How do you calculate the cooling capacity for a fan coil unit?",
+  "answer": "using direct measurement of airflow"
+ },
+ {
+  "key": "23 09 00#3.3.10#Provide a Points Schedule in tabular for",
+  "spec": "23 09 00",
+  "clause": "3.3.10",
+  "page": 44,
+  "passage": "Provide a Points Schedule in tabular form for each HVAC system, with the indicated columns and with each row representing a hardware point, network point or configuration point in the system.",
+  "question": "What should be included in the schedule for each HVAC system?",
+  "answer": "hardware point, network point or configuration point"
+ },
+ {
+  "key": "23 64 26#3.1.3#Unless otherwise specified provide uncoa",
+  "spec": "23 64 26",
+  "clause": "3.1.3",
+  "page": 38,
+  "passage": "Unless otherwise specified provide uncoated pipe. Provide connections to appliances with malleable iron unions for steel pipe 65 mm 2-1/2 inches or less in diameter, and with flanges for pipe 80 mm 3 inches and above in diameter. Provide connections between ferrous and copper piping with electrically isolated from each other with dielectric waterways or flanges.",
+  "question": "What type of connections should be used for pipes 65mm or smaller? ",
+  "answer": "malleable iron unions"
+ },
+ {
+  "key": "23 65 00#3.4#Deficiency resolution: The test requirem",
+  "spec": "23 65 00",
+  "clause": "3.4",
+  "page": 34,
+  "passage": "Deficiency resolution: The test requirements acceptably met; deficiencies identified during the tests must be corrected in compliance with the manufacturer's recommendations and corrections retested in order to verify compliance.",
+  "question": "What must be done after a deficiency is found during testing of a transformer?",
+  "answer": "corrected"
+ },
+ {
+  "key": "26 20 00#2.18#Minimum short circuit withstand rating o",
+  "spec": "26 20 00",
+  "clause": "2.18",
+  "page": 49,
+  "passage": "Minimum short circuit withstand rating of combination motor controller: [_____] rms symmetrical amperes.",
+  "question": "What's the minimum short circuit rating for the motor controller?",
+  "answer": "[_____] rms symmetrical amperes"
+ },
+ {
+  "key": "26 23 00#2.8#Provide label on exterior of switchgear ",
+  "spec": "26 23 00",
+  "clause": "2.8",
+  "page": 32,
+  "passage": "Provide label on exterior of switchgear used as service equipment listing the maximum available fault current at that location. Include on the label the date that the fault calculation was performed and the contact information for the organization that completed the calculation. Locate this self-adhesive warning label on the outside of the switchgear. Provide label format as indicated.",
+  "question": "Where should the label be placed on the switchgear?",
+  "answer": "on the outside"
+ },
+ {
+  "key": "26 32 15#2.19.2#Provide switches, circuit breakers, swit",
+  "spec": "26 32 15",
+  "clause": "2.19.2",
+  "page": 78,
+  "passage": "Provide switches, circuit breakers, switchgear, fuses, relays, and other protective devices as specified in Section 26 05 73 POWER SYSTEM STUDIES.",
+  "question": "What devices should be provided for generator isolation and protection?",
+  "answer": "switches, circuit breakers, switchgear, fuses, relays"
+ },
+ {
+  "key": "26 33 53#1.6#Inspection before shipment is required. ",
+  "spec": "26 33 53",
+  "clause": "1.6",
+  "page": 14,
+  "passage": "Inspection before shipment is required. The manufacturer must notify the Government at least 2 weeks before shipping date so that an inspection can be made.",
+  "question": "How much notice should the manufacturer give before shipping for inspection?",
+  "answer": "2 weeks"
+ },
+ {
+  "key": "26 41 00#3.6#Provide record drawings representing the",
+  "spec": "26 41 00",
+  "clause": "3.6",
+  "page": 15,
+  "passage": "Provide record drawings representing the final installed conditions as outlined in Section 01 78 00 CLOSEOUT SUBMITTALS.",
+  "question": "What kind of drawings should we provide?",
+  "answer": "record drawings"
+ },
+ {
+  "key": "27 10 00#2.4.3.3#Provide service outlet[ single pair copp",
+  "spec": "27 10 00",
+  "clause": "2.4.3.3",
+  "page": 37,
+  "passage": "Provide service outlet[ single pair copper][ 4-pair copper][ fiber optic] cabling to support all operational technology (OT) outlets as indicated in accordance with ANSI/TIA-568 Series.",
+  "question": "What types of cabling are required for the service outlets?",
+  "answer": "single pair copper, 4-pair copper, fiber optic"
+ },
+ {
+  "key": "28 10 05#2.4.6.5.6.5#As a minimum, the entry booth local proc",
+  "spec": "28 10 05",
+  "clause": "2.4.6.5.6.5",
+  "page": 67,
+  "passage": "As a minimum, the entry booth local processor subsystem is to have sufficient capacity to control and monitor a combination of 6:",
+  "question": "How many items must the entry booth local processor handle at least? ",
+  "answer": "6"
+ },
+ {
+  "key": "28 31 76#2.25.2#Provide monitoring of high and low super",
+  "spec": "28 31 76",
+  "clause": "2.25.2",
+  "page": 55,
+  "passage": "Provide monitoring of high and low supervisory [air][nitrogen] for [dry pipe][ and][ preaction] systems. Each air supervisory switch must have a separate address. Switches must be listed extinguishing system attachments. The device must contain double pole, double throw contacts. Operation of the switch must cause a supervisory signal to be transmitted to the FMCU when [air][nitrogen] pressure in the system monitored sprinkler system increases more than 34.5 kPa5 psi above the normal system pressure or drops halfway from the normal pressure to the tripping point.",
+  "question": "What kind of contacts must the air supervisory switch have?",
+  "answer": "double pole, double throw contacts"
+ },
+ {
+  "key": "31 00 00#1.2.8#Materials which do not comply with the r",
+  "spec": "31 00 00",
+  "clause": "1.2.8",
+  "page": 9,
+  "passage": "Materials which do not comply with the requirements for satisfactory materials are unsatisfactory. Unsatisfactory materials also include man-made fills; trash; refuse; backfills from previous construction; roots and other organic matter or frozen material. Notify the Contracting Officer when encountering any contaminated materials.",
+  "question": "What should you do if you find contaminated materials during backfilling?",
+  "answer": "Notify the Contracting Officer"
+ },
+ {
+  "key": "32 13 13.06#2.1.3.2#If any of the above options does not low",
+  "spec": "32 13 13.06",
+  "clause": "2.1.3.2",
+  "page": 14,
+  "passage": "If any of the above options does not lower the expansion to less than 0.08 percent after 28 days of immersion in a 1N NaOH solution, reject the aggregate(s) and submit new aggregate sources for retesting. Submit the results of testing for evaluation and acceptance.",
+  "question": "What should we do if the aggregate doesn't meet the test? ",
+  "answer": "reject the aggregate(s)"
+ },
+ {
+  "key": "01 45 00#1.6.9.3.4#Perform acceptance testing for Electroni",
+  "spec": "01 45 00",
+  "clause": "1.6.9.3.4",
+  "page": 34,
+  "passage": "Perform acceptance testing for Electronic Security Systems in accordance with Section 28 08 10 ELECTRONIC SECURITY SYSTEM ACCEPTANCE TESTING. Acceptance testing must be performed during the preliminary inspection. The Contracting Officer[ and the appointed Government SSM] must witness acceptance testing. Deficiencies identified during acceptance testing must be included in the[ Secure Space][ Controlled Area][ Sound Rated Area] punch list and corrected prior to the Final Inspection.",
+  "question": "Who must witness the acceptance testing of electronic security systems?",
+  "answer": "The Contracting Officer and the appointed Government SSM"
+ },
+ {
+  "key": "03 30 00#1.6.3.1#Submit proposed materials and methods fo",
+  "spec": "03 30 00",
+  "clause": "1.6.3.1",
+  "page": 22,
+  "passage": "Submit proposed materials and methods for pumping concrete. Include mix designs, pumping equipment including type of pump and size and material for pipe, and maximum length and height concrete is to be pumped.",
+  "question": "What type of pump should be used for pumping concrete?",
+  "answer": "type of pump"
+ },
+ {
+  "key": "05 12 00#3.7.2.1#Test direct tension indicator washers in",
+  "spec": "05 12 00",
+  "clause": "3.7.2.1",
+  "page": 24,
+  "passage": "Test direct tension indicator washers in place to verify that they have been compressed sufficiently to provide the 0.38 mm 0.015 inch gap, as required by ASTM F959/F959M. Submit direct tension indicator washer inspection reports.",
+  "question": "What gap should the direct tension indicator washers provide?",
+  "answer": "0.38 mm"
+ },
+ {
+  "key": "07 52 00#3.2.1.2#Provide trained and dedicated personnel ",
+  "spec": "07 52 00",
+  "clause": "3.2.1.2",
+  "page": 39,
+  "passage": "Provide trained and dedicated personnel to conduct fire watch. Fire watch personnel must have no other duties during conduct of fire watch.",
+  "question": "What should the fire watch personnel be doing while on duty?",
+  "answer": "have no other duties"
+ },
+ {
+  "key": "07 84 00#3.2.2#Install and firestop fire dampers in acc",
+  "spec": "07 84 00",
+  "clause": "3.2.2",
+  "page": 11,
+  "passage": "Install and firestop fire dampers in accordance with Section 23 30 00 HVAC AIR DISTRIBUTION. Firestop installed with fire damper must be tested and approved for use in fire damper system. Firestop installed with fire damper must be tested and approved for use in fire damper system.",
+  "question": "What must be done after installing fire dampers and firestop material?",
+  "answer": "tested and approved"
+ },
+ {
+  "key": "08 71 00#1.7.1#Provide, as far as feasible, locks, hing",
+  "spec": "08 71 00",
+  "clause": "1.7.1",
+  "page": 10,
+  "passage": "Provide, as far as feasible, locks, hinges,[ pivots,] and closers of one lock, hinge,[ pivot,] or closer manufacturer's make. Modify hardware as necessary to provide features indicated or specified.",
+  "question": "What should we do with hardware to meet the specifications?",
+  "answer": "Modify hardware"
+ },
+ {
+  "key": "09 51 00#2.2.7#Provide individually mounted sound absor",
+  "spec": "09 51 00",
+  "clause": "2.2.7",
+  "page": 23,
+  "passage": "Provide individually mounted sound absorbing plaques composed of glass fibers or non-asbestos mineral fibers and having a NRC range of not less than 0.60 - 0.70 when tested in accordance with ASTM C423 and reported as a 4 frequency average.",
+  "question": "What’s the minimum NRC rating required for the sound absorbing plaques?",
+  "answer": "0.60"
+ },
+ {
+  "key": "09 90 00#3.3.2#In joints more than 13 mm 1/2 inch deep,",
+  "spec": "09 90 00",
+  "clause": "3.3.2",
+  "page": 31,
+  "passage": "In joints more than 13 mm 1/2 inch deep, install glass fiber roving or neoprene, butyl, polyurethane, or polyethylene foams free of oil or other staining elements as recommended by sealant manufacturer. Provide backstop material compatible with sealant. Do not use oakum and other types of absorptive materials as backstops.",
+  "question": "What should we not use as backstops? ",
+  "answer": "oakum"
+ },
+ {
+  "key": "21 13 13#2.8.4#Listed guard must be a steel wire cage d",
+  "spec": "21 13 13",
+  "clause": "2.8.4",
+  "page": 26,
+  "passage": "Listed guard must be a steel wire cage designed to encase the sprinkler and protect it from mechanical damage. Guards must be provided on sprinklers located [_____][within 2.1 meters7 feet of the floor][as indicated].",
+  "question": "How high should the sprinkler guard be installed from the floor?",
+  "answer": "2.1 meters"
+ },
+ {
+  "key": "22 00 00#3.11.1.1#Storage capacity more than 208 liters 55",
+  "spec": "22 00 00",
+  "clause": "3.11.1.1",
+  "page": 100,
+  "passage": "Storage capacity more than 208 liters 55 gallons and less than or equal to 454 liters 120 gallons with a draw pattern (DP) of: very small must have a uniform energy factor (UEF) of 1.9236 - (0.0011 x V), low must have a uniform energy factor (UEF) of 2.0440 - (0.0011 x V), medium must have a uniform energy factor (UEF) of 2.1171 - (0.0011 x V), high must have a uniform energy factor (UEF) of 2.418 - (0.0011",
+  "question": "What's the minimum UEF for a medium draw pattern heater with 300 liters capacity?",
+  "answer": "2.1171"
+ },
+ {
+  "key": "23 05 93#1.10#Project Summary: Provide a detailed narr",
+  "spec": "23 05 93",
+  "clause": "1.10",
+  "page": 22,
+  "passage": "Project Summary: Provide a detailed narrative describing the DALT and TAB Field Work to be performed, including systems and equipment. Clearly distinguish between DALT information and TAB information. Include separate sections for each[ construction phase][ building].",
+  "question": "What must the TAB Team Supervisor provide for DALT and TAB Field Work?",
+  "answer": "a detailed narrative"
+ },
+ {
+  "key": "23 09 00#3.3.10.13#Indicate the means of configuration asso",
+  "spec": "23 09 00",
+  "clause": "3.3.10.13",
+  "page": 46,
+  "passage": "Indicate the means of configuration associated with each point. For points in a Niagara Framework Supervisory Gateway, indicate the point within the Niagara Framework Supervisory Gateway used to configure the value. For other points:",
+  "question": "How do you configure points outside a Niagara Framework Supervisory Gateway?",
+  "answer": "For other points:"
+ },
+ {
+  "key": "23 64 26#2.1#Provide the water systems having the min",
+  "spec": "23 64 26",
+  "clause": "2.1",
+  "page": 16,
+  "passage": "Provide the water systems having the minimum service (design) temperature-pressure rating indicated. Provision of the piping systems, including materials, installation, workmanship, fabrication, assembly, erection, examination, inspection, and testing must be in accordance with the required and advisory provisions of ASME B31.9 except as modified or supplemented by this specification section or design drawings. This specification section covers the water systems piping which is located within, on, and adjacent to building(s) within the building(s) 1.66 meter",
+  "question": "What must the piping systems follow, aside from ASME B31.9?",
+  "answer": "required and advisory provisions"
+ },
+ {
+  "key": "23 65 00#2.3#[Where two-speed motors are indicated, v",
+  "spec": "23 65 00",
+  "clause": "2.3",
+  "page": 11,
+  "passage": "[Where two-speed motors are indicated, variable-speed controllers may be provided to accomplish the same function. ][Use adjustable frequency drives for all variable-speed motor applications. ]Provide variable frequency drives for motors as specified in Section 26 29 23 ADJUSTABLE SPEED DRIVE (ASD) SYSTEMS UNDER 600 VOLTS.",
+  "question": "What drives should be used for variable-speed motors? ",
+  "answer": "adjustable frequency drives"
+ },
+ {
+  "key": "26 20 00#2.17.4#Provide size for duty to be performed, n",
+  "spec": "26 20 00",
+  "clause": "2.17.4",
+  "page": 47,
+  "passage": "Provide size for duty to be performed, not exceeding the full-load nameplate current rating when driven equipment is operated at specified capacity under most severe conditions likely to be encountered. When motor size provided differs from size indicated or specified, make adjustments to wiring, disconnect devices, and branch circuit protection to accommodate equipment actually provided. Provide controllers for motors rated 1-hp and above with electronic phase-voltage monitors designed to protect motors from phase-loss, undervoltage, and overvoltage. Provide protection for motors from immediate restart by a time adjustable restart relay.",
+  "question": "What protection should be provided for motors 1 hp and above?",
+  "answer": "electronic phase-voltage monitors"
+ },
+ {
+  "key": "26 23 00#2.9#Provide a mimic bus on the front of the ",
+  "spec": "26 23 00",
+  "clause": "2.9",
+  "page": 32,
+  "passage": "Provide a mimic bus on the front of the equipment to diagrammatically show the internal bus structure of the lineup.",
+  "question": "What should be provided on the front of the equipment to show the internal bus structure?",
+  "answer": "mimic bus"
+ },
+ {
+  "key": "26 32 15#2.17#Permanent Magnet Generator: Provide a vo",
+  "spec": "26 32 15",
+  "clause": "2.17",
+  "page": 76,
+  "passage": "Permanent Magnet Generator: Provide a voltage spike suppression device for permanent magnet generator (PMG) excitation systems.",
+  "question": "What needs to be provided for the PMG excitation systems?",
+  "answer": "voltage spike suppression device"
+ },
+ {
+  "key": "26 33 53#2.9.2.2#Provide the UPS output switchgear in acc",
+  "spec": "26 33 53",
+  "clause": "2.9.2.2",
+  "page": 48,
+  "passage": "Provide the UPS output switchgear in accordance with Section[26 23 00 LOW-VOLTAGE SWITCHGEAR][26 13 13 METAL-CLAD SWITCHGEAR]",
+  "question": "Which type of switchgear should we use for the UPS output?",
+  "answer": "METAL-CLAD SWITCHGEAR"
+ },
+ {
+  "key": "26 41 00#1.4.5#Lightning protection system installer mu",
+  "spec": "26 41 00",
+  "clause": "1.4.5",
+  "page": 8,
+  "passage": "Lightning protection system installer must submit installer qualifications including evidence of having previously completed[ three][ five] [_____] projects of similar size and complexity.",
+  "question": "How many projects must the installer have completed?",
+  "answer": "three"
+ },
+ {
+  "key": "27 10 00#1.6.3#Provide a complete and detailed test pla",
+  "spec": "27 10 00",
+  "clause": "1.6.3",
+  "page": 18,
+  "passage": "Provide a complete and detailed test plan for the telecommunications cabling system including a complete list of test equipment for the components and accessories for each cable type specified, [60][_____] days prior to the proposed test date. Include procedures for certification, validation,[ fiber link loss budget] and testing. Provide calibration data for equipment and all appurtenances and accessories to be used including but not limited to launch cables.",
+  "question": "How many days before the test should the plan be provided?",
+  "answer": "60"
+ },
+ {
+  "key": "28 10 05#2.10.1#The article surveillance and X-ray devic",
+  "spec": "28 10 05",
+  "clause": "2.10.1",
+  "page": 105,
+  "passage": "The article surveillance and X-ray device are to provide adjustable contrast and a surface area threshold setting. Incorporate a long-term image storage system to document subsystem operations. The article surveillance and X-ray device must have a minimum throughput rate of 600 packages per hour and be rated for continuous operation. The article surveillance and X-ray device must meet the requirements of 21 CFR 1020, Section 1020.40.",
+  "question": "What's the minimum throughput rate for the X-ray device?",
+  "answer": "600 packages per hour"
+ },
+ {
+  "key": "28 31 76#3.3.5#Labeling of conductors at terminal block",
+  "spec": "28 31 76",
+  "clause": "3.3.5",
+  "page": 63,
+  "passage": "Labeling of conductors at terminal blocks in terminal cabinets, FMCU[, and remote FMCU] and the LOC must be provided at each conductor connection. Each conductor or cable must have a shrink-wrap label to provide a unique and specific designation. Each terminal cabinet, FMCU, and remote FMCU must contain a laminated drawing that indicates each conductor, its label, circuit, and terminal. The laminated drawing must be neat, using 12 point lettering minimum size, and mounted within each cabinet, control unit, or unit so that it does not interfere with the wiring or terminals. Maintain existing color code scheme where connecting to existing equipment.",
+  "question": "What should be on each conductor at terminal blocks?",
+  "answer": "shrink-wrap label"
+ },
+ {
+  "key": "31 00 00#3.6.1.4.1#Place backfill up to the required elevat",
+  "spec": "31 00 00",
+  "clause": "3.6.1.4.1",
+  "page": 36,
+  "passage": "Place backfill up to the required elevation as specified. Do not permit water flooding or jetting methods of compaction. Compact as specified for Structural Fill.",
+  "question": "What should we avoid using to compact the backfill?",
+  "answer": "water flooding or jetting"
+ },
+ {
+  "key": "32 13 13.06#2.2.1.5#[ Provide an Albedo with a minimum initi",
+  "spec": "32 13 13.06",
+  "clause": "2.2.1.5",
+  "page": 19,
+  "passage": "[ Provide an Albedo with a minimum initial Solar Reflectance of at least 0.33 as tested in accordance with ASTM C1549.",
+  "question": "What's the minimum initial solar reflectance required for the concrete's albedo?",
+  "answer": ""
+ },
+ {
+  "key": "01 45 00#1.11.1#Contain the following statement within t",
+  "spec": "01 45 00",
+  "clause": "1.11.1",
+  "page": 45,
+  "passage": "Contain the following statement within the CQC Report: \"On behalf of the Contractor, I certify that this report is complete and correct and equipment and material used, and work performed during this reporting period is in compliance with the Contract drawings and specifications to the best of my knowledge, except as noted in this report.\"",
+  "question": "What does the contractor certify about the equipment used in the project? ",
+  "answer": "complete and correct"
+ },
+ {
+  "key": "03 30 00#1.6.7.2#Testing of concrete under this Contract ",
+  "spec": "03 30 00",
+  "clause": "1.6.7.2",
+  "page": 24,
+  "passage": "Testing of concrete under this Contract must be performed by an ACI Concrete Field Testing Technician Grade 1 qualified in accordance with ACI MNL-2.",
+  "question": "What grade of technician is needed for concrete testing?",
+  "answer": "Grade 1"
+ },
+ {
+  "key": "05 12 00#1.5.4.1#welding and positions qualified for, the",
+  "spec": "05 12 00",
+  "clause": "1.5.4.1",
+  "page": 12,
+  "passage": "welding and positions qualified for, the code and procedure qualified under, date qualified, and the firm and individual certifying the qualification tests.[ If the qualification date of the welder or welding operator is more than 6 months old, the welding operator's qualification certificate must be accompanied by a current certificate by the welder attesting to the fact that he has been engaged in welding since the date of certification, with no break in welding service greater than 6 months.]",
+  "question": "What must accompany a welder's qualification certificate if it's over 6 months old?",
+  "answer": "current certificate"
+ },
+ {
+  "key": "07 52 00#2.2.10.1#Provide [_____] gauge[ G90 galvanized][ ",
+  "spec": "07 52 00",
+  "clause": "2.2.10.1",
+  "page": 31,
+  "passage": "Provide [_____] gauge[ G90 galvanized][ AZ55 galvalume] [_____] curbs with minimum 101.6 mm 4 inch flange for attachment to roof nailers. Provide curbs that are a minimum height of 203 mm 8 inch above the finished roof membrane surface.",
+  "question": "What's the minimum height of the curbs above the roof membrane?",
+  "answer": "203 mm"
+ },
+ {
+  "key": "07 84 00#2.2.3.2#Fire resistance ratings of construction ",
+  "spec": "07 84 00",
+  "clause": "2.2.3.2",
+  "page": 9,
+  "passage": "Fire resistance ratings of construction joints, as described in paragraph SUMMARY, and gaps such as those between floor slabs and curtain walls must be [the same as the construction in which they occur.] [as follows: construction joints in walls, [_____] hour; construction joints in floors, [_____] hour; gaps between floor slabs and curtain walls, [_____] hour;",
+  "question": "What's the minimum fire resistance rating for gaps between floor slabs and curtain walls?",
+  "answer": "[_____] hour"
+ },
+ {
+  "key": "08 71 00#2.3.21.3#Spring bronze or stainless steel not les",
+  "spec": "08 71 00",
+  "clause": "2.3.21.3",
+  "page": 27,
+  "passage": "Spring bronze or stainless steel not less than 0.20 mm 0.008 inch thick.",
+  "question": "What type of material should be used for the spring tension weatherstripping?",
+  "answer": "Spring bronze or stainless steel"
+ },
+ {
+  "key": "09 51 00#2.4.4#Provide eyebolts of weldless, forged-car",
+  "spec": "09 51 00",
+  "clause": "2.4.4",
+  "page": 25,
+  "passage": "Provide eyebolts of weldless, forged-carbon-steel, with a straight-shank in accordance with ASTM A489. Provide minimum [_____] [6] mm [1/4] inch, [zinc coated][cadmium plated] eyebolts.",
+  "question": "What type of coating should the eyebolts have?",
+  "answer": "zinc coated"
+ },
+ {
+  "key": "09 90 00#1.7.6#Submit three complete samples of each in",
+  "spec": "09 90 00",
+  "clause": "1.7.6",
+  "page": 22,
+  "passage": "Submit three complete samples of each indicated type, pattern, and color of textured wall coating system applied to a panel of the same material as that on which the coating system will be applied in the work. Provide samples of wall coating systems minimum 125 by 175 mm 5 by 7 inches and of sufficient size to show pattern repeat and texture.",
+  "question": "What size should the samples be for showing texture and pattern?",
+  "answer": "125 by 175 mm"
+ },
+ {
+  "key": "21 13 13#3.7.2.2#When the verification of compliant insta",
+  "spec": "21 13 13",
+  "clause": "3.7.2.2",
+  "page": 33,
+  "passage": "When the verification of compliant installation has been completed, submit a formal request for Government final test to the [_____][Designated Fire Protection Engineer (DFPE)][Contracting Officers Designated Representative (COR)]. Government final testing will not be scheduled until the DFPE has received copies of the request for Government final testing and Verification of Compliant Installation letter with all required reports. Government final testing will not be performed until after the connections to the [building fire alarm system][installation fire alarm reporting system] have been completed and tested to confirm communications are",
+  "question": "Who needs to approve the government final test request for the fire alarm system installation?",
+  "answer": "Designated Fire Protection Engineer (DFPE)"
+ },
+ {
+  "key": "22 00 00#3.3.10#Before installing shower pan, subfloor m",
+  "spec": "22 00 00",
+  "clause": "3.3.10",
+  "page": 89,
+  "passage": "Before installing shower pan, subfloor must be free of projections such as nail heads or rough edges of aggregate. Drain must be a bolt-down, clamping-ring type with weepholes, installed so the lip of the subdrain is flush with subfloor.",
+  "question": "What type of drain should be used for the shower pan?",
+  "answer": "bolt-down, clamping-ring type"
+ },
+ {
+  "key": "23 05 93#1.3.1#Ensure the technical personnel, such as ",
+  "spec": "23 05 93",
+  "clause": "1.3.1",
+  "page": 11,
+  "passage": "Ensure the technical personnel, such as factory representatives and HVAC controls contractor technicians, to operate HVAC equipment are present to enable the TAB Team to accomplish the DALT and the TAB measurement work. Provide the personnel to install field designated test ports and test apparatus connections.",
+  "question": "Who needs to be present to install test ports for the HVAC system?",
+  "answer": "technical personnel"
+ },
+ {
+  "key": "23 09 00#3.9#Provide services, materials and equipmen",
+  "spec": "23 09 00",
+  "clause": "3.9",
+  "page": 62,
+  "passage": "Provide services, materials and equipment as necessary to maintain the entire system in an operational state as indicated for a period of one year from the date of final acceptance of the project. Minimize impacts on facility operations.",
+  "question": "For how long should the maintenance service be provided after the project's final acceptance?",
+  "answer": "one year"
+ },
+ {
+  "key": "23 64 26#3.1.13.2#Extend each sleeve through its respectiv",
+  "spec": "23 64 26",
+  "clause": "3.1.13.2",
+  "page": 44,
+  "passage": "Extend each sleeve through its respective wall, floor, or roof, and cut flush with each surface. Provide pipes passing through concrete or masonry wall or concrete floors or roofs with pipe sleeves fitted into place at the time of construction. Sleeves must be of such size as to provide a minimum of 6.35 mm 1/4 inch all-around clearance between bare pipe and sleeves or between jacketed-insulation and sleeves. Except in pipe chases or interior walls, the annular space between pipe and sleeve or between jacket over-insulation and sleeve must be sealed in accordance with Section 07 92 00 JOINT SEALANTS.",
+  "question": "What must be done with the annular space between the pipe and sleeve?",
+  "answer": "sealed"
+ },
+ {
+  "key": "23 65 00#2.6.9#The system must provide a water flow rat",
+  "spec": "23 65 00",
+  "clause": "2.6.9",
+  "page": 24,
+  "passage": "The system must provide a water flow rate of not less than .3846 l/sec 6 gpm over each square foot of unit face area to ensure proper flooding of the coil. Construct spray header of Schedule 40 polyvinyl chloride (PVC) pipe for corrosion resistance. Provide removable spray branches for cleaning. Distribute water over the entire coil surface by spray nozzles ( 381 by 8 mm 15 by 5/16 inch orifice) with internal sludge ring to eliminate clogging. Thread nozzles into spray header to provide easy removal for maintenance.",
+  "question": "What type of pipe should be used for the spray header?",
+  "answer": "Schedule 40 polyvinyl chloride (PVC) pipe"
+ },
+ {
+  "key": "26 20 00#3.1.6.6#Aluminum or nonmetallic. Where 400-Hz ci",
+  "spec": "26 20 00",
+  "clause": "3.1.6.6",
+  "page": 68,
+  "passage": "Aluminum or nonmetallic. Where 400-Hz circuit runs underground or through concrete, provide PVC Schedule[ 40][ 80] conduit.",
+  "question": "What type of conduit should be used for 400-Hz circuits running underground or through concrete?",
+  "answer": "PVC Schedule 40"
+ },
+ {
+  "key": "26 23 00#2.2.8.1#Provide event waveform recording trigger",
+  "spec": "26 23 00",
+  "clause": "2.2.8.1",
+  "page": 25,
+  "passage": "Provide event waveform recording triggered by the rms of 2 cycles of voltage or current exceeding programmable set points. Store waveforms for all 6 channels of voltage and current for a minimum of 10 cycles prior to the event and 50 cycles past the event.",
+  "question": "How many cycles of waveform should be stored before and after the event for each channel?",
+  "answer": "10 cycles prior, 50 cycles past"
+ },
+ {
+  "key": "26 32 15#2.6.5.1#Provide day tank with the capacity [as s",
+  "spec": "26 32 15",
+  "clause": "2.6.5.1",
+  "page": 55,
+  "passage": "Provide day tank with the capacity [as shown] [to supply fuel to the engine for an uninterrupted [8-hour] [_____] period at 100 percent rated load without being refilled, plus any fuel which may be returned to the main fuel storage tank. Submit calculations for the capacity of each day tank, including allowances for recirculated fuel, usable tank capacity, and duration of fuel supply. The calculation of the capacity of each day tank must incorporate the requirement to stop the supply of fuel into the day tank at a \"High\" level mark of 90 percent of the ultimate volume of the tank].",
+  "question": "What's the minimum duration the fuel should supply at full load before refilling the day tank?",
+  "answer": "8-hour"
+ },
+ {
+  "key": "26 33 53#2.5.1.2.8#Provide a manual means at the rectifier/",
+  "spec": "26 33 53",
+  "clause": "2.5.1.2.8",
+  "page": 33,
+  "passage": "Provide a manual means at the rectifier/charger unit that allows for adjusting the dc voltage for battery equalization in order to provide voltage within plus 10 percent of nominal float voltage.",
+  "question": "What should the manual adjustment allow for the DC voltage to ensure? ",
+  "answer": "within plus 10 percent of nominal float voltage"
+ },
+ {
+  "key": "26 41 00#1.4.1.2#Submit detail drawings for each major co",
+  "spec": "26 41 00",
+  "clause": "1.4.1.2",
+  "page": 7,
+  "passage": "Submit detail drawings for each major component including manufacturer's descriptive and technical literature, catalog cuts, and installation instructions.",
+  "question": "What should be submitted for major components?",
+  "answer": "detail drawings"
+ },
+ {
+  "key": "27 10 00#3.3#Service Entrance Conduit, Overhead: Inst",
+  "spec": "27 10 00",
+  "clause": "3.3",
+  "page": 46,
+  "passage": "Service Entrance Conduit, Overhead: Install service entrance overhead as specified in Section 26 20 00 INTERIOR DISTRIBUTION SYSTEM.",
+  "question": "Which section specifies the installation for the service entrance overhead conduit?",
+  "answer": "Section 26 20 00"
+ },
+ {
+  "key": "28 10 05#2.4.6.5.2.1#] Panic bar hardware operation is to gen",
+  "spec": "28 10 05",
+  "clause": "2.4.6.5.2.1",
+  "page": 63,
+  "passage": "] Panic bar hardware operation is to generate an intrusion alarm [and local alarm annunciation]. The panic bar must depend upon a mechanical connection only and not depend upon electric power for operation, except for local alarm annunciation and alarm communications.",
+  "question": "What must the panic bar rely on for its operation?",
+  "answer": "mechanical connection only"
+ },
+ {
+  "key": "28 31 76#2.3.11#An operator at the control unit, having ",
+  "spec": "28 31 76",
+  "clause": "2.3.11",
+  "page": 33,
+  "passage": "An operator at the control unit, having a proper access level, must have the capability to manually access the following information for each initiating device.",
+  "question": "What must an operator be able to do with each initiating device?",
+  "answer": "manually access"
+ },
+ {
+  "key": "31 00 00#1.4#[Ground water elevations indicated by th",
+  "spec": "31 00 00",
+  "clause": "1.4",
+  "page": 13,
+  "passage": "[Ground water elevations indicated by the boring log were those existing at the time subsurface investigations were made and do not necessarily represent ground water elevation at the time of construction.][ Ground water elevation is [_____] meters feet below existing surface elevation.]",
+  "question": "How deep is the groundwater below the surface?",
+  "answer": "meters feet"
+ },
+ {
+  "key": "32 13 13.06#3.5.1#Strike off and screed concrete to the re",
+  "spec": "32 13 13.06",
+  "clause": "3.5.1",
+  "page": 29,
+  "passage": "Strike off and screed concrete to the required [crown] [slope] and cross-section by a power-driven transverse finishing machine. A transverse rotating tube or pipe is not permitted. Maintain elevation of concrete such that, when consolidated and finished, pavement surface will be adequately consolidated and at the required grade. Equip finishing machine with a screed which is readily and accurately adjustable for changes in pavement [crown] [slope] and compensation for wear and other causes. Do not permit excessive operation over an area, which will result in an excess of mortar and water being brought to the surface.",
+  "question": "What should be avoided when using the finishing machine to prevent mortar and water from surfacing too much?",
+  "answer": "excessive operation"
+ },
+ {
+  "key": "01 45 00#1.12.1#The Project Superintendent and the QC Ma",
+  "spec": "01 45 00",
+  "clause": "1.12.1",
+  "page": 46,
+  "passage": "The Project Superintendent and the QC Manager must prepare and sign the Contractor Production and CQC Reports, respectively.The QC Manager must prepare and sign the CQC Reports. Every space on the forms must be filled",
+  "question": "Who is responsible for preparing the CQC Reports?",
+  "answer": "QC Manager"
+ },
+ {
+  "key": "03 30 00#3.2.3#Finish surface of capillary water barrie",
+  "spec": "03 30 00",
+  "clause": "3.2.3",
+  "page": 60,
+  "passage": "Finish surface of capillary water barrier under interior slabs on ground must not show deviation in excess of 6.4 mm 1/4 inch when tested with a 3000 mm 10-foot straightedge parallel with and at right angles to building lines.",
+  "question": "What's the maximum allowed deviation for the capillary water barrier's finish surface?",
+  "answer": "6.4 mm"
+ },
+ {
+  "key": "05 12 00#1.3#Work must be erected by an AISC Structur",
+  "spec": "05 12 00",
+  "clause": "1.3",
+  "page": 10,
+  "passage": "Work must be erected by an AISC Structural Steel Certified Erector, in accordance with AISC 207, Category CSE. Submit AISC Structural Steel erector quality certification.",
+  "question": "Who needs to do the erection work?",
+  "answer": "AISC Structural Steel Certified Erector"
+ },
+ {
+  "key": "07 52 00#2.2.1#Specify 3.7 mm 145 mils minimum thicknes",
+  "spec": "07 52 00",
+  "clause": "2.2.1",
+  "page": 26,
+  "passage": "Specify 3.7 mm 145 mils minimum thickness for SBS cap sheet unless directed otherwise by the Government.",
+  "question": "What's the minimum thickness for SBS cap sheet?",
+  "answer": "3.7 mm 145 mils"
+ },
+ {
+  "key": "07 84 00#2.2.1#Provide material that has a flame spread",
+  "spec": "07 84 00",
+  "clause": "2.2.1",
+  "page": 8,
+  "passage": "Provide material that has a flame spread of 25 or less, and a smoke developed rating of 50 or less, when tested in accordance with ASTM E84 or UL 723. Provide an approved firestopping material as listed in UL Fire Resistance or by a nationally recognized testing laboratory.",
+  "question": "What’s the maximum flame spread rating allowed for the material?",
+  "answer": "25"
+ },
+ {
+  "key": "08 71 00#2.3.5#environments, provide interior locksets ",
+  "spec": "08 71 00",
+  "clause": "2.3.5",
+  "page": 16,
+  "passage": "environments, provide interior locksets on the same Marine Grade I, fully non-ferrous as exterior locksets.",
+  "question": "What type of locksets should be used inside? ",
+  "answer": "Marine Grade I, fully non-ferrous"
+ },
+ {
+  "key": "09 51 00#2.4.3#Provide 5 mm 3/16 inch diameter threaded",
+  "spec": "09 51 00",
+  "clause": "2.4.3",
+  "page": 25,
+  "passage": "Provide 5 mm 3/16 inch diameter threaded steel rods, zinc or cadmium coated.",
+  "question": "What kind of coating should the rods have?",
+  "answer": "zinc or cadmium coated"
+ },
+ {
+  "key": "09 90 00#1.9.1.2#Do not use coatings having a lead conten",
+  "spec": "09 90 00",
+  "clause": "1.9.1.2",
+  "page": 23,
+  "passage": "Do not use coatings having a lead content over 0.009 percent by weight of nonvolatile content.",
+  "question": "What's the maximum lead content allowed in the coatings we use?",
+  "answer": "0.009 percent by weight of nonvolatile content"
+ },
+ {
+  "key": "21 13 13#3.4.4#Pendent sprinklers in suspended ceilings",
+  "spec": "21 13 13",
+  "clause": "3.4.4",
+  "page": 29,
+  "passage": "Pendent sprinklers in suspended ceilings must be located in the center of the tile (plus or minus 2 inches).[",
+  "question": "How much tolerance is allowed for pendent sprinklers from the center of the tile?",
+  "answer": "plus or minus 2 inches"
+ },
+ {
+  "key": "22 00 00#2.10.1.4#Steam Energy Source: The heater element ",
+  "spec": "22 00 00",
+  "clause": "2.10.1.4",
+  "page": 60,
+  "passage": "Steam Energy Source: The heater element must have a working pressure of 1034 kPa per square meter 150 pounds per square inchgauge (psig) with steam at a temperature of 185 degrees C 365 degrees F. The heating surface must be based on 0.093 square meter 1 square foot of heating surface to heat 76 L 20 gallons or more of water in 1 hour from 4 to 82 degrees C 40 to 180 degrees F using steam at atmospheric pressure.[ Cast iron] [bronze] heads must be used. Tubing must be light-drawn copper tubing conforming to ASTM B75/B75M. Heating elements must withstand an internal hydrostatic pressure of 1551 kPa 225 psig for not less than 15 seconds without leaking or any evidence of damage.",
+  "question": "What material must be used for the heads of the heater element?",
+  "answer": "[Cast iron] [bronze]"
+ },
+ {
+  "key": "23 05 93#1.8#All instrumentation must bear a valid Na",
+  "spec": "23 05 93",
+  "clause": "1.8",
+  "page": 20,
+  "passage": "All instrumentation must bear a valid National Institute of Standards and Technology (NIST) traceable calibration certificate, dated within one year, during field work and Field Acceptance Testing.",
+  "question": "What's the latest acceptable calibration date for the instrumentation?",
+  "answer": "dated within one year"
+ },
+ {
+  "key": "23 09 00#3.8#Submit [2] [_____] copies of the Operati",
+  "spec": "23 09 00",
+  "clause": "3.8",
+  "page": 62,
+  "passage": "Submit [2] [_____] copies of the Operation and Maintenance Instructions, indexed and in booklet form. The Operation and Maintenance Instructions may be submitted as a Technical Data Package.",
+  "question": "How many copies of the O&M instructions should be submitted?",
+  "answer": "2"
+ },
+ {
+  "key": "23 64 26#2.7.3#Provide casing with connection sizes to ",
+  "spec": "23 64 26",
+  "clause": "2.7.3",
+  "page": 25,
+  "passage": "Provide casing with connection sizes to match pump suction and pipe sizes, and be provided with adjustable support foot or support foot boss to relieve piping strains at pump suction. Provide unit casing with blowdown port and plug. Provide a magnetic insert to remove debris from system.",
+  "question": "What should be provided for the casing to relieve piping strains?",
+  "answer": "adjustable support foot"
+ },
+ {
+  "key": "23 65 00#2.7#Condenser must be rated and tested in ac",
+  "spec": "23 65 00",
+  "clause": "2.7",
+  "page": 25,
+  "passage": "Condenser must be rated and tested in accordance with the requirements of ASHRAE 64. Condenser must include fans, water pump with suction strainer, electric motor and drive equipment, water eliminators if required, condensing coil, liquid receiver if required, water pan or sump, spray nozzles or water-distribution pan, water strainer, water make-up assembly, bleeder with flow valve of the needle valve type sized for the flow required or a fixed orifice, enclosure with suitable access doors, and air-inlet and outlet openings. No water may carry over into the unit discharge outlet.",
+  "question": "What type of valve should be used for the bleeder valve?",
+  "answer": "needle valve type"
+ },
+ {
+  "key": "26 20 00#3.1.5.2#Install in accordance with NFPA 70, Type",
+  "spec": "26 20 00",
+  "clause": "3.1.5.2",
+  "page": 66,
+  "passage": "Install in accordance with NFPA 70, Type MC cable. MC Cable is also allowed for branch circuits in the following locations:",
+  "question": "What standard should we follow for installing this cable?",
+  "answer": "NFPA 70"
+ },
+ {
+  "key": "26 23 00#1.5.2#Switchgear must be the product of a sing",
+  "spec": "26 23 00",
+  "clause": "1.5.2",
+  "page": 10,
+  "passage": "Switchgear must be the product of a single manufacturer. The manufacturer of the assembly must be the manufacturer of the major components within the assembly.",
+  "question": "What must be true about the switchgear manufacturer?",
+  "answer": "the same"
+ },
+ {
+  "key": "26 32 15#2.24.2#Provide devices to monitor voltage and f",
+  "spec": "26 32 15",
+  "clause": "2.24.2",
+  "page": 85,
+  "passage": "Provide devices to monitor voltage and frequency for the [normal] [preferred] power source and each engine-generator set, and control transfer from the [normal] [preferred] source and retransfer upon restoration of the [normal] [preferred] source. Describe functions, actuation, and time delays as described in Section 26 36 23 AUTOMATIC TRANSFER SWITCH AND BY-PASS/ISOLATION SWITCH.",
+  "question": "What should be monitored for the normal power source and each generator?",
+  "answer": "voltage and frequency"
+ },
+ {
+  "key": "26 33 53#2.8.5#Provide a mimic panel in the format of a",
+  "spec": "26 33 53",
+  "clause": "2.8.5",
+  "page": 47,
+  "passage": "Provide a mimic panel in the format of a single-line diagram that graphically depicts whether the load is supplied from the inverter, bypass, or battery. Provide on status on the following:",
+  "question": "What should the mimic panel show about the power source?",
+  "answer": "the load"
+ },
+ {
+  "key": "26 41 00#1.4.4#Provide an approved third-party inspecto",
+  "spec": "26 41 00",
+  "clause": "1.4.4",
+  "page": 8,
+  "passage": "Provide an approved third-party inspector who meets training certification requirements for final acceptance of the LPS. Inspection and certification of the LPS must be completed and certified in writing, before occupancy of the building. Compliance requirements are in UFC 3-575-01[ and DAFMAN 32-1065, paragraphs 4.2 and 4.3]. Signed Certificate of Qualifications must be placed in the LPS records.",
+  "question": "What must be placed in the LPS records after inspection?",
+  "answer": "Signed Certificate of Qualifications"
+ },
+ {
+  "key": "27 10 00#1.6.6.1#Products having less than a 2-year field",
+  "spec": "27 10 00",
+  "clause": "1.6.6.1",
+  "page": 19,
+  "passage": "Products having less than a 2-year field service record will be acceptable if a certified record of satisfactory field operation for not less than 6000 hours, exclusive of the manufacturers' factory or laboratory tests, is furnished.",
+  "question": "What's the minimum operational hours needed for alternative qualification?",
+  "answer": "6000 hours"
+ },
+ {
+  "key": "28 10 05#2.3.7.2.1#Provide UL 634 approved wide gap HSS for",
+  "spec": "28 10 05",
+  "clause": "2.3.7.2.1",
+  "page": 33,
+  "passage": "Provide UL 634 approved wide gap HSS for all exterior applications (gates, etc.) that cannot operate within the close tolerances of standard HSS sensors. Ensure the application tolerances are within the HSS limitations set by the manufacturer for optimum operation. Wide gap HSS should have a minimum gap tolerance of [_____] mm [_____] inches and a maximum gap tolerance of [_____] mm [_____] inches between switch and magnet.",
+  "question": "What's the minimum gap tolerance for the wide gap HSS? ",
+  "answer": "minimum gap tolerance of [_____] mm [_____] inches"
+ },
+ {
+  "key": "28 31 76#3.8.3#If equipment was found to be defective o",
+  "spec": "28 31 76",
+  "clause": "3.8.3",
+  "page": 66,
+  "passage": "If equipment was found to be defective or non-compliant with contract requirements, perform corrective actions and repeat the tests. Tests must",
+  "question": "What must be done after fixing defective equipment?",
+  "answer": "repeat the tests"
+ },
+ {
+  "key": "31 00 00#3.5.3#Compact subgrade for railroads to at lea",
+  "spec": "31 00 00",
+  "clause": "3.5.3",
+  "page": 32,
+  "passage": "Compact subgrade for railroads to at least 90 percent laboratory maximum dry density for cohesive materials or 95 percent laboratory maximum dry density for cohesionless materials.",
+  "question": "What is the minimum compaction level for cohesive subgrade material?",
+  "answer": ""
+ },
+ {
+  "key": "32 13 13.06#3.5#Start finishing operations immediately a",
+  "spec": "32 13 13.06",
+  "clause": "3.5",
+  "page": 29,
+  "passage": "Start finishing operations immediately after placement of concrete. Use finishing machine, except hand finishing may be used in emergencies and for concrete slabs in inaccessible locations or of such shapes or sizes that machine finishing is impracticable. Immediately halt any operations which produce more than 3 mm 1/8 inch of mortar-rich surface (defined as deficient in plus 4.75 mm U.S. No. 4 sieve size aggregate) and modify the equipment, mixture, or procedures. Finish pavement surface on both sides of a joint to the same grade. Finish formed joints from a securely supported transverse bridge. Provide hand finishing equipment for use at all times.",
+  "question": "What should you do if more than 3 mm of mortar-rich surface appears?",
+  "answer": "modify the equipment, mixture, or procedures"
+ },
+ {
+  "key": "01 45 00#1.5.2.1#Coordinate scheduled work with Special I",
+  "spec": "01 45 00",
+  "clause": "1.5.2.1",
+  "page": 14,
+  "passage": "Coordinate scheduled work with Special Inspections required by Section 01 45 35 SPECIAL INSPECTIONS, the Statement of Special Inspections and the Special Inspections Project Manual. Where the applicable code issued by the International Code Council (ICC) calls for inspections by the Building Official, the Contractor must include the inspections in the Quality Control Plan and must perform the inspections required by the applicable ICC. The Contractor must perform these inspections using independent qualified inspectors. Include the Special Inspections Project Manual requirements in the QC Plan.",
+  "question": "Who should perform the inspections required by the applicable ICC code?",
+  "answer": "independent qualified inspectors"
+ },
+ {
+  "key": "03 30 00#3.12.1#Provide topping for treads and platforms",
+  "spec": "03 30 00",
+  "clause": "3.12.1",
+  "page": 85,
+  "passage": "Provide topping for treads and platforms of metal steel stairs and elsewhere as indicated.",
+  "question": "What parts of the metal stairs need topping?",
+  "answer": "treads and platforms"
+ },
+ {
+  "key": "05 12 00#3.7.1.2#Nondestructive testing must be in accord",
+  "spec": "05 12 00",
+  "clause": "3.7.1.2",
+  "page": 23,
+  "passage": "Nondestructive testing must be in accordance with AWS D1.1/D1.1M[ and AWS D1.8/D1.8M]. Ultrasonic testing must be performed in accordance with Table[ 8.2][ or][ 8.3] of AWS D1.1/D1.1M. Test locations must be [as indicated][selected by the Contracting Officer]. All personnel performing",
+  "question": "Who chooses the test locations for ultrasonic testing?",
+  "answer": "Contracting Officer"
+ },
+ {
+  "key": "07 52 00#3.3.2#interior before permanent roofing system",
+  "spec": "07 52 00",
+  "clause": "3.3.2",
+  "page": 44,
+  "passage": "interior before permanent roofing system is installed. Do not install temporary roofing over permanently installed insulation. Provide rigid pads for traffic over temporary roofing.",
+  "question": "What should be provided for traffic over temporary roofing?",
+  "answer": "rigid pads"
+ },
+ {
+  "key": "07 84 00#3.1#Areas to receive firestopping must be fr",
+  "spec": "07 84 00",
+  "clause": "3.1",
+  "page": 10,
+  "passage": "Areas to receive firestopping must be free of dirt, grease, oil, or loose materials which may affect the fitting or fire resistance of the firestopping system. For cast-in-place firestop devices, formwork or metal deck to receive device prior to concrete placement must be sound and capable of supporting device. Prepare surfaces as recommended by the manufacturer.",
+  "question": "What should be ensured about the surfaces before applying firestopping?",
+  "answer": "free of dirt, grease, oil, or loose materials"
+ },
+ {
+  "key": "08 71 00#2.2#Provide all hardware necessary to meet t",
+  "spec": "08 71 00",
+  "clause": "2.2",
+  "page": 10,
+  "passage": "Provide all hardware necessary to meet the requirements of NFPA 72 for",
+  "question": "What needs to be provided for fire doors and exit doors?",
+  "answer": "hardware"
+ },
+ {
+  "key": "09 51 00#2.2.3.1#[V, steel.[ Provide certification of ind",
+  "spec": "09 51 00",
+  "clause": "2.2.3.1",
+  "page": 19,
+  "passage": "[V, steel.[ Provide certification of indoor air quality for Type V Ceiling Tiles.]]",
+  "question": "What kind of metal is used for the pans?",
+  "answer": "steel"
+ },
+ {
+  "key": "09 90 00#3.3.4#Temperatures must remain between 4 degre",
+  "spec": "09 90 00",
+  "clause": "3.3.4",
+  "page": 31,
+  "passage": "Temperatures must remain between 4 degrees C 38 degrees F and 35 degrees C 95 degrees F when applying sealant.",
+  "question": "What temperature range must be maintained for applying sealant?",
+  "answer": "4 degrees C to 35 degrees C"
+ },
+ {
+  "key": "21 13 13#3.8.3#Following flushing of the underground pi",
+  "spec": "21 13 13",
+  "clause": "3.8.3",
+  "page": 35,
+  "passage": "Following flushing of the underground piping, a main drain test must be made to verify the adequacy of the water supply. Static and residual pressures must be recorded on the certificate specified in paragraph SUBMITTALS.",
+  "question": "What pressures need to be recorded during the main drain test?",
+  "answer": "static and residual pressures"
+ },
+ {
+  "key": "22 00 00#3.1.6#Pipe sleeves must be furnished and set i",
+  "spec": "22 00 00",
+  "clause": "3.1.6",
+  "page": 77,
+  "passage": "Pipe sleeves must be furnished and set in their proper and permanent location.",
+  "question": "What must be done with pipe sleeves during installation?",
+  "answer": "furnished and set in their proper and permanent location"
+ },
+ {
+  "key": "23 05 93#3.2.2.2#Field Acceptance Testing measurements mu",
+  "spec": "23 05 93",
+  "clause": "3.2.2.2",
+  "page": 41,
+  "passage": "Field Acceptance Testing measurements must remain within the associated System Tolerance of the design flow rate.[ When the associated System Tolerance is plus or minus 10 percent, Field Acceptance Testing measurements must remain within the associated System Tolerance of the design flow rate and repeat within plus or minus 5 percent of the approved Certified TAB Report data.]",
+  "question": "What must the Field Acceptance Testing measurements stay within for a 10 percent System Tolerance?",
+  "answer": "plus or minus 10 percent"
+ },
+ {
+  "key": "23 09 00#1.8.6#Provide a Niagara Framework Engineering ",
+  "spec": "23 09 00",
+  "clause": "1.8.6",
+  "page": 33,
+  "passage": "Provide a Niagara Framework Engineering Tool in accordance with Section 23 09 23.02 BACNET DIRECT DIGITAL CONTROL FOR HVAC AND OTHER BUILDING CONTROL SYSTEMS. Submit software user manuals with the Niagara Framework Engineering Tool submittal.",
+  "question": "What software should we provide for the Niagara Framework system?",
+  "answer": "Niagara Framework Engineering Tool"
+ },
+ {
+  "key": "23 64 26#2.6.7#Provide copper alloy or cast-iron body w",
+  "spec": "23 64 26",
+  "clause": "2.6.7",
+  "page": 22,
+  "passage": "Provide copper alloy or cast-iron body with copper alloy plugs, suitable for 125 psig water working pressure.",
+  "question": "What materials should the valve body and plugs be made of?",
+  "answer": "copper alloy or cast-iron"
+ },
+ {
+  "key": "23 65 00#2.5.1.1#The cooling tower must be of the[ induce",
+  "spec": "23 65 00",
+  "clause": "2.5.1.1",
+  "page": 12,
+  "passage": "The cooling tower must be of the[ induced mechanical draft][ or forced mechanical draft] type. The cooling tower must include frames and casings, louvers, drift eliminators, partitions, windbreak baffles, drift-check walls, cold water basin equipment, fans and fan walls, blowers, drives, electric motors, access doors,[ working platforms,]",
+  "question": "What kind of draft does the cooling tower use?",
+  "answer": "mechanical draft"
+ },
+ {
+  "key": "26 20 00#2.9#Plates on finished walls: nylon or lexan",
+  "spec": "26 20 00",
+  "clause": "2.9",
+  "page": 28,
+  "passage": "Plates on finished walls: nylon or lexan, minimum 0.792 mm 0.03 inch wall thickness and same color as receptacle or toggle switch with which they are mounted.",
+  "question": "What thickness is required for the plates?",
+  "answer": "0.792 mm"
+ },
+ {
+  "key": "26 23 00#2.2.5#For each [Main][Tie][ or Feeder] circuit",
+  "spec": "26 23 00",
+  "clause": "2.2.5",
+  "page": 21,
+  "passage": "For each [Main][Tie][ or Feeder] circuit breaker, provide a maintenance OFF-ON selector switch on the breaker compartment door to temporarily switch the circuit breaker to ERMS-mode tripping characteristics during maintenance activities.",
+  "question": "What switch should be provided on the breaker compartment door during maintenance?",
+  "answer": "maintenance OFF-ON selector switch"
+ },
+ {
+  "key": "26 32 15#2.1.1#Calculation must verify that the engine ",
+  "spec": "26 32 15",
+  "clause": "2.1.1",
+  "page": 37,
+  "passage": "Calculation must verify that the engine meets the specified maximum BMEP, as follows:",
+  "question": "What must be verified for the engine?",
+  "answer": "the specified maximum BMEP"
+ },
+ {
+  "key": "26 33 53#1.5.7#Submit test plans and procedures at leas",
+  "spec": "26 33 53",
+  "clause": "1.5.7",
+  "page": 12,
+  "passage": "Submit test plans and procedures at least [15][_____] calendar days prior to the start of field tests. Provide detailed description of the tests, including the scheduled dates and times. Also provide a detailed description of test procedures, including a list of test equipment (make and model) and a functional description of the test instruments and accessories. Describe the test setups to be conducted to ensure the UPS meets the performance specification. Explain the test methods to be used. Provide test procedures that include the tests required under the paragraph PERFORMANCE TESTS.",
+  "question": "How many days before field tests should test plans be submitted?",
+  "answer": "15"
+ },
+ {
+  "key": "26 41 00#2.2.3#Provide connectors for splicing conducto",
+  "spec": "26 41 00",
+  "clause": "2.2.3",
+  "page": 10,
+  "passage": "Provide connectors for splicing conductors that conform to UL 96, class as applicable. Conductor connections can be made by compression clamps or welds (including exothermic). Provide style and size connectors required for the installation.",
+  "question": "What kind of connectors are needed for the conductors?",
+  "answer": "compressions clamps"
+ },
+ {
+  "key": "27 10 00#2.3#Provide telecommunications pathways in a",
+  "spec": "27 10 00",
+  "clause": "2.3",
+  "page": 27,
+  "passage": "Provide telecommunications pathways in accordance with ANSI/TIA-569, conduit types specified in Section 26 20 00 INTERIOR DISTRIBUTION SYSTEM, and as specified here. Provide system furniture pathways in accordance with UL 1286.",
+  "question": "Which standard should we follow for system furniture pathways?",
+  "answer": "UL 1286"
+ },
+ {
+  "key": "28 10 05#2.5.1.3.6#Provide all electrical and signal connec",
+  "spec": "28 10 05",
+  "clause": "2.5.1.3.6",
+  "page": 76,
+  "passage": "Provide all electrical and signal connections required for camera and lens operation. The housing is to provide the environment needed for camera operation. The lower dome is to be black opaque acrylic with a light attenuation factor of not more than 1 f-stop. Provide housing with:",
+  "question": "What color should the lower dome be? ",
+  "answer": "black opaque"
+ },
+ {
+  "key": "28 31 76#2.11.1#Heat detectors must be analog/addressabl",
+  "spec": "28 31 76",
+  "clause": "2.11.1",
+  "page": 42,
+  "passage": "Heat detectors must be analog/addressable and designed for detection of fire by [fixed temperature][combination fixed temperature and rate-of-rise principle][rate-compensating principle] in accordance with UL 521. The alarm condition must be determined by comparing detector value with the stored values.. Detectors located in areas subject to moisture, exterior atmospheric conditions, or hazardous locations [as defined by NFPA 70][ and ][as indicated], must be types approved for such locations.",
+  "question": "What type of heat detectors are required for this project?",
+  "answer": "analog/addressable"
+ },
+ {
+  "key": "31 00 00#1.2.7#Satisfactory materials for fill, backfil",
+  "spec": "31 00 00",
+  "clause": "1.2.7",
+  "page": 9,
+  "passage": "Satisfactory materials for fill, backfill, and/or any in-situ soils to remain in place comprise any materials classified by ASTM D2487 as [GW], [GP], [GM], [GP-GM], [GW-GM], [GC], [GP-GC], [GM-GC], [SW], [SP], [SM], [SW-SM], [SC],[SW-SC], [SP-SM], [SP-SC], [CL], [ML], [CL-ML], [CH], [MH]. Maximum particle size to be no greater than [one-half of the allowable lift thickness] [[_____] mm inches] in any dimension.",
+  "question": "What's the maximum particle size allowed for this fill material in millimeters or inches?",
+  "answer": "[_____] mm inches"
+ },
+ {
+  "key": "32 13 13.06#3.7.5#Use the profilograph method for all long",
+  "spec": "32 13 13.06",
+  "clause": "3.7.5",
+  "page": 33,
+  "passage": "Use the profilograph method for all longitudinal testing, except for paving lanes less than 60 m 200 feet in length. Use the straightedge method for transverse testing, for longitudinal testing where the length of each pavement lane is less than 60 m 200 feet, and at the ends of the paving limits for the project. Smoothness requirements do not apply over crowns, drainage structures, or similar penetrations. Maintain detailed notes of the testing results and submit a copy to the Government after each day's testing.",
+  "question": "What method is used for testing paving lanes shorter than 60 meters?",
+  "answer": "straightedge method"
+ },
+ {
+  "key": "01 45 00#1.12.7#The QC Manager must ensure the as-built ",
+  "spec": "01 45 00",
+  "clause": "1.12.7",
+  "page": 49,
+  "passage": "The QC Manager must ensure the as-built drawings, required by Section 01 78 00 CLOSEOUT SUBMITTALS are kept current on a daily basis and marked to show deviations which have been made from the Contract drawings. The as-built drawings document commences with the QC Manager ensuring all amendments, or changes to the Contract prior to Contract award are accurately noted in the initial document set creating the accurate baseline of the Contract prior to any work starting. Ensure each deviation has been identified with the appropriate modifying documentation (e.g., PC No., Modification No., Request for Information No.). The QC Manager[ or QC Specialist assigned to an area of responsibility] must",
+  "question": "What must be done for each deviation in the as-built drawings?",
+  "answer": "identified with the appropriate modifying documentation"
+ },
+ {
+  "key": "03 30 00#3.5.10#For slabs other than on grade, supports ",
+  "spec": "03 30 00",
+  "clause": "3.5.10",
+  "page": 71,
+  "passage": "For slabs other than on grade, supports for which any portion is less than 25 mm 1 inch from concrete surfaces that are exposed to view or to be painted may be precast concrete units, plastic-coated steel, or stainless steel protected bar supports. Precast concrete units must be wedge shaped, not larger than 90 by 90 mm, 3-1/2 by 3-1/2 inches, and of thickness equal to that indicated for concrete protection of reinforcement. Provide precast units that have cast-in galvanized tie wire hooked for anchorage and blend with concrete surfaces after finishing is completed.",
+  "question": "What material can be used for support in slabs not on grade that need to be painted?",
+  "answer": "precast concrete units"
+ },
+ {
+  "key": "05 12 00#3.7#required for testing[, except that elect",
+  "spec": "05 12 00",
+  "clause": "3.7",
+  "page": 23,
+  "passage": "required for testing[, except that electric power for field tests will be furnished as set forth in Division 1]. Notify the Contracting Officer in writing of defective welds, bolts, nuts, and washers within 7 working days of the date of the inspection.",
+  "question": "How many working days do you have to report defective welds?",
+  "answer": "7"
+ },
+ {
+  "key": "07 52 00#3.2.1.1.3#Identify and protect all combustible roo",
+  "spec": "07 52 00",
+  "clause": "3.2.1.1.3",
+  "page": 37,
+  "passage": "Identify and protect all combustible roof components, possible fire traps, and hidden hazards. Seal off voids or openings in the substrate with non-combustible materials prior to installing[ torch-applied][ hot-mopped applied] materials in the area. Install protective fire retardant blankets and shields at building walls, eaves, parapets, and equipment curbs constructed of combustible materials within 0.9144 meter 3 foot radius of the area of[ torch work][ hot-mopped kettle] prior to commencement of the work.",
+  "question": "What should be done to prevent fires when working with hot asphalt?",
+  "answer": "Seal off voids"
+ },
+ {
+  "key": "07 84 00#1.1#contraction, wind, or seismic movement; ",
+  "spec": "07 84 00",
+  "clause": "1.1",
+  "page": 4,
+  "passage": "contraction, wind, or seismic movement; do not allow firestopping material to interfere with the required movement of the joint.",
+  "question": "What should you avoid doing to the firestopping material?",
+  "answer": "interfere"
+ },
+ {
+  "key": "08 71 00#2.5#][Provide in accordance with ANSI/BHMA A",
+  "spec": "08 71 00",
+  "clause": "2.5",
+  "page": 28,
+  "passage": "][Provide in accordance with ANSI/BHMA A156.18. Provide hardware in BHMA 612 finish (satin bronze), unless specified otherwise. Finish surface door closers [bronze paint] [prime coat] finish. Provide steel hinges in [BHMA 639 finish (satin bronze plated)] [BHMA 600 finish (primed for painting)]. Provide exposed parts of concealed closers finish to match lock and door trim. Match hardware finish for aluminum doors to match the doors. Provide hardware showing on interior of [bathrooms] [shower rooms]",
+  "question": "What finish should be used for concealed door closer parts? ",
+  "answer": "satin bronze"
+ },
+ {
+  "key": "09 51 00#2.9#Conform acoustical sealant to ASTM C834,",
+  "spec": "09 51 00",
+  "clause": "2.9",
+  "page": 28,
+  "passage": "Conform acoustical sealant to ASTM C834, nonstaining. [Provide sealants used on the interior of the building (defined as inside of the weatherproofing system)][in accordance with requirements of Section 07 92 00 JOINT SEALANTS.][ that meet either emissions requirements of CDPH SECTION 01350 (limit the requirements for either office or classroom spaces regardless of space type) or VOC content requirements of SCAQMD Rule 1168. For products located on the interior of the building (inside of the weatherproofing system), provide certification of indoor air quality for Sealants.]",
+  "question": "What standard should the acoustical sealant meet for emissions in office spaces?",
+  "answer": "CDPH SECTION 01350"
+ },
+ {
+  "key": "09 90 00#1.2.5.1#Provide lettering[ as scheduled on the d",
+  "spec": "09 90 00",
+  "clause": "1.2.5.1",
+  "page": 8,
+  "passage": "Provide lettering[ as scheduled on the drawings][ block][ Gothic] type,[ black enamel][ water-type decalcomania, finished with a protective coating of spar varnish]. Samples must be approved before application.",
+  "question": "What type of lettering is required?",
+  "answer": "Gothic"
+ },
+ {
+  "key": "21 13 13#2.1.3#Pipe and fitting markings must include n",
+  "spec": "21 13 13",
+  "clause": "2.1.3",
+  "page": 18,
+  "passage": "Pipe and fitting markings must include name or identifying symbol of manufacturer and nominal size. Pipe must be marked with ASTM designation. Valves and equipment markings must have name or identifying symbol of manufacturer, specific model number, nominal size, name of device, arrow indicating direction of flow, and position of installation (horizontal or vertical), except if valve can be installed in either position. Markings must be included on the body casting or on an etched or stamped metal nameplate permanently on the valve or cover plate.",
+  "question": "What must be included on the markings of a valve?",
+  "answer": "name or identifying symbol of manufacturer, specific model number, nominal size, name of device, arrow indicating direction of flow, and position of installation"
+ },
+ {
+  "key": "22 00 00#3.9.4#demonstrate satisfactory installation, c",
+  "spec": "22 00 00",
+  "clause": "3.9.4",
+  "page": 98,
+  "passage": "demonstrate satisfactory installation, connections, adjustments, and functional and operational efficiency. Such operating tests must cover a period of not less than 8 hours for each system and must include the following information in a report with conclusion as to the adequacy of the system:",
+  "question": "How long should the test run for each system?",
+  "answer": "not less than 8 hours"
+ },
+ {
+  "key": "23 05 93#3.2.6#Perform operational thermal performance ",
+  "spec": "23 05 93",
+  "clause": "3.2.6",
+  "page": 47,
+  "passage": "Perform operational thermal performance testing of the HVAC systems as soon as all prerequisites are completed, but prior to facility turnover, regardless of the season. In addition, perform thermal performance testing during Season 1 and Season 2 when the outdoor air temperature (OAT) is within the seasonal temperature ranges below for equipment with",
+  "question": "When should thermal performance testing be done for HVAC systems?",
+  "answer": "when all prerequisites are completed, but prior to facility turnover"
+ },
+ {
+  "key": "23 09 00#3.4#two (2) oscillations above and below set",
+  "spec": "23 09 00",
+  "clause": "3.4",
+  "page": 48,
+  "passage": "two (2) oscillations above and below setpoint. Upon settling out at the new setpoint the controller output must be steady. With the exception of naturally slow processes such as zone temperature control, the controller must settle out at the new setpoint within five (5) minutes. Set the controller to its correct setpoint and record and submit the final PID configuration settings with the O&M Instructions and on the associated Points Schedule.",
+  "question": "How long should the controller settle in minutes for most processes?",
+  "answer": "five (5)"
+ },
+ {
+  "key": "23 64 26#2.13.2#Clean, retreat, prime and paint metal su",
+  "spec": "23 64 26",
+  "clause": "2.13.2",
+  "page": 36,
+  "passage": "Clean, retreat, prime and paint metal surfaces; except aluminum surfaces need not be painted. Apply coatings to clean dry surfaces. Clean the surfaces to remove dust, dirt, rust, oil, and grease by wire brushing and solvent degreasing prior to application of paint, except metal surfaces subject to temperatures in excess of 50 degrees C 120 degrees F must be cleaned to bare metal.",
+  "question": "What should you do before painting metal surfaces except aluminum? ",
+  "answer": "Clean the surfaces"
+ },
+ {
+  "key": "23 65 00#2.6.11#Provide a close-coupled, centrifugal typ",
+  "spec": "23 65 00",
+  "clause": "2.6.11",
+  "page": 24,
+  "passage": "Provide a close-coupled, centrifugal type pump with mechanical seal, installed vertically at the factory to allow free drainage at shutdown.",
+  "question": "What type of pump is required for the water recirculation system?",
+  "answer": "centrifugal"
+ },
+ {
+  "key": "26 20 00#3.1.13.1#Provide marking strips for identificatio",
+  "spec": "26 20 00",
+  "clause": "3.1.13.1",
+  "page": 74,
+  "passage": "Provide marking strips for identification of power distribution, control, data, and communications cables in accordance with the following:",
+  "question": "What type of strips should we provide for cable identification?",
+  "answer": "marking strips"
+ },
+ {
+  "key": "26 23 00#3.2.3#Make joints in grounding conductors and ",
+  "spec": "26 23 00",
+  "clause": "3.2.3",
+  "page": 33,
+  "passage": "Make joints in grounding conductors and loops by exothermic weld or compression connector. Install exothermic welds and compression connectors as specified in Section 33 71 02 UNDERGROUND ELECTRICAL DISTRIBUTION.",
+  "question": "What should we use for making joints in grounding conductors and loops?",
+  "answer": "exothermic weld or compression connector"
+ },
+ {
+  "key": "26 32 15#3.6.9.5#Decrease load to zero percent in steps e",
+  "spec": "26 32 15",
+  "clause": "3.6.9.5",
+  "page": 109,
+  "passage": "Decrease load to zero percent in steps equal to the Maximum Step Load Decrease.",
+  "question": "How should you decrease the load during the test?",
+  "answer": "in steps"
+ },
+ {
+  "key": "26 33 53#1.5.9.2#In lieu of the label or listing, submit ",
+  "spec": "26 33 53",
+  "clause": "1.5.9.2",
+  "page": 13,
+  "passage": "In lieu of the label or listing, submit a certificate from an independent testing organization that is competent to perform testing and approved by the Contracting Officer. The certificate is to state that the item has been tested in accordance with the specified organization's test methods and that the item complies with the specified organization's reference standard.",
+  "question": "What should the certificate state about the testing?",
+  "answer": "the item has been tested in accordance with the specified organization's test methods and that the item complies with the specified organization's reference standard"
+ },
+ {
+  "key": "26 41 00#3.1#Provide a lightning protection system th",
+  "spec": "26 41 00",
+  "clause": "3.1",
+  "page": 10,
+  "passage": "Provide a lightning protection system that meets the requirements of NFPA 780 and UFC 3-575-01.",
+  "question": "What standards must the lightning protection system comply with?",
+  "answer": "NFPA 780 and UFC 3-575-01"
+ },
+ {
+  "key": "27 10 00#2.1#Cabling and interconnecting hardware and",
+  "spec": "27 10 00",
+  "clause": "2.1",
+  "page": 21,
+  "passage": "Cabling and interconnecting hardware and components for telecommunications systems must be UL listed, or third-party independent testing laboratory certified and must comply with NFPA 70, ANSI/TIA-569, and conform to the requirements specified herein.",
+  "question": "What kind of certification must the cabling have?",
+  "answer": "UL listed"
+ },
+ {
+  "key": "28 10 05#2.4.6.5.3.1#The actuating solenoid for the strikes a",
+  "spec": "28 10 05",
+  "clause": "2.4.6.5.3.1",
+  "page": 64,
+  "passage": "The actuating solenoid for the strikes and bolts furnished must not dissipate more than 12 Watts and operate on [12] [24] VDC. The inrush current must not exceed 1 ampere and the holding current must not be greater than 500 milli-amperes. The actuating solenoid must move from the fully secure to fully open positions in not more than 500 milliseconds.",
+  "question": "What's the maximum holding current for the solenoid?",
+  "answer": "500 milli-amperes"
+ },
+ {
+  "key": "28 31 76#3.3.4#For Class \"A\" or \"X\" circuits with condu",
+  "spec": "28 31 76",
+  "clause": "3.3.4",
+  "page": 63,
+  "passage": "For Class \"A\" or \"X\" circuits with conductor lengths of 10 feet3 meters or less, the conductors must be permitted to be installed in the same raceway in accordance with NFPA 72.",
+  "question": "What's the maximum conductor length for Class A or X circuits that can be in the same raceway?",
+  "answer": "10 feet3 meters"
+ },
+ {
+  "key": "31 00 00#3.8.1#Spread [filter fabric and] bedding mater",
+  "spec": "31 00 00",
+  "clause": "3.8.1",
+  "page": 41,
+  "passage": "Spread [filter fabric and] bedding material uniformly to a thickness of at least [75] [_____] mm [3] [_____] inches on prepared subgrade as indicated.[ Compaction of bedding is not required. Finish bedding to present even surface free from mounds and windrows.]",
+  "question": "What's the minimum thickness for bedding material?",
+  "answer": "75 mm"
+ },
+ {
+  "key": "32 13 13.06#2.1.10.2#Provide slip joint material that is 6 mm",
+  "spec": "32 13 13.06",
+  "clause": "2.1.10.2",
+  "page": 18,
+  "passage": "Provide slip joint material that is 6 mm 1/4 inch thick expansion joint filler, unless otherwise indicated, conforming to paragraph EXPANSION JOINT MATERIAL.",
+  "question": "What thickness should the expansion joint filler be?",
+  "answer": "6 mm"
+ }
+]

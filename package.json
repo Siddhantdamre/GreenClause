@@ -1,0 +1,19 @@
+{
+  "name": "greenclause",
+  "version": "1.0.0",
+  "description": "Ask a construction specification a question and get the exact clause, or an honest no.",
+  "scripts": {
+    "test": "node --test \"docs/*.test.mjs\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Siddhantdamre/GreenClause.git"
+  },
+  "type": "module",
+  "homepage": "https://github.com/Siddhantdamre/GreenClause#readme",
+  "devDependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "private": true
+}

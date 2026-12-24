@@ -20,5 +20,9 @@ jobs:
       - name: Stress evaluation reproduces the committed numbers
         run: python eval/qa_stress.py --json eval/results.json && git diff --exit-code eval/results.json
       - run: python qa_engine.py
-      - name: Browser engine matches the Python engine
-        run: node --test docs/engine.test.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - name: Browser engine, PDF reader and search
+        run: npm test

@@ -3,114 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GreenClause: does the clause answer the question?</title>
+<title>GreenClause: ask your specification</title>
+<meta name="description" content="Drop in a construction specification PDF, ask a question, and see the exact lines that answer it, or an honest no.">
 <style>
-:root { --bg:#f7f8f6; --card:#fff; --ink:#1d2621; --soft:#59645d; --line:#d9dfd9; --accent:#1f6b4a;
-  --ok:#1f6b4a; --okbg:#e3f1e9; --warn:#8a5300; --warnbg:#fdf0d8; --off:#4b5563; --offbg:#e9ecef; --bad:#a32a2a; }
-@media (prefers-color-scheme: dark) { :root { --bg:#141916; --card:#1c231f; --ink:#e6ece8; --soft:#a3afa8; --line:#333d37;
-  --accent:#7fd0a8; --ok:#8fdcb5; --okbg:#1d3a2c; --warn:#f3c477; --warnbg:#3f3015; --off:#c4ccd4; --offbg:#2c3338; --bad:#f39a9a; } }
-* { box-sizing:border-box }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, sans-serif }
-main { max-width:860px; margin:0 auto; padding:32px 16px 64px }
-h1 { font-size:1.7rem; line-height:1.25; margin:0 0 8px } h2 { font-size:1.15rem; margin:40px 0 8px }
-p { margin:0 0 12px } .soft { color:var(--soft) } a { color:var(--accent) }
-form { display:flex; gap:8px; margin:20px 0 10px }
-input, textarea { width:100%; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:10px 12px }
-button { font:inherit; border:1px solid var(--line); background:var(--card); color:inherit; border-radius:6px; padding:8px 12px; cursor:pointer }
-form button { background:var(--accent); border-color:var(--accent); color:var(--bg); font-weight:600 }
-:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
-#examples { display:flex; flex-wrap:wrap; gap:6px } #examples button { font-size:.88rem; padding:5px 10px; text-align:left }
-#answer { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:18px; margin-top:18px; min-height:150px }
-.tag { display:inline-block; font-size:.82rem; font-weight:600; border-radius:4px; padding:2px 8px; white-space:nowrap }
-.ANSWER { color:var(--ok); background:var(--okbg) } .PARTIAL { color:var(--warn); background:var(--warnbg) } .SILENCE { color:var(--off); background:var(--offbg) }
-.wrong { color:var(--bad); font-weight:600 }
-blockquote { margin:12px 0; padding-left:14px; border-left:3px solid var(--line) }
-mark { background:var(--okbg); color:inherit; border-radius:2px } .gone { color:var(--warn); text-decoration:underline wavy; text-underline-offset:4px }
-.scroll { overflow-x:auto } table { border-collapse:collapse; width:100%; font-size:.92rem }
-th, td { text-align:left; vertical-align:top; padding:8px 10px 8px 0; border-bottom:1px solid var(--line) } th { color:var(--soft); font-weight:600 }
-summary { cursor:pointer; font-weight:600 } details { margin-top:18px }
+:root{--ink:#17211c;--soft:#5b6860;--line:#d8dfda;--bg:#eef2ef;--card:#fff;--brand:#0c6b48;--brand2:#0a5539;--mark:#ffd84d;
+--ok:#0c6b48;--okb:#dff2e8;--warn:#8b4a00;--warnb:#ffedcf;--no:#9b2c2c;--nob:#fbe3e1;--off:#46525c;--offb:#e4e9ed;color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #2a8cff;outline-offset:2px}a{color:var(--brand)}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;background:#10261c;color:#fff}header b{font-size:18px;letter-spacing:-.01em}
+header .sp{flex:1}header a{color:#bfe5d2;font-size:15px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px}.btn:hover{border-color:var(--brand)}
+.main{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}.main:hover{background:var(--brand2)}
+/* start */
+#start{flex:1;display:grid;place-items:center;padding:28px 18px}#start>div{max-width:760px;width:100%}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px}#start p{font-size:18px;color:var(--soft);margin:0 0 22px;max-width:60ch}
+#drop{display:block;width:100%;border:2px dashed #8fb3a1;border-radius:14px;background:var(--card);padding:38px 20px;text-align:center;font-size:19px;font-weight:600}#drop small{display:block;font-weight:400;color:var(--soft);font-size:15px;margin-top:6px}
+#drop:hover,.over #drop{border-color:var(--brand);background:#f3fbf7}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.samples button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.samples button:hover{border-color:var(--brand)}.samples small{display:block;color:var(--soft)}
+/* work */
+#work{flex:1;min-height:0;display:grid;grid-template-columns:minmax(380px,46%) minmax(0,1fr)}
+#left{overflow:auto;padding:18px 20px 40px}#right{overflow:auto;scrollbar-gutter:stable;background:#59645e;position:relative}
+.files{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;font-size:14px}.file{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}.tabs button{border:0;background:none;padding:9px 12px;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}.tabs [aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--brand)}
+#ask{display:flex;gap:8px}#q{flex:1;min-width:0;border:1px solid #a9b8b0;border-radius:10px;padding:12px 14px;background:var(--card);font-size:17px}
+.try{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.try button{font-size:14px;border:1px solid var(--line);background:none;border-radius:14px;padding:4px 11px;text-align:left}.try button:hover{background:var(--card)}
+#status{font-size:14px;color:var(--soft);min-height:21px;margin:10px 0 0}
+.res{background:var(--card);border-radius:12px;border:1px solid var(--line);overflow:hidden;margin-top:12px}.res>div{padding:16px 18px}
+.head{font-weight:600;font-size:18px}.head small{display:block;font-weight:400;font-size:15px;margin-top:2px}
+.answer .head{background:var(--okb);color:var(--ok)}.open .head,.note .head,.check .head{background:var(--warnb);color:var(--warn)}.none .head{background:var(--offb);color:var(--off)}
+.where{font-size:14px;color:var(--soft);margin-bottom:6px}.where b{color:var(--ink)}.quote{font-size:17px;line-height:1.55;overflow-wrap:anywhere}.quote mark{background:#fff0a8;border-radius:3px;padding:0 1px}.says{font-size:24px;line-height:1.25;font-weight:650;margin:2px 0 10px;overflow-wrap:anywhere}
+.pick{background:var(--warnb);color:var(--warn);border-radius:4px;padding:0 4px;font-weight:600}.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+h2{font-size:15px;margin:22px 0 6px;color:var(--soft);font-weight:600}.row{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:8px}.row:hover,.row[aria-current=true]{border-color:var(--brand)}
+.row .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--soft)}.sum strong{display:block;font-size:26px;color:var(--ink);line-height:1.2}
+#rfi{width:100%;min-height:190px;border:1px solid var(--line);border-radius:8px;padding:12px;font:15px/1.5 "Segoe UI",system-ui,sans-serif;margin-top:12px}
+/* page */
+.bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;justify-content:center;color:#fff;padding:8px;background:#46504b}.bar button{border:0;background:#ffffff22;color:#fff;border-radius:6px;padding:5px 12px}
+.sheet{position:relative;margin:16px auto;background:#fff;box-shadow:0 3px 18px #0005;width:max-content}.sheet canvas{display:block}.hl{position:absolute;background:var(--mark);mix-blend-mode:multiply;border-radius:2px}
+#back{display:none}
+@media(max-width:860px){body{height:auto}#work{display:block}#left{overflow:visible;padding:14px 14px 30px}#right{position:fixed;inset:0;z-index:5;display:none}#right.show{display:block}#back{display:block}.samples{grid-template-columns:1fr}header{padding:10px 14px}header .hide{display:none}}
 </style>
 </head>
 <body>
-<main>
-<h1>Does the clause actually answer the question?</h1>
-<p class="soft">Ask about a small data-centre specification. GreenClause shows the closest clause, and warns you when your question asks for something that clause never mentions. It runs in this page; nothing is sent anywhere.</p>
+<header><b>GreenClause</b><span class="sp"></span><button class="btn" id="another" hidden style="color:var(--ink)">Add a PDF</button><button class="btn" id="over" hidden style="color:var(--ink)">Start over</button><a class="hide" href="https://github.com/Siddhantdamre/GreenClause">How it works</a></header>
+<input type="file" id="pick" accept="application/pdf,.pdf" multiple hidden>
 
-<form id="ask"><input id="q" aria-label="Your question" autocomplete="off"><button>Check</button></form>
-<div id="examples" aria-label="Example questions"></div>
-<section id="answer" aria-live="polite"></section>
+<main id="start"><div>
+  <h1>Ask your specification. See the exact lines.</h1>
+  <p>Drop in a construction spec. You get the page that answers your question, or a clear "it doesn't say". Your file stays on this computer.</p>
+  <button id="drop">Choose or drop a PDF<small id="dropNote">Several at once is fine</small></button>
+  <h2>Or try a real US government specification</h2>
+  <div class="samples" id="samples"></div>
+</div></main>
 
-<details id="own"><summary>Use your own clauses</summary>
-<p class="soft">Separate clauses with a blank line. The first line of each is its title.</p>
-<textarea id="clauses" rows="9" aria-label="Clauses"></textarea>
-<p><button id="reset" type="button">Restore the sample specification</button></p></details>
-
-<h2>The 50 test questions</h2>
-<p class="soft" id="note"></p>
-<p><label><input type="checkbox" id="only" style="width:auto"> Show only confident wrong answers</label></p>
-<div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
-<p class="soft">The specification and the questions were written by the same person, and 50 questions is a small set. Method, results and limits: <a href="https://github.com/Siddhantdamre/GreenClause">README</a>.</p>
+<main id="work" hidden>
+  <section id="left">
+    <div class="files" id="files"></div>
+    <div class="tabs" role="tablist"><button role="tab" id="tAsk" aria-selected="true">Ask</button><button role="tab" id="tOpen" aria-selected="false">Unfinished</button></div>
+    <div id="pAsk">
+      <form id="ask"><input id="q" aria-label="Your question" autocomplete="off" placeholder="Ask in your own words"><button class="btn main">Ask</button></form>
+      <div class="try" id="try"></div><p id="status" role="status"></p><div id="out" aria-live="polite"></div>
+    </div>
+    <div id="pOpen" hidden></div>
+  </section>
+  <section id="right" aria-label="Page of the specification">
+    <div class="bar"><button id="back">Back to answer</button><button id="prev" aria-label="Previous page">&lsaquo;</button><span id="pno"></span><button id="next" aria-label="Next page">&rsaquo;</button></div>
+    <div class="sheet" id="sheet"><canvas id="page"></canvas></div>
+  </section>
 </main>
-<script type="module">
-import { SpecIndex, parseClauses, tokenize, words, stem } from "./engine.mjs";
-const $ = (id) => document.getElementById(id);
-const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const LABEL = { ANSWER: "Answered by this clause", PARTIAL: "Check before relying on it", SILENCE: "No clause found" };
-const SHORT = { ANSWER: "answered", PARTIAL: "flagged", SILENCE: "silent" };
-const GROUP = { paraphrase: "answerable", near_miss: "on topic, no answer", off_topic: "off topic" };
-const data = await (await fetch("./data.json")).json();
-const title = Object.fromEntries(data.documents.map((d) => [d.id, d.title.replace(/^Section [\d ]+- /, "")]));
-const sample = data.documents.map((d) => `${d.title}\n${d.text}`).join("\n\n");
-let index = new SpecIndex(data.documents);
-
-function paint(text, test, make) {
-  return text.split(/([A-Za-z0-9]+)/).map((part) => (/^[A-Za-z0-9]+$/.test(part) && test(stem(part.toLowerCase())) ? make(part) : part));
-}
-
-function show() {
-  const q = $("q").value, a = index.query(q), box = $("answer"), asked = new Set(tokenize(q)), gone = new Set(a.missing);
-  box.replaceChildren(el("span", { className: `tag ${a.verdict}`, textContent: LABEL[a.verdict] }));
-  if (!a.doc) {
-    box.append(el("p", { style: "margin-top:12px", textContent: words(q).length ? "Nothing in this specification is close enough to cite." : "Type a question above." }));
-    return;
-  }
-  box.append(el("blockquote", {}, el("strong", { textContent: a.doc.title }), el("br"),
-    ...paint(a.doc.text, (t) => asked.has(t), (t) => el("mark", { textContent: t }))));
-  if (gone.size) box.append(el("p", {}, a.verdict === "PARTIAL" ? "The clause never mentions the underlined words: " : "Not mentioned in the clause, but a small part of the question: ",
-    ...paint(q, (t) => gone.has(t), (t) => el("span", { className: "gone", textContent: t }))));
-}
-
-function useClauses() { index = new SpecIndex(parseClauses($("clauses").value)); show(); }
-$("ask").onsubmit = (e) => { e.preventDefault(); show(); };
-$("clauses").value = sample;
-$("clauses").oninput = useClauses;
-$("reset").onclick = () => { $("clauses").value = sample; index = new SpecIndex(data.documents); show(); };
-for (const q of ["What percentage of fly ash may replace cement?", "How much slag can replace cement in the concrete mix?",
-  "What UPS efficiency is required in eco mode?", "Who won the cricket match last night?"])
-  $("examples").append(el("button", { type: "button", textContent: q, onclick: () => { $("q").value = q; show(); } }));
-$("q").value = "What percentage of fly ash may replace cement?";
-show();
-
-const models = Object.keys(data.questions[0].llm);
-const isWrong = (v, doc, gold) => v === "ANSWER" && doc !== gold;
-$("note").textContent = models.length
-  ? `GreenClause's word check next to ${models.join(" and ")} run locally. The model saw all ten clauses and had to copy the words that answer the question; "flagged" means its quote is not in the clause.`
-  : "";
-$("head").append(el("tr", {}, ...["Question", "Kind", "Word check", ...models].map((h) => el("th", { textContent: h }))));
-function cell(verdict, doc, gold, quote) {
-  const td = el("td", {}, el("span", { className: `tag ${verdict}`, textContent: SHORT[verdict] }));
-  if (doc && title[doc]) td.append(el("div", { className: "soft", textContent: title[doc] }));
-  if (quote) td.append(el("div", { textContent: `“${quote}”` }));
-  if (isWrong(verdict, doc, gold)) td.append(el("div", { className: "wrong", textContent: "wrong, no warning" }));
-  return td;
-}
-function rows() {
-  $("rows").replaceChildren(...data.questions.filter((r) => !$("only").checked || isWrong(r.engine.verdict, r.engine.doc, r.gold)
-    || models.some((m) => isWrong(r.llm[m].verdict, r.llm[m].doc, r.gold))).map((r) => el("tr", {},
-      el("td", { textContent: r.q }), el("td", { className: "soft", textContent: GROUP[r.group] }),
-      cell(r.engine.verdict, r.engine.doc, r.gold), ...models.map((m) => cell(r.llm[m].verdict, r.llm[m].doc, r.gold, r.llm[m].quote)))));
-}
-$("only").onchange = rows; rows();
-</script>
+<script type="module" src="app.mjs"></script>
 </body>
 </html>

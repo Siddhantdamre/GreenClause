@@ -1,0 +1,54 @@
+silence limit -2.440
+claim limit 0.484
+
+Tuning specifications, questions in site language
+  right clause first                     old 3/29 (10%)       new 13/29 (45%)
+    by the new word search alone         old                  new 10/29 (34%)
+  right clause in the first 5            old                  new 22/29 (76%)
+  says it has the answer, right clause   old 0/29 (0%)        new 0/29 (0%)
+  says it has the answer, wrong clause   old 0/29 (0%)        new 0/29 (0%)
+    and that clause does not answer it   old                  new 0/29 (0%)
+  clause removed, still claims           old 0/29 (0%)        new 0/29 (0%)
+    and that clause does not answer it   old                  new 0/29 (0%)
+  right clause first, but stays silent   old 0/29 (0%)        new 1/29 (3%)
+  other specification, silent            old 2/29 (7%)        new 27/29 (93%)
+  other specification, claims            old 0/29 (0%)        new 0/29 (0%)
+
+Tuning specifications, questions written by a language model
+  right clause first                     old 54/112 (48%)     new 98/112 (88%)
+    by the new word search alone         old                  new 78/112 (70%)
+  right clause in the first 5            old                  new 105/112 (94%)
+  says it has the answer, right clause   old 36/112 (32%)     new 70/112 (63%)
+  says it has the answer, wrong clause   old 7/112 (6%)       new 3/112 (3%)
+    and that clause does not answer it   old                  new 2/112 (2%)
+  clause removed, still claims           old 10/112 (9%)      new 18/112 (16%)
+    and that clause does not answer it   old                  new 14/112 (13%)
+  right clause first, but stays silent   old 0/112 (0%)       new 1/112 (1%)
+  other specification, silent            old 4/112 (4%)       new 85/112 (76%)
+  other specification, claims            old 0/112 (0%)       new 0/112 (0%)
+
+Held-out specifications, questions in site language
+  right clause first                     old 4/29 (14%)       new 14/29 (48%)
+    by the new word search alone         old                  new 7/29 (24%)
+  right clause in the first 5            old                  new 21/29 (72%)
+  says it has the answer, right clause   old 0/29 (0%)        new 1/29 (3%)
+  says it has the answer, wrong clause   old 0/29 (0%)        new 1/29 (3%)
+    and that clause does not answer it   old                  new 1/29 (3%)
+  clause removed, still claims           old 0/29 (0%)        new 1/29 (3%)
+    and that clause does not answer it   old                  new 1/29 (3%)
+  right clause first, but stays silent   old 0/29 (0%)        new 1/29 (3%)
+  other specification, silent            old 1/29 (3%)        new 28/29 (97%)
+  other specification, claims            old 0/29 (0%)        new 0/29 (0%)
+
+Held-out specifications, questions written by a language model
+  right clause first                     old 60/111 (54%)     new 96/111 (86%)
+    by the new word search alone         old                  new 91/111 (82%)
+  right clause in the first 5            old                  new 110/111 (99%)
+  says it has the answer, right clause   old 39/111 (35%)     new 68/111 (61%)
+  says it has the answer, wrong clause   old 9/111 (8%)       new 10/111 (9%)
+    and that clause does not answer it   old                  new 5/111 (5%)
+  clause removed, still claims           old 12/111 (11%)     new 19/111 (17%)
+    and that clause does not answer it   old                  new 12/111 (11%)
+  right clause first, but stays silent   old 0/111 (0%)       new 1/111 (1%)
+  other specification, silent            old 0/111 (0%)       new 88/111 (79%)
+  other specification, claims            old 0/111 (0%)       new 0/111 (0%)

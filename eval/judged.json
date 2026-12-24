@@ -1,0 +1,110 @@
+{
+ "01 45 00#1.6.9.3.5#Perform a final inspection of the[ Secur": {
+  "1.10.3": true
+ },
+ "05 12 00#3.2.2#Provide direct tension indicator washers": {
+  "2.3.2.3": true,
+  "3.2.2.1": false
+ },
+ "21 13 13#2.2.1#Pipe must comply with NFPA 24. Minimum p": {
+  "1.2.1": false,
+  "2.3.1.1": false
+ },
+ "26 20 00#2.18#Minimum short circuit withstand rating o": {
+  "2.21": false
+ },
+ "26 32 15#2.19.2#Provide switches, circuit breakers, swit": {
+  "2.19": false
+ },
+ "09 51 00#2.2.7#Provide individually mounted sound absor": {
+  "2.1.2.2": false
+ },
+ "23 05 93#1.10#Project Summary: Provide a detailed narr": {
+  "1.3.1": false
+ },
+ "23 64 26#2.1#Provide the water systems having the min": {
+  "2.7.7": false
+ },
+ "23 64 26#3.1.13.2#Extend each sleeve through its respectiv": {
+  "3.1.13.3": false
+ },
+ "28 10 05#2.5.1.3.6#Provide all electrical and signal connec": {
+  "2.5.1.3.5": true,
+  "2.5.1.3.6": true
+ },
+ "26 41 00#3.1#Provide a lightning protection system th": {
+  "3.5.1": true
+ },
+ "26 33 53#1.8.1#Operating ambient temperature range: 0 t": {
+  "2.14": false
+ },
+ "26 33 53#2.1#Scalable Unit Internal Redundant. Intern": {
+  "2.4.2": false
+ },
+ "07 52 00#1.7.2#Maintain a minimum distance of 10.67 met": {
+  "3.2.1.1.3": false
+ },
+ "08 71 00#2.3.10.1.5#Provide electric strikes and actuators s": {
+  "2.3.10.7.3": false
+ },
+ "26 23 00#2.8#Provide label on exterior of switchgear ": {
+  "2.7": true
+ },
+ "27 10 00#2.4.3.3#Provide service outlet[ single pair copp": {
+  "2.5": true
+ },
+ "26 33 53#2.9.2.2#Provide the UPS output switchgear in acc": {
+  "2.9.2.1": false
+ },
+ "03 30 00#1.6.7.2#Testing of concrete under this Contract ": {
+  "1.6.7": true
+ },
+ "08 71 00#2.3.21.3#Spring bronze or stainless steel not les": {
+  "3.1.1.3": false
+ },
+ "22 00 00#3.3.10#Before installing shower pan, subfloor m": {
+  "2.6.1.1": false
+ },
+ "22 00 00#3.1.6#Pipe sleeves must be furnished and set i": {
+  "3.1.6.1": true
+ },
+ "23 09 00#1.8.6#Provide a Niagara Framework Engineering ": {
+  "1.4.45": false
+ },
+ "26 33 53#1.5.7#Submit test plans and procedures at leas": {
+  "1.5.5": false
+ },
+ "27 10 00#2.3#Provide telecommunications pathways in a": {
+  "2.4": false
+ },
+ "07 52 00#3.2.1.1.3#Identify and protect all combustible roo": {
+  "3.2.1.1": true
+ },
+ "32 13 13.06#2.1.10.2#Provide slip joint material that is 6 mm": {
+  "2.1.10.1": true
+ },
+ "26 32 15#2.2.1#Construct ID plates and tags of 16 gage ": {
+  "2.2.2": false
+ },
+ "28 10 05#2.5.1.3.5#ceiling, surface, or corner as shown on ": {
+  "2.5.1.3.6": true
+ },
+ "23 09 00#1.8.2#For each controller, provide copies of t": {
+  "1.8.1": false
+ },
+ "31 00 00#3.4.5#Make excavations to the lines, grades, a": {
+  "3.4": false
+ },
+ "05 12 00#3.7.2.1#Test direct tension indicator washers in": {
+  "3.7.2.2": false
+ },
+ "08 71 00#2.2#Provide all hardware necessary to meet t": {
+  "3.2": true
+ },
+ "08 71 00#2.5#][Provide in accordance with ANSI/BHMA A": {
+  "2.3.15": false
+ },
+ "26 32 15#3.6.9.5#Decrease load to zero percent in steps e": {
+  "2.30.2": false
+ }
+}

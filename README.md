@@ -1,13 +1,66 @@
 # GreenClause
 
-ET AI Hackathon 2026 — Problem 4 (AI Intelligence Platform for Data Centre EPC
-Project Delivery).
+**Ask a construction specification a question. Get the exact lines on the page, or an honest "it doesn't seem to say".**
 
-**One sentence:** checks contractor submittals against project spec across 7
-real engineering requirement types, and answers spec questions by citing the
-exact clause or admitting it doesn't know — never a silent guess either way.
+**[Open it](https://siddhantdamre.github.io/GreenClause/)** and drop in your own PDF. The file is read in your browser and never uploaded.
 
-**[Try the live demo](https://siddhantdamre.github.io/GreenClause/)**: ask the sample specification a question, or paste your own clauses.
+- **Reads real documents.** A 659-page tender opens in about 8 seconds on a laptop and becomes 780 numbered clauses.
+- **Shows its evidence.** Every answer comes with its clause number, page and highlighted lines.
+- **Warns when the document itself is unfinished.** Real specifications are full of values nobody has chosen, like `[75][65][_____] dB`, and notes meant only for the designer. A plain search presents both as requirements. GreenClause labels them, and lists every undecided value so it can be fixed.
+- **Drafts the formal question (RFI)** when the answer is missing or undecided.
+
+## Results on real specifications
+
+24 real US government specifications, 14,780 passages. Weights and limits were chosen on 12 of them. These are the results on the other 12, against this project's first engine:
+
+| Held-out specifications | First engine | Now |
+|---|--:|--:|
+| **Questions in site language (29)** | | |
+| Right clause ranked first | 4 | **14** |
+| Right clause in the first five | not measured | **21** |
+| Says it has the answer | 0 | 2 (1 wrong) |
+| **Questions written by a language model (111)** | | |
+| Right clause ranked first | 60 | **96** |
+| Right clause in the first five | not measured | **110** |
+| Says it has the answer, right clause | 39 | **68** |
+| Says it has the answer, different clause | 9 | 10 (5 of them do not answer the question) |
+| Still claims an answer after the right clause is deleted | 12 | 19 (at least 7 do answer it) |
+| Stays silent when asked about the wrong specification | 0 | **88** |
+
+**Site language is the honest test, and it is not solved.** "Can we rest the barrow planks on the rebar?" shares no key word with "Do not support runways on reinforcement". On such questions the right clause comes first about half the time, and the page nearly always says "this may not answer it" instead of claiming an answer. Read the first five clauses.
+
+The site-language questions were written by the AI assistant that helped build this, from randomly drawn clauses. The others were written by Qwen2.5 7B and share more words with the clause, which makes them easier. The same assistant judged by reading whether a different clause also answered. The held-out questions were scored more than once during development, and early failures on the three sample documents, all held-out specifications, prompted the search by meaning. Full output: [`eval/real_results.txt`](eval/real_results.txt).
+
+## How it works
+
+1. **Read** ([`docs/spec.mjs`](docs/spec.mjs)). PDF text becomes numbered clauses and paragraphs with their position on the page. On the 24 US specifications, every heading in the contents lists is found, with none added.
+2. **Find** ([`docs/search.mjs`](docs/search.mjs)). Word search, plus a small model that matches by meaning, picks about 30 passages.
+3. **Judge** ([`docs/answer.mjs`](docs/answer.mjs)). A second model scores whether each passage is about the question. A third looks for the exact words that answer it, or reports none.
+4. **Decide.** The scores are combined into one of five verdicts: answered, not decided yet, only a designer's note, may not answer it, doesn't seem to say.
+
+The models total about 130 MB, download once, and run on your own computer. If they cannot load, the page falls back to word search and says so.
+
+```bash
+npm ci
+python -m http.server -d docs 8000     # the app, at http://localhost:8000
+npm test
+node specs/fetch.mjs                   # download the 24 test specifications
+node eval/real.mjs score               # run every question (about an hour on a laptop)
+node eval/real.mjs report              # the tables above
+```
+
+## Limits
+
+- **Scans do not work.** The page says so and asks for a text version.
+- **Tables are read as plain lines**, so a value can be separated from its column heading.
+- **Other layouts are less tested.** Indian tenders and US city and university specifications were checked by eye, not scored.
+- **It cites; it does not interpret.** Read the clause before you build to it.
+
+The specifications are [Unified Facilities Guide Specifications](https://www.wbdg.org/dod/ufgs), which their publisher describes as not proprietary and available at no cost. Three are included in `docs/samples` so the page can be tried at once.
+
+# Where it started: ten clauses and a word check
+
+The first version, built for ET AI Hackathon 2026 (Problem 4, data centre project delivery), answered from ten synthetic clauses. It also checks contractor submittals against seven requirement types. It is kept here with its tests, and its page is at [`word-check.html`](https://siddhantdamre.github.io/GreenClause/word-check.html).
 
 ## Headline: "citation or silence" failed on the questions that matter, so there is now a third verdict
 
@@ -30,7 +83,7 @@ $ python qa_engine.py "What percentage of fly ash may replace cement?"
      ... it never mentions: percentage, fly, ash, replace (83% of the question).
 ```
 
-**Limits.** All questions and the corpus come from the same author, and 40 questions is small. The suffix stripper is crude: "fence"/"fencing" and "percent"/"percentage" do not match, which caused some of the flagged paraphrases. The one near-miss still answered with full confidence ("hold time for the *battery room*") misses only one word. A word-level check cannot catch a question that uses the clause's own words to ask something else. Next step: synonyms from a construction glossary, and a real spec with hundreds of clauses.
+**Limits.** All questions and the corpus come from the same author, and 40 questions is small. The suffix stripper is crude: "fence"/"fencing" and "percent"/"percentage" do not match, which caused some of the flagged paraphrases. The one near-miss still answered with full confidence ("hold time for the *battery room*") misses only one word. A word-level check cannot catch a question that uses the clause's own words to ask something else.
 
 ## Does a language model need the word check? Yes, and the word check needs the model
 
@@ -52,7 +105,7 @@ The same 50 questions, with all 10 clauses in the prompt, asked of two local mod
 
 These are 50 questions by the same author as the corpus and one greedy run per quantized model. The word check's threshold was chosen on half of them; on the held-out half the combined policy also has 0 of 25 confident wrong answers. Zero in 50 does not mean zero in general. The LLM prompt was written once and not tuned. Mechanical quote checking is an existing idea (see [Verifiable by Design](https://arxiv.org/abs/2404.03862) for related work).
 
-**[Browser demo](https://siddhantdamre.github.io/GreenClause/)** (`docs/`, no keys): ask a question, edit the clauses, or browse all 50 results.
+**[Browser demo of this version](https://siddhantdamre.github.io/GreenClause/word-check.html)** (no keys): ask a question, edit the clauses, or browse all 50 results.
 
 ```bash
 python -m http.server -d docs 8000      # then open http://localhost:8000
@@ -97,8 +150,8 @@ tested, working MVP of the two capabilities those documents described:
       `test_qa_engine.py` → 10/10 in-corpus retrieval accuracy, 4/4
       out-of-corpus silence accuracy, on a 10-document synthetic corpus.
 - [ ] Not built yet: schedule risk prediction, supply chain/shipment
-      tracking, commissioning workflow support, PDF ingestion (submittals
-      are Python dicts right now, not parsed from real documents), expanding
+      tracking, commissioning workflow support, reading submittals from
+      real documents (they are Python dicts right now), expanding
       the requirement registry beyond these 7 types to ~40 real requirements
       from public sources (UFGS, Indian DC tenders, CPCB, ECBC).
 
