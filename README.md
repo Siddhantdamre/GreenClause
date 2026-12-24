@@ -80,8 +80,9 @@ Headline reading would say: BREACH
 1. **Instrument spec.** Each bond is a JSON file (`greenclause/instrument.schema.json`) holding the five fields the paper's field list requires: F1 defined term of each KPI, F2 observation window, F3 the binding threshold, F4 baseline value and version (with restatement), F5 the consequence and its aggregation rule, plus the observed figure. Each field keeps its verbatim quote and source URL.
 2. **Checker** (`greenclause/checker.py`). Evaluates each SPT (threshold, percentage reduction from a named baseline version, boolean, or rating scale), then applies the contract's trigger rule (any miss, k-of-n, all) with three-valued logic, so a missing value only makes the verdict undeterminable when it could change the outcome.
 3. **Verdict.** `MET`, `MISSED_NO_CONSEQUENCE`, `CONSEQUENCE_TRIGGERED` or `UNDETERMINABLE`, with a four-step evidence chain (defined term, window and baseline, observed figure, consequence) citing the clause at each step.
-4. **Headline reader** (`greenclause/headline.py`). The comparison baseline: the paper's frozen rule R1–R6 (issuer's figure vs the target printed next to it, any miss is a breach, contract structure ignored).
-5. **Optional extraction hook** (`greenclause/extract.py`). Pass any `complete(prompt) -> str` function to draft a spec from document text; the result is schema-validated and flagged for human review. The core never calls a model.
+4. **Accounting basis** (`greenclause/basis.py`). A Scope 2 target can be met on the market-based figure and missed on the location-based one. If a spec records both readings and the contract names neither, the tool declines and shows both margins. If a Scope 2 spec records no basis, the verdict stands with a warning. Try `python -m greenclause check CS08` (Worley).
+5. **Headline reader** (`greenclause/headline.py`). The comparison baseline: the paper's frozen rule R1–R6 (issuer's figure vs the target printed next to it, any miss is a breach, contract structure ignored).
+6. **Optional extraction hook** (`greenclause/extract.py`). Pass any `complete(prompt) -> str` function to draft a spec from document text; the result is schema-validated and flagged for human review. The core never calls a model.
 
 The demo page runs a JavaScript port of the same checker; `tests/test_js_parity.py` runs it under Node and checks it agrees with Python on every bundled bond.
 
@@ -91,6 +92,7 @@ The demo page runs a JavaScript port of the same checker; `tests/test_js_parity.
 greenclause/        checker, headline reader, schema, stats, CLI, optional extraction hook
 data/outcome_blind/ 26 instrument specs (16 AFII 2024 frame, 10 Japan MoE frame)
 data/case_series/   Nokian Tyres worked case (baseline-version mechanism)
+data/worked/        Worley worked case (unstated Scope 2 basis); not part of any reported count
 data/frozen/        byte-identical gold, results and analysis files from the paper, with SHA256SUMS
 demo/               template.html + checker.js -> index.html (built by scripts/build_demo.py)
 tests/              paper reproduction, worked cases, engine units, JS parity
@@ -107,6 +109,8 @@ GreenClause started in July 2026 as a data-centre EPC submittal checker (kept in
 - The checker is deterministic, so its agreement with the outcomes depends on the specs being right. The specs were encoded from the paper's field-instructed extraction arm, which used the issuer's outcome statement on some rows; agreement with that arm is 26/26 by design.
 - 26 bonds from two lists is a case series. No prevalence or market rate follows from it.
 - Gold labels come from issuer or verifier statements; four held-out golds are marked unconfirmed in the frozen file.
+- 7 of the 26 outcome-blind specs, and 13 of the 37 pooled ones, cover Scope 2 without recording which accounting basis the contract uses. They now print a warning; their contracts have not been re-read for it.
+- The basis rule was added on 24 December 2026, after the results were known. The reported results are the frozen checker's (35/37 against 33/37). With the rule and both Worley readings, the tool is right on 34, declines 3 and is wrong on none (`experiments/2026_12_24_basis/`).
 - Some inputs carry caveats recorded in each spec's `notes` (for example Okamura's binding SPT is inferred; Huhtamaki's 40% figure does not state its scope).
 - For Nokian Tyres the paper states that the original-baseline outcome cannot be computed on a comparable basis; the `--baseline original` run illustrates the mechanism only.
 - Not investment, legal or assurance advice.

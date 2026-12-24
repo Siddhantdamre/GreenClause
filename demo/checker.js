@@ -46,6 +46,22 @@ const GC = (() => {
     throw new Error("SPT type " + s.type);
   }
 
+  // Port of greenclause/basis.py: settle an unstated Scope 2 accounting basis before the check.
+  function settleBasis(s, version) {
+    const b = s.accounting_basis;
+    if (!b) return [s, null];
+    const names = Object.keys(b.readings);
+    if (b.stated != null) {
+      if (!(b.stated in b.readings)) throw new Error("accounting basis " + b.stated);
+      return [Object.assign({}, s, { observed: b.readings[b.stated].observed }), null];
+    }
+    const rs = names.map(n => evaluateSpt(Object.assign({}, s, { observed: b.readings[n].observed }), version));
+    const shown = names.map((n, i) => `${n} ${rs[i].status} (${rs[i].computation})`).join("; ");
+    if (new Set(rs.map(r => r.status)).size === 1) return [Object.assign({}, s, { observed: b.readings[names[0]].observed }), null];
+    return [Object.assign({}, s, { observed: null, observed_reduction_pct: null }),
+      "the contract does not state the accounting basis, and the readings disagree: " + shown];
+  }
+
   function trigger(rule, missed, unknown, n) {
     const k = rule.rule === "any" ? 1 : rule.rule === "at_least" ? +rule.k : n;
     if (missed >= k) return true;
@@ -56,7 +72,10 @@ const GC = (() => {
   const DIRECTION = { MET: "COMPLIANT", MISSED_NO_CONSEQUENCE: "COMPLIANT", CONSEQUENCE_TRIGGERED: "BREACH", UNDETERMINABLE: "UNDETERMINABLE" };
 
   function check(spec, version) {
-    const spts = spec.spts.map(s => evaluateSpt(s, version));
+    const spts = spec.spts.map(s => {
+      const [settled, why] = settleBasis(s, version), r = evaluateSpt(settled, version);
+      return why ? Object.assign(r, { computation: why }) : r;
+    });
     const b = spts.filter(r => r.binding), n = b.length;
     const missed = b.filter(r => r.status === "MISSED").length, unknown = b.filter(r => r.status === "UNDETERMINABLE").length;
     const rule = spec.consequence.trigger || { rule: "any" };

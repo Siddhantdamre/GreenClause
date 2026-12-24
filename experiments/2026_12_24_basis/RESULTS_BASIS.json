@@ -1,0 +1,57 @@
+{
+ "status": "post hoc, not preregistered",
+ "frozen_checker": {
+  "correct": 35,
+  "declined": 2,
+  "wrong": 0,
+  "n": 37,
+  "wilson95": [
+   82.3,
+   98.5
+  ],
+  "discordant_vs_headline": [
+   2,
+   0
+  ],
+  "mcnemar_p": 0.5
+ },
+ "with_basis_rule": {
+  "correct": 34,
+  "declined": 3,
+  "wrong": 0,
+  "n": 37,
+  "wilson95": [
+   78.7,
+   97.2
+  ],
+  "discordant_vs_headline": [
+   2,
+   1
+  ],
+  "mcnemar_p": 1.0
+ },
+ "changed": [
+  {
+   "id": "E17",
+   "gold": "COMPLIANT",
+   "headline": "COMPLIANT",
+   "frozen": "COMPLIANT",
+   "with_basis_rule": "UNDETERMINABLE"
+  }
+ ],
+ "warned_basis_not_recorded": [
+  "HO02",
+  "HO12",
+  "HO15",
+  "HO16",
+  "NF11",
+  "NF14",
+  "NF18",
+  "F202",
+  "F204",
+  "F207",
+  "E05",
+  "E17",
+  "N02"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "CS08",
+  "issuer": "Worley Limited",
+  "instrument": "EUR500m sustainability-linked notes 2021 (5y)",
+  "identifier": "",
+  "frame": "Worked case (unstated Scope 2 basis); same bond as E17 of the enriched sample",
+  "observation_date": "2025-06-30",
+  "spts": [
+    {
+      "id": "SPT1",
+      "kpi": "Absolute Scope 1+2 emissions, FY2025, at least 57,177 tCO2e below the restated FY2020 baseline of 114,343 t",
+      "type": "threshold",
+      "comparator": "<=",
+      "threshold": 57166,
+      "observed": null,
+      "unit": "tCO2e",
+      "accounting_basis": {
+        "stated": null,
+        "readings": {
+          "market-based": {"observed": 31009, "source": "FY2025 annual report: Scope 1 24,485 t + Scope 2 6,524 t"},
+          "location-based": {"observed": 57718, "source": "FY2025 annual report and assurance statement: Scope 1 24,485 t + Scope 2 33,233 t; see experiments/FINDINGS_2026_12_11.md, Finding 1"}
+        }
+      }
+    }
+  ],
+  "consequence": {
+    "type": "coupon_step_up",
+    "description": "Step-up if the SPT is not achieved by FY2025 (amount not retrieved)",
+    "trigger": {"rule": "any", "k": 1}
+  },
+  "evidence": {
+    "binding_threshold (F3)": {
+      "quote": "Absolute Scope 1 and 2 emissions to be reduced by at least 57,177t CO2-eq. by FY2025, which is a 50% reduction with respect to restated FY2020 baseline of 114,343t CO2-eq.",
+      "url": "https://mstar-sustops-cdn-mainwebsite-s3.s3.amazonaws.com/docs/default-source/spos/worley-limited-sustainability-linked-bond-framework-second-party-opinion.pdf"
+    },
+    "observed_value": {
+      "quote": "Total Scope 1 and 2: 31,009 (market-based); Scope 1 24,485; Scope 2 6,524 (via WebFetch)",
+      "url": "https://www.worley.com/-/media/files/worley/investors/results-and-presentations/2025/wor-annual-report-2025.pdf"
+    }
+  },
+  "headline": {
+    "readings": [
+      {"label": "Scope 1+2 reduction since FY2020, % (market-based)", "observed": 73, "comparator": ">=", "target": 65}
+    ]
+  },
+  "gold": {"verdict": "NOT STATED", "tier": "-"},
+  "notes": [
+    "No issuer or verifier statement on this bond's target was found. The enriched sample labelled the bond COMPLIANT on the market basis and flagged the open basis; that frozen label and its scores are unchanged.",
+    "If the restated baseline is itself market-based, a location-based test would need a location-based baseline, which would move the threshold. The contract's basis has to be known in either case.",
+    "The final terms and a bond-specific verification report were not obtained."
+  ]
+}
