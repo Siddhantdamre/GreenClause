@@ -5,7 +5,7 @@ import argparse
 import json
 import sys
 
-from . import data
+from . import data, lookup
 from .checker import check
 from .headline import headline_verdict
 from .money import price
@@ -39,6 +39,14 @@ def _print_verdict(spec: dict, baseline: str | None) -> None:
 
 
 def main(argv=None) -> int:
+    try:
+        return _run(argv)
+    except lookup.SpecNotFound as e:
+        print(f"greenclause: {e}", file=sys.stderr)
+        return 1
+
+
+def _run(argv=None) -> int:
     p = argparse.ArgumentParser(prog="greenclause", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list", help="list bundled instruments")
@@ -59,11 +67,16 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
 
     if a.cmd == "list":
-        for s in data.outcome_blind() + data.case_series():
+        for s in lookup.bundled():
             print(f"{s['id']:5} {s['issuer'][:34]:34} gold={s['gold']['verdict']:10} {s['frame'][:40]}")
         return 0
     if a.cmd == "check":
-        spec = data.load_spec(a.target) if a.target.endswith(".json") else data.find(a.target)
+        spec = lookup.get(a.target)
+        versions = sorted({n for s in spec["spts"] for n in s.get("baseline_versions", {})})
+        if a.baseline and versions and a.baseline not in versions:
+            print(f"greenclause: {spec['id']} has no baseline version '{a.baseline}'. Use one of: {', '.join(versions)}.",
+                  file=sys.stderr)
+            return 1
         if a.json:
             print(json.dumps(check(spec, a.baseline).to_dict(), indent=2, ensure_ascii=False))
         else:
@@ -88,7 +101,7 @@ def main(argv=None) -> int:
               f"{res['matches_paper_B']}/{res['n']}, headline vs headline arm {res['matches_paper_H']}/{res['n']}")
         return 0
     if a.cmd == "price":
-        spec = data.with_economics(data.load_spec(a.target) if a.target.endswith(".json") else data.find(a.target))
+        spec = data.with_economics(lookup.get(a.target))
         p = price(spec, a.discount)
         if a.json:
             print(json.dumps(p.to_dict(), indent=2, ensure_ascii=False))
@@ -139,7 +152,7 @@ def main(argv=None) -> int:
         print("'?' = cash terms not yet on file (data/economics.json); the verdict still stands.")
         return 0
     if a.cmd == "validate":
-        errs = validate(data.load_spec(a.path))
+        errs = validate(lookup.get(a.path) if a.path.lower().endswith(".json") else data.load_spec(a.path))
         print("valid" if not errs else "\n".join(errs))
         return 1 if errs else 0
     return 2
